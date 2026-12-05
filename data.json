@@ -3340,8 +3340,8 @@
   {
     "id": 136,
     "title": "Planet of the Apes",
-    "year": 1968,
-    "director": "Franklin J. Schaffner",
+    "year": 2001,
+    "director": "Tim Burton",
     "format": "DVD",
     "label": "Fox",
     "spine": "",
@@ -3349,16 +3349,16 @@
     "notes": "",
     "genres": [
       "Sci-Fi",
-      "Drama"
+      "Action"
     ],
-    "synopsis": "Crash-landing on a desolate world after a centuries-long deep-space voyage, a cynical astronaut is captured by an advanced civilization of articulate apes who treat mute humans as livestock. Fighting to prove his intelligence, he flees into the Forbidden Zone toward a shattering truth.",
+    "synopsis": "Chasing a lost chimp into an electromagnetic space storm, an Air Force astronaut crash-lands on an uncharted planet where intelligent apes rule over enslaved humans. Teaming up with a rebellious chimpanzee activist and a band of human fugitives, he races back to his ruined spacecraft toward a notoriously bizarre twist ending.",
     "ratings": {
-      "imdb": 8,
-      "rt": 87,
-      "lb": 3.8
+      "imdb": 5.7,
+      "rt": 43,
+      "lb": 2.4
     },
     "status": "Owned",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/f/fd/PlanetoftheapesPoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "poster": "https://upload.wikimedia.org/wikipedia/en/2/2c/PotA-2001poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "watched": false,
     "favorite": false
   },
@@ -6921,7 +6921,7 @@
     ],
     "synopsis": "Twenty-four discs and more than 350 restored theatrical shorts, forming an encyclopedic treasury of Bugs, Daffy, Porky, Wile E. Coyote, and the greatest gag writers in animation history.",
     "status": "Owned",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/4/4e/Looney_Tunes_Golden_Collection_-_Volume_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "poster": "https://upload.wikimedia.org/wikipedia/en/9/9f/Looney_Tunes_Golden_Collection_-_Volume_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "watched": false,
     "favorite": false
   },
