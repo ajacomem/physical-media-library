@@ -558,6 +558,22 @@ img.poster-bg-blur {
 }
 .dp-syn { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--grid); }
 .dp-syn p { font-size: 0.86rem; color: var(--fg); line-height: 1.65; margin-top: 0.3rem; }
+.dp-review { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--grid); }
+.dp-review-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.dp-review-box {
+  margin-top: 0.45rem; padding: 0.7rem 0.85rem;
+  background: var(--bg-recessed); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+}
+.dp-review-text { font-size: 0.86rem; color: var(--fg); line-height: 1.65; white-space: pre-wrap; }
+.dp-review-link {
+  display: inline-block; margin-top: 0.5rem;
+  font-family: var(--mono); font-size: 0.7rem; color: var(--primary);
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.dp-review-link:hover { color: var(--accent); }
+.dp-review-editor { display: none; flex-direction: column; gap: 0.5rem; margin-top: 0.55rem; }
+.dp-review-editor.open { display: flex; }
 .dp-children { margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--grid); }
 .child-list { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.45rem; }
 .child-btn {
@@ -584,6 +600,70 @@ img.poster-bg-blur {
 .dp-nav {
   display: flex; align-items: center; justify-content: space-between;
   padding: 0.75rem 1.4rem; border-top: 1px solid var(--border-strong); background: var(--bg-recessed);
+}
+
+/* WAR Scouting & GitHub Sync */
+.war-card {
+  background: var(--bg-recessed); border: 2px solid var(--border-strong);
+  padding: 0.95rem 1.05rem; display: flex; flex-direction: column; gap: 0.7rem;
+}
+.war-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+}
+.war-big-wrap { display: flex; align-items: baseline; gap: 0.55rem; }
+.war-big {
+  font-family: var(--mono); font-size: 2.15rem; font-weight: 700; line-height: 1;
+}
+.war-tier {
+  font-family: var(--display); font-size: 0.82rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 0.18rem 0.5rem; border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+}
+.war-verdict {
+  font-family: var(--display); font-size: 0.95rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 0.28rem 0.68rem; border: 1px solid var(--border-strong);
+  color: #FFFFFF; background: var(--primary);
+}
+.war-verdict.v-warn { background: var(--accent); }
+.war-verdict.v-pass { background: #991B1B; }
+.war-breakdown {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 0.45rem;
+}
+.war-stat {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  padding: 0.4rem 0.5rem; text-align: center;
+}
+.war-stat .wv { font-family: var(--mono); font-size: 0.88rem; font-weight: 600; color: var(--fg); }
+.war-stat .wl { font-family: var(--mono); font-size: 0.54rem; text-transform: uppercase; color: var(--fg-dim); margin-top: 0.1rem; }
+.war-dup-alert {
+  padding: 0.55rem 0.75rem; border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent); background: var(--accent-glow);
+  font-size: 0.78rem; color: var(--fg); display: none;
+}
+.war-dup-alert.show { display: block; }
+.war-dup-alert.clean { border-left-color: var(--primary); background: var(--primary-tint); }
+.war-seg-group { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.sync-box {
+  border-top: 1px solid var(--border); padding-top: 0.95rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.sync-status {
+  font-family: var(--mono); font-size: 0.7rem; color: var(--fg-dim);
+}
+.wishlist-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.75rem; padding: 0.75rem 0.95rem; margin-bottom: 0.95rem;
+  background: var(--bg-elev); border: 2px solid var(--border-strong);
+  border-left: 5px solid #6D28D9;
+}
+.wishlist-banner-title {
+  font-family: var(--display); font-size: 1.05rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary);
+}
+.wishlist-banner-sub {
+  font-family: var(--mono); font-size: 0.7rem; color: var(--fg-dim); margin-top: 0.15rem;
 }
 
 /* Stats, Progress & Forms */
@@ -701,11 +781,13 @@ img.poster-bg-blur {
     </div>
     <div class="hdr-actions">
       <button class="btn btn-accent" id="btnPick" type="button">Pick for Me</button>
+      <button class="btn" id="btnScout" type="button">Scout WAR</button>
+      <button class="btn" id="btnWishlistToggle" type="button">Wishlist <span id="wishCountBadge" style="font-family:var(--mono);font-size:0.68rem;opacity:0.85"></span></button>
       <button class="btn mobile-only" id="btnMobileMore" type="button" aria-label="More actions" aria-expanded="false">&hellip;</button>
       <div class="hdr-secondary" id="hdrSecondary">
         <button class="btn" id="btnAddTitle" type="button">+ Add</button>
         <button class="btn" id="btnStats" type="button">Stats</button>
-        <button class="btn" id="btnPosters" type="button">Posters <span id="posterCountBadge" style="font-family:var(--mono);font-size:0.68rem;opacity:0.8"></span></button>
+        <button class="btn" id="btnPosters" type="button">Sync / Posters <span id="posterCountBadge" style="font-family:var(--mono);font-size:0.68rem;opacity:0.8"></span></button>
         <button class="btn" id="btnTheme" type="button" title="Toggle Paper Light / Dark Mode">Dark Mode</button>
       </div>
     </div>
@@ -748,10 +830,10 @@ img.poster-bg-blur {
       <button class="pill" data-group="none" type="button">All</button>
       <div class="divider"></div>
       <span class="lbl">Status</span>
-      <button class="pill active" data-status="all" type="button">All</button>
+      <button class="pill active" data-status="shelf" type="button">My Shelf</button>
       <button class="pill" data-status="Owned" type="button">Owned</button>
       <button class="pill" data-status="On Order" type="button">On Order</button>
-      <button class="pill" data-status="Wishlist" type="button">Wishlist</button>
+      <button class="pill" data-status="Wishlist" id="pillStatusWishlist" type="button">Wishlist</button>
       <div class="divider"></div>
       <span class="lbl">Sort</span>
       <button class="pill active" data-sort="series" data-label="Series" type="button">Series &uarr;</button>
@@ -761,6 +843,7 @@ img.poster-bg-blur {
       <button class="pill" data-sort="lb" data-label="LB" type="button">LB</button>
       <button class="pill" data-sort="rt" data-label="RT" type="button">RT</button>
       <button class="pill" data-sort="myRating" data-label="My ★" type="button">My &#9733;</button>
+      <button class="pill" data-sort="war" data-label="WAR" type="button">WAR</button>
       <button class="pill" data-sort="spine" data-label="Spine #" type="button">Spine #</button>
       <button class="pill" data-sort="added" data-label="Added" type="button">Added</button>
     </div>
@@ -820,8 +903,8 @@ img.poster-bg-blur {
   <div class="modal">
     <button class="modal-close" id="posterClose" type="button" aria-label="Close">&times;</button>
     <div class="m-head">
-      <h2>Poster &amp; Catalog Manager</h2>
-      <p>Auto-fetches posters via Wikipedia &amp; TVMaze (no key needed), or add optional free TMDB / OMDb keys.</p>
+      <h2>Sync, Posters &amp; Catalog</h2>
+      <p>Push updates straight to GitHub, auto-fetch posters, or export/import data.json.</p>
     </div>
     <div class="m-body">
       <div class="kpi-grid">
@@ -843,12 +926,178 @@ img.poster-bg-blur {
         <button type="button" class="btn" id="pmExport">Export data.json</button>
         <button type="button" class="btn" id="pmLoadJson">Load data.json</button>
       </div>
+      <div class="sync-box">
+        <div class="lbl" style="margin:0">GitHub 1-Tap Sync (saved only in this browser)</div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="ghRepoInput">Repository</label>
+            <input type="text" class="txt-input" id="ghRepoInput" placeholder="ajacomem/physical-media-library">
+          </div>
+          <div class="form-field">
+            <label for="ghBranchInput">Branch</label>
+            <input type="text" class="txt-input" id="ghBranchInput" placeholder="main">
+          </div>
+          <div class="form-field" style="grid-column:1/-1">
+            <label for="ghTokenInput">Fine-Grained Personal Access Token (Contents: Read &amp; Write)</label>
+            <input type="password" class="txt-input" id="ghTokenInput" placeholder="github_pat_...">
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center">
+          <button type="button" class="btn btn-accent" id="ghPushBtn">Push to GitHub</button>
+          <button type="button" class="btn" id="ghPullBtn">Pull Latest</button>
+          <button type="button" class="btn btn-sm" id="ghSaveBtn">Save Sync Settings</button>
+        </div>
+        <div class="sync-status" id="ghSyncStatus">Not synced yet on this device.</div>
+      </div>
       <div style="border-top:1px solid var(--border);padding-top:0.9rem;display:flex;flex-direction:column;gap:0.55rem">
         <div class="lbl" style="margin:0">Optional API Keys (saved locally)</div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
           <input type="text" class="txt-input" id="tmdbKeyInput" placeholder="TMDB API Key (optional)">
           <input type="text" class="txt-input" id="omdbKeyInput" placeholder="OMDb API Key (optional)">
           <button type="button" class="btn btn-sm" id="pmSaveKeys">Save Keys</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scout a Buy (WAR) Modal -->
+<div class="overlay" id="scoutOverlay">
+  <div class="modal modal-wide">
+    <button class="modal-close" id="scoutClose" type="button" aria-label="Close">&times;</button>
+    <div class="m-head">
+      <h2>Front Office: Scout a Buy (WAR v2)</h2>
+      <p>Watch Above Replacement &mdash; aisle check for duplicates, transfer quality, niche fit, and $/WAR contract efficiency.</p>
+    </div>
+    <div class="m-body">
+      <div class="form-grid">
+        <div class="form-field" style="grid-column:1/-1">
+          <label for="scTitle">Title (auto-checks your shelf)</label>
+          <div style="display:flex;gap:0.4rem">
+            <input type="text" class="txt-input" id="scTitle" placeholder="e.g. Paris, Texas">
+            <button type="button" class="btn btn-sm" id="scLookupBtn" title="Auto-fill ratings via OMDb key if saved">Lookup</button>
+            <button type="button" class="btn btn-sm" id="scResetBtn">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="war-dup-alert" id="scDupAlert"></div>
+
+      <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(105px,1fr))">
+        <div class="form-field">
+          <label for="scPrice">Price ($)</label>
+          <input type="number" step="0.01" min="0" class="txt-input" id="scPrice" value="24.98">
+        </div>
+        <div class="form-field">
+          <label for="scFilms">Films (Set)</label>
+          <input type="number" step="1" min="1" class="txt-input" id="scFilms" value="1" title="Number of films (for box sets, uses price per film)">
+        </div>
+        <div class="form-field">
+          <label for="scLb">Letterboxd (0-5)</label>
+          <input type="number" step="0.1" min="0" max="5" class="txt-input" id="scLb" placeholder="4.0">
+        </div>
+        <div class="form-field">
+          <label for="scImdb">IMDb (0-10)</label>
+          <input type="number" step="0.1" min="0" max="10" class="txt-input" id="scImdb" placeholder="7.8">
+        </div>
+        <div class="form-field">
+          <label for="scRt">RT (0-100)</label>
+          <input type="number" step="1" min="0" max="100" class="txt-input" id="scRt" placeholder="92">
+        </div>
+        <div class="form-field" style="grid-column:1/-1">
+          <label for="scDirector">Director (optional &mdash; checks quality-gated auteur fit)</label>
+          <input type="text" class="txt-input" id="scDirector" placeholder="e.g. Martin Scorsese, Akira Kurosawa, John Woo...">
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:0.55rem">
+        <div>
+          <div class="lbl" style="margin-bottom:0.25rem">Disc Tier (dWAR Base)</div>
+          <div class="war-seg-group" id="scTierGroup">
+            <button type="button" class="pill active" data-sc-tier="2.0" data-fmt="4K UHD" data-lbl="Criterion">4K Boutique (+2.0)</button>
+            <button type="button" class="pill" data-sc-tier="1.2" data-fmt="4K UHD" data-lbl="">4K Studio (+1.2)</button>
+            <button type="button" class="pill" data-sc-tier="1.2" data-fmt="Blu-ray" data-lbl="Criterion">BR Boutique (+1.2)</button>
+            <button type="button" class="pill" data-sc-tier="0.4" data-fmt="Blu-ray" data-lbl="">BR Studio (+0.4)</button>
+            <button type="button" class="pill" data-sc-tier="-0.8" data-fmt="DVD" data-lbl="">DVD (-0.8)</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.9rem;align-items:flex-end">
+          <div>
+            <div class="lbl" style="margin-bottom:0.25rem">Blu-ray.com Video Score (Transfer)</div>
+            <div class="war-seg-group" id="scTransferGroup">
+              <button type="button" class="pill" data-sc-transfer="0.3">4.5+ (+0.3)</button>
+              <button type="button" class="pill active" data-sc-transfer="0.0">3.5&ndash;4.4 (0.0)</button>
+              <button type="button" class="pill" data-sc-transfer="-0.8">3.0&ndash;3.4 (-0.8)</button>
+              <button type="button" class="pill" data-sc-transfer="-2.5" title="Botched / DNR disaster: triggers PASS / BOTCHED TRANSFER override">Sub-3.0 (-2.5)</button>
+            </div>
+          </div>
+          <div>
+            <div class="lbl" style="margin-bottom:0.25rem">Modifiers</div>
+            <div class="war-seg-group">
+              <button type="button" class="pill" id="scFourKExistsBtn" title="The Spinal Tap Rule: -1.5 if buying BR/DVD when a 4K exists">4K Exists (-1.5)</button>
+              <button type="button" class="pill" id="scNicheBtn" title="Primary genre is a collecting niche: Hong Kong, Kaiju, Noir, Samurai, Spy">Niche Genre (+0.3)</button>
+              <button type="button" class="pill" id="scFavBtn" title="Personal comfort / guilty pleasure favorite (Space Jam Rule)">&#9829; Fan Favorite (+2.0)</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="lbl" style="margin-bottom:0.25rem">Park Factor (Streaming Scarcity)</div>
+          <div class="war-seg-group" id="scParkGroup">
+            <button type="button" class="pill" data-sc-park="1.0">OOP / Not Streaming (+1.0)</button>
+            <button type="button" class="pill active" data-sc-park="0.5">Rent-Only / Bouncing (+0.5)</button>
+            <button type="button" class="pill" data-sc-park="-0.3">Major Streamer 4K (-0.3)</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.9rem;align-items:flex-end">
+          <div>
+            <div class="lbl" style="margin-bottom:0.25rem">Rewatch (Scales +oWAR Only)</div>
+            <div class="war-seg-group" id="scRewatchGroup">
+              <button type="button" class="pill" data-sc-rewatch="0.65">Low 0.65x</button>
+              <button type="button" class="pill active" data-sc-rewatch="1.0">Med 1.0x</button>
+              <button type="button" class="pill" data-sc-rewatch="1.15">High 1.15x</button>
+            </div>
+          </div>
+          <div>
+            <div class="lbl" style="margin-bottom:0.25rem">Scouting Risk</div>
+            <div class="war-seg-group" id="scBlindGroup">
+              <button type="button" class="pill active" data-sc-blind="1.0">Seen It</button>
+              <button type="button" class="pill" data-sc-blind="0.85">Blind Buy (0.85x)</button>
+            </div>
+          </div>
+          <div>
+            <div class="lbl" style="margin-bottom:0.25rem">My Rating (60% Weight)</div>
+            <select class="status-select" id="scStarsSelect" aria-label="My star rating">
+              <option value="0">None</option>
+              <option value="0.5">0.5 &#9733;</option>
+              <option value="1">1 &#9733;</option>
+              <option value="1.5">1.5 &#9733;</option>
+              <option value="2">2 &#9733;</option>
+              <option value="2.5">2.5 &#9733;</option>
+              <option value="3">3 &#9733;</option>
+              <option value="3.5">3.5 &#9733;</option>
+              <option value="4">4 &#9733;</option>
+              <option value="4.5">4.5 &#9733;</option>
+              <option value="5">5 &#9733;</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="war-card" id="scResultCard">
+        <div class="war-top">
+          <div class="war-big-wrap">
+            <span class="war-big" id="scWarVal">--</span>
+            <span class="war-tier" id="scWarTier">Enter Ratings</span>
+          </div>
+          <div class="war-verdict" id="scVerdict">READY TO SCOUT</div>
+        </div>
+        <div class="war-breakdown" id="scBreakdown"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:0.6rem">
+          <span id="scFitNote" style="font-family:var(--mono);font-size:0.68rem;color:var(--fg-dim)"></span>
+          <div style="display:flex;gap:0.4rem">
+            <button type="button" class="btn btn-sm" id="scAddWishBtn">+ Wishlist</button>
+            <button type="button" class="btn btn-sm btn-accent" id="scAddOwnedBtn">+ Add to Shelf</button>
+          </div>
         </div>
       </div>
     </div>
@@ -928,6 +1177,14 @@ img.poster-bg-blur {
           </select>
         </div>
         <div class="form-field" style="grid-column:1/-1">
+          <label>Ratings (for WAR calculation &mdash; optional)</label>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.5rem">
+            <input type="number" step="0.1" min="0" max="5" class="txt-input" id="addLb" placeholder="LB (0-5)">
+            <input type="number" step="0.1" min="0" max="10" class="txt-input" id="addImdb" placeholder="IMDb (0-10)">
+            <input type="number" step="1" min="0" max="100" class="txt-input" id="addRt" placeholder="RT %">
+          </div>
+        </div>
+        <div class="form-field" style="grid-column:1/-1">
           <label for="addGenres">Genres (comma-separated)</label>
           <input type="text" class="txt-input" id="addGenres" placeholder="Drama, Crime, Thriller">
         </div>
@@ -938,6 +1195,14 @@ img.poster-bg-blur {
         <div class="form-field" style="grid-column:1/-1">
           <label for="addSynopsis">Synopsis (optional)</label>
           <textarea id="addSynopsis" rows="3" placeholder="Short description..."></textarea>
+        </div>
+        <div class="form-field" style="grid-column:1/-1">
+          <label for="addMyReview">My Review / Letterboxd Log (optional)</label>
+          <textarea id="addMyReview" rows="3" placeholder="Paste your Letterboxd review or personal thoughts..."></textarea>
+        </div>
+        <div class="form-field" style="grid-column:1/-1">
+          <label for="addMyLbUrl">My Letterboxd Review URL (optional)</label>
+          <input type="url" class="txt-input" id="addMyLbUrl" placeholder="https://letterboxd.com/yourname/film/...">
         </div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:0.5rem">
@@ -960,14 +1225,16 @@ img.poster-bg-blur {
   const WATCHED_KEY = 'angels_lib_watched_v1';
   const FAV_KEY = 'angels_lib_favs_v1';
   const MY_RATING_KEY = 'angels_lib_my_ratings_v1';
+  const MY_REVIEW_KEY = 'angels_lib_my_reviews_v1';
+  const MY_LB_URL_KEY = 'angels_lib_my_lb_urls_v1';
   const STATUS_KEY = 'angels_lib_status_v1';
   const EDITS_KEY = 'angels_lib_edits_v1';
   const DELETED_KEY = 'angels_lib_deleted_v1';
   const CUSTOM_ADDED_KEY = 'angels_lib_added_v1';
   const TMDB_KEY = 'angels_lib_tmdb_key';
   const OMDB_KEY = 'angels_lib_omdb_key';
-
-  // Official Criterion Collection spine numbers
+  const GH_SYNC_KEY = 'angels_lib_gh_sync_v1';
+  const BOUTIQUE_LABELS = new Set(['Criterion', 'Arrow Video', 'Shout Factory', 'Shout! Studios', 'GKIDS / Shout Factory', 'StudioCanal', 'Kino Lorber', 'MUBI', 'Discotek Media']);
   const CRITERION_SPINES = {
     45:'1300', 46:'1286', 47:'1243', 154:'856', 155:'857', 156:'858', 157:'859',
     160:'1159', 216:'458', 293:'1302', 294:'13', 295:'306', 296:'453',
@@ -975,7 +1242,8 @@ img.poster-bg-blur {
     303:'654', 304:'1214', 305:'594', 306:'52-53', 307:'52', 308:'53',
     309:'1073', 310:'779', 311:'58', 312:'1213', 313:'1332', 314:'1333',
     317:'1130', 318:'1254', 319:'1285', 320:'1198', 321:'1307', 325:'551',
-    350:'1000', 366:'1242', 367:'1220', 368:'26', 369:'959'
+    350:'1000', 366:'1242', 367:'1220', 368:'26', 369:'959', 389:'170', 390:'57',
+    399:'12', 400:'842', 401:'1318', 402:'1191', 403:'1287'
   };
 
   // Inject Android / PWA Web App Manifest with branded Deep Green & Amber icon
@@ -1008,7 +1276,7 @@ img.poster-bg-blur {
     "GKIDS / Shout Factory","Magnolia Pictures","Disney / Lucasfilm","Fox / Lucasfilm",
     "WTTW Network Chicago","Sony Pictures Classics","The Weinstein Company","Disney",
     "MGM / UA","Warner Bros. / DC","Toho","Kepler Interactive","Sega","Bandai Namco",
-    "PBS","Rockstar Games","Universal/DreamWorks"
+    "PBS","Rockstar Games","Universal/DreamWorks","Kino Lorber","MUBI","Discotek Media"
   ];
   const _T = ["Film","Box Set","TV Series","Video Game","Documentary"];
   const _G = [
@@ -1153,7 +1421,7 @@ img.poster-bg-blur {
     [133,"Nothing to Lose",1997,"Steve Oedekerk",2,24,"",0,"",[3,0],[6.3,32,3.0],"Thinking he just caught his wife cheating with his boss, a mild-mannered ad executive snaps. When a fast-talking carjacker climbs into his passenger seat, he floors it into the Arizona desert instead, and the unlikely pair plots to rob his own company's safe."],
     [134,"The Outsiders",1983,"Francis Ford Coppola",2,1,"",0,"",[6],[7.0,68,3.5],"In 1965 Tulsa, working-class Greasers and wealthy Socs clash across drive-ins and vacant lots until a late-night park fight turns fatal. Forced into hiding at an abandoned country church, two teenage boys hold onto Robert Frost poetry and each other while their world closes in."],
     [135,"Pirates of the Caribbean: The Curse of the Black Pearl",2003,"Gore Verbinski",2,35,"",0,"",[0,1],[8.1,80,3.9],"When a ghostly crew of cursed pirates raids Port Royal and kidnaps the governor's daughter for her Aztec gold medallion, an earnest blacksmith breaks a swaggering, rum-soaked captain out of jail to steal a ship and chase them across the Caribbean."],
-    [136,"Planet of the Apes",1968,"Franklin J. Schaffner",2,9,"",0,"",[12,6],[8.0,87,3.8],"Crash-landing on a desolate world after a centuries-long deep-space voyage, a cynical astronaut is captured by an advanced civilization of articulate apes who treat mute humans as livestock. Fighting to prove his intelligence, he flees into the Forbidden Zone toward a shattering truth."],
+    [136,"Planet of the Apes",2001,"Tim Burton",2,9,"",0,"",[12,0],[5.7,43,2.4],"Chasing a lost chimp into an electromagnetic space storm, an Air Force astronaut crash-lands on an uncharted planet where intelligent apes rule over enslaved humans. Teaming up with a rebellious chimpanzee activist and a band of human fugitives, he races back to his ruined spacecraft toward a notoriously bizarre twist ending."],
     [137,"A Raisin in the Sun",1961,"Daniel Petrie",2,3,"",0,"",[6],[8.0,90,4.0],"Crowded into a tiny South Side Chicago apartment, three generations of the Younger family collide over how to spend a $10,000 life insurance check: a house in an all-white neighborhood, medical school tuition, or a risky liquor store investment. Every dollar carries the weight of a deferred dream."],
     [138,"Running on Empty",1988,"Sidney Lumet",2,1,"",0,"",[6],[7.5,91,3.9],"For fifteen years, two former 1960s antiwar radicals have kept their family one step ahead of the FBI, changing names and towns at a moment's notice. When their gifted seventeen-year-old son auditions for Juilliard and falls in love, staying together means giving up his future."],
     [139,"Sex and the City: The Movie",2008,"Michael Patrick King",2,16,"",0,"",[3,11],[5.6,50,2.8],"Four years after the series finale, Carrie and Big finally plan a Manhattan wedding that spirals into cold feet, a bruised Mexico honeymoon, and a year of rebuilding alongside Samantha, Charlotte, and Miranda."],
@@ -1343,7 +1611,7 @@ img.poster-bg-blur {
     [323,"Poetic Justice",1993,"John Singleton",0,0,"",0,"Part of John Singleton's Hood Trilogy (#321)",[6,11],[5.9,23,2.9],"Withdrawing into poetry after witnessing her boyfriend's murder, a young South Central hairdresser reluctantly hops aboard a mail truck headed to Oakland, sparring with and slowly opening up to an opinionated postal worker along the Pacific coast."],
     [324,"Baby Boy",2001,"John Singleton",0,0,"",0,"Part of John Singleton's Hood Trilogy (#321)",[6,11],[6.5,71,3.6],"Still living with his mother in South Central Los Angeles at twenty, unemployed Jody juggles two women, two kids, and a volatile new stepfather moving into the house. Forced to confront his own jealousy and arrested adolescence, he has to decide whether he will finally grow up."],
     [325,"Cronos",1993,"Guillermo del Toro",0,0,"551",0,"",[8,7],[6.7,90,3.5],"Inside the base of a wooden archangel, a gentle Mexican antique dealer discovers a sixteenth-century golden clockwork scarab that restores his youth at the price of a growing thirst for blood, while a dying billionaire sends his brutal nephew to take it."],
-    [326,"Alfred Hitchcock 15-Film Collection",null,"Alfred Hitchcock",0,2,"",1,"Amazon BF 2026 - 15 films - replacement coming (original arrived broken)",[13,10],null,"Fifteen masterclasses in suspense spanning three decades, from wartime sabotage and sunlit wrong-man chases to motel showers, circling birds, and voyeuristic courtyards."],
+    [326,"Alfred Hitchcock 15-Film Collection",null,"Alfred Hitchcock",0,2,"",1,"Amazon BF 2026 - 15 films",[13,10],null,"Fifteen masterclasses in suspense spanning three decades, from wartime sabotage and sunlit wrong-man chases to motel showers, circling birds, and voyeuristic courtyards."],
     [327,"Saboteur",1942,"Alfred Hitchcock",0,2,"",0,"Part of Alfred Hitchcock 15-Film Collection (#326)",[13],[7.0,82,3.5],"Framed for a deadly arson attack at his California aircraft plant, a worker goes on the run across America in handcuffs, dragging a reluctant billboard model along as he tracks a fifth-column spy ring all the way to the torch of the Statue of Liberty."],
     [328,"Shadow of a Doubt",1943,"Alfred Hitchcock",0,2,"",0,"Part of Alfred Hitchcock 15-Film Collection (#326)",[13],[7.8,100,4.1],"Thrilled when her glamorous, worldly namesake uncle arrives for a surprise visit in sleepy Santa Rosa, a bright teenage girl gradually notices chilling clues linking him to the 'Merry Widow' murders, turning a sunlit family home into a quiet duel of nerves."],
     [329,"Rope",1948,"Alfred Hitchcock",0,2,"",0,"Part of Alfred Hitchcock 15-Film Collection (#326)",[13],[7.9,93,3.9],"Strangling a former classmate purely to prove their intellectual superiority, two arrogant young men hide the body inside a wooden chest and serve dinner right off the lid to the victim's family and their suspicious old professor in unbroken, real-time suspense."],
@@ -1405,7 +1673,71 @@ img.poster-bg-blur {
     [385,"The Bodyguard from Beijing",1994,"Corey Yuen",3,5,"HKCC #5",0,"Part of The Jet Li Collection (#380)",[0,13],[6.4,null,3.3],"Assigned to protect the sole eyewitness to a Hong Kong triad murder, a stoic, by-the-book mainland Chinese bodyguard turns her luxury penthouse into a fortified bunker. Clashing over her reckless independence while quiet feelings grow between them, he braces for an all-out midnight siege by a vengeful assassin squad."],
     [386,"Tiger on the Beat I & II",null,"Lau Kar-leung",3,5,"HKCC #33-34",1,"GRUV Dec 2026 - 2 films",[0,3],null,"Two wild, stunt-packed Hong Kong buddy-cop action comedies from martial-arts legend Lau Kar-leung, famous for outrageous physical comedy, shotgun shootouts, and an unforgettable chainsaw duel."],
     [387,"Tiger on the Beat",1988,"Lau Kar-leung",3,5,"HKCC #33",0,"Part of Tiger on the Beat I & II (#386)",[0,3],[6.8,null,3.5],"A lazy, womanizing veteran detective who bends every rule gets stuck training a straitlaced, kung-fu-trained rookie during a sprawling heroin-smuggling investigation. Their bickering escalates into shotgun brawls, outrageous stunts, and a ferocious finale pitting chainsaws against sheer grit."],
-    [388,"Tiger on the Beat 2",1990,"Lau Kar-leung",3,5,"HKCC #34",0,"Part of Tiger on the Beat I & II (#386)",[0,3],[6.2,null,3.1],"A laid-back Hong Kong cop coasting toward retirement is paired with a hotheaded, martial-arts-obsessed cousin from the mainland when a murdered informant's runaway witness pulls them into a deadly syndicate plot. Packed with rapid-fire choreography, slapstick chases, and bone-crunching finale stunts."]
+    [388,"Tiger on the Beat 2",1990,"Lau Kar-leung",3,5,"HKCC #34",0,"Part of Tiger on the Beat I & II (#386)",[0,3],[6.2,null,3.1],"A laid-back Hong Kong cop coasting toward retirement is paired with a hotheaded, martial-arts-obsessed cousin from the mainland when a murdered informant's runaway witness pulls them into a deadly syndicate plot. Packed with rapid-fire choreography, slapstick chases, and bone-crunching finale stunts."],
+    [389,"Trouble in Paradise",1932,"Ernst Lubitsch",0,0,"170",0,"B&N 50% Sale",[3,11],[8.0,95,4.1],"Two effortlessly charming European jewel thieves fall madly in love while pickpocketing each other in Venice, then team up to fleece a wealthy Parisian perfume heiress. Their sleek con turns unexpectedly complicated when the heiress starts falling for the gentleman crook."],
+    [390,"Charade",1963,"Stanley Donen",0,0,"57",0,"B&N 50% Sale",[10,13],[7.8,94,4.0],"Returning from an Alpine ski trip to find her husband murdered and their Paris apartment emptied, a young widow is hunted by three ruthless ex-wartime cronies looking for a missing quarter-million dollars. Her only ally is a suave stranger whose identity keeps changing."],
+    [391,"Falling Down",1993,"Joel Schumacher",0,6,"",0,"Limited Edition 4K UHD",[4,6],[7.6,74,3.7],"Trapped in blistering Los Angeles gridlock on his daughter's birthday, an unemployed defense worker abandons his car and sets out on foot across the city, snapping at every petty indignity in his path while a retiring LAPD detective tracks his escalating trail of chaos."],
+    [392,"Jackie Chan's Breakout Hits!",null,"Various",0,6,"",1,"10-disc Limited Edition - 6 films",[0,3],null,"Six mid-1990s martial-arts showcases restored in 4K by Arrow Video, chronicling Jackie Chan's explosive leap from Hong Kong action icon to global superstardom across bone-crunching stunts and crowd-pleasing comedy."],
+    [393,"Drunken Master II",1994,"Lau Kar-leung / Jackie Chan",0,6,"",0,"Part of Jackie Chan's Breakout Hits! (#392)",[0,3],[7.5,84,4.1],"Caught accidentally smuggling a priceless imperial jade seal out of China, young martial artist Wong Fei-hung defies his pacifist father by unleashing the wild, unpredictable Drunken Boxing style against ruthless British artifact thieves and their steel-mill enforcers."],
+    [394,"Rumble in the Bronx",1995,"Stanley Tong",0,6,"",0,"Part of Jackie Chan's Breakout Hits! (#392)",[0,3],[6.7,81,3.4],"Visiting New York for his uncle's wedding, a polite Hong Kong cop steps in to defend his family's corner market from a rowdy biker gang, only to stumble into a violent diamond-syndicate war complete with rooftop leaps, shopping carts, and a runaway hovercraft."],
+    [395,"Thunderbolt",1995,"Gordon Chan",0,6,"",0,"Part of Jackie Chan's Breakout Hits! (#392)",[0,13],[6.3,40,3.0],"After a skilled Hong Kong mechanic and part-time race car driver helps police capture a lethal street-racing criminal, the syndicate breaks him out and kidnaps the mechanic's sisters to force a high-stakes rematch on a Japanese racetrack."],
+    [396,"Police Story 4: First Strike",1996,"Stanley Tong",0,6,"",0,"Part of Jackie Chan's Breakout Hits! (#392)",[0,3],[6.6,81,3.3],"Recruited by the CIA and Russian intelligence to track a stolen nuclear warhead, Inspector Chan Ka-kui snowboards away from armed mercenaries in Ukraine and dives into shark-infested waters in Australia—armed with a stepladder and sheer improvisation."],
+    [397,"Mr. Nice Guy",1997,"Sammo Hung",0,6,"",0,"Part of Jackie Chan's Breakout Hits! (#392)",[0,3],[6.2,43,3.0],"A cheerful Melbourne TV chef accidentally winds up with a videotape capturing a brutal mob drug deal, sending rival crime bosses and motorcycle thugs tearing through city streets, construction sites, and shopping malls to get it back."],
+    [398,"Who Am I?",1998,"Benny Chan / Jackie Chan",0,6,"",0,"Part of Jackie Chan's Breakout Hits! (#392)",[0,3],[6.8,56,3.5],"Left stranded in the South African bush with total amnesia after a covert CIA mission is sabotaged from within, a lone surviving commando pieces together his identity while fighting corrupt agents from Johannesburg to the glass rooftop of a Rotterdam skyscraper."],
+    [399,"This Is Spinal Tap",1984,"Rob Reiner",0,0,"12",0,"Wishlist - Wait for 4K UHD (skip Blu-ray)",[3,9],[7.9,98,4.1],"Documentarian Marty DiBergi follows England's loudest, most dim-witted heavy metal band across a disastrous 1982 American comeback tour plagued by miniature Stonehenge props, spontaneously combusting drummers, and amplifiers that go to eleven.","Wishlist"],
+    [400,"Akira Kurosawa's Dreams",1990,"Akira Kurosawa",0,0,"842",0,"Wishlist - B&N 50% Sale target",[7,6],[7.7,68,4.0],"Structured as eight lush, painterly vignettes drawn from the director's own recurring dreams, this late-career anthology drifts from sunlit fox weddings and peach-orchard spirits to a walk inside Vincent van Gogh's canvases.","Wishlist"],
+    [401,"Alice Doesn't Live Here Anymore",1974,"Martin Scorsese",0,0,"1318",0,"Wishlist - B&N 50% Sale target",[6,11],[7.3,92,3.8],"Suddenly widowed in New Mexico, a sharp-tongued mother packs up her precocious twelve-year-old son and drives west toward Monterey to chase her long-deferred singing dream, finding grit, sisterhood, and unexpected love along the highway.","Wishlist"],
+    [402,"The Trial",1962,"Orson Welles",0,0,"1191",0,"Wishlist - B&N 50% Sale target",[6,10],[7.6,84,4.0],"Waking up on his birthday to find two detectives arresting him for an unnamed crime, a bewildered office clerk wanders through cavernous, shadowy hallways and absurd courtrooms in Orson Welles's towering adaptation of Franz Kafka.","Wishlist"],
+    [403,"House Party",1990,"Reginald Hudlin",0,0,"1287",0,"Wishlist - B&N 50% Sale target",[3,9],[6.5,94,3.3],"Grounded by his strict father on the night of his best friend's legendary house party, a high-top-faded teenager sneaks out the window and dodges neighborhood bullies, angry cops, and rival crews to make it to the dance floor.","Wishlist"],
+    [404,"Blue Velvet",1986,"David Lynch",0,0,"978",0,"Wishlist - Criterion 4K target",[10,13],[7.7,95,4.1],"After discovering a severed human ear in a sunlit field near his hometown, a curious college student slips beneath white-picket-fence suburbia into a surreal nightmare of lounge singers, oxygen masks, and violent obsession.","Wishlist"],
+    [405,"Barry Lyndon",1975,"Stanley Kubrick",0,0,"899",0,"Wishlist - Criterion 4K target",[6,14],[8.1,88,4.4],"Shot in natural light and pure candlelight, an opportunistic eighteenth-century Irish rogue schemes his way from battlefield deserter and card sharp into the English aristocracy, only to watch hubris and grief dismantle everything he stole.","Wishlist"],
+    [406,"La Haine",1995,"Mathieu Kassovitz",0,0,"383",0,"Wishlist - Criterion 4K target",[4,6],[8.1,96,4.5],"Shot in stark black and white over twenty-four ticking hours after a Paris housing-project riot leaves their friend in a coma, three young men wander the city with a lost police revolver and a fuse burning down to zero.","Wishlist"],
+    [407,"McCabe & Mrs. Miller",1971,"Robert Altman",0,0,"827",0,"Wishlist - Criterion 4K target",[15,6],[7.6,86,4.0],"In a rain-soaked 1902 Pacific Northwest mining town, a smooth-talking gambler and a razor-sharp cockney madam turn a muddy settlement into a thriving boomtown, until a ruthless mining company sends hired killers to buy them out.","Wishlist"],
+    [408,"After Hours",1985,"Martin Scorsese",0,0,"1187",0,"Wishlist - Criterion 4K target",[3,13],[7.6,89,4.2],"Hoping for a spontaneous midnight date in SoHo after a dull day of word-processing, a mild-mannered Manhattan office worker loses his twenty-dollar bill out a cab window and gets trapped in an escalating labyrinth of eccentric night owls and vigilante mobs.","Wishlist"],
+    [409,"The Seventh Seal",1957,"Ingmar Bergman",0,0,"11",0,"Wishlist - Criterion 4K target",[6,7],[8.1,93,4.3],"Returning from the Crusades to a plague-ravaged Sweden, a disillusioned knight challenges the hooded figure of Death to a high-stakes game of chess, stalling for time to find one meaningful act before the board is cleared.","Wishlist"],
+    [410,"The Big Heat",1953,"Fritz Lang",0,0,"1248",0,"Wishlist - Criterion 4K target",[4,13],[7.9,97,4.1],"When a routine police suicide investigation blows open a citywide mob syndicate, an incorruptible homicide detective turns in his badge after a brutal retaliation and wages a scorching one-man vendetta alongside a scarred gangster's moll.","Wishlist"],
+    [411,"Pat Garrett and Billy the Kid",1973,"Sam Peckinpah",0,0,"1223",0,"Wishlist - Criterion 4K target",[15,6],[7.2,85,3.8],"Hired by New Mexico cattle barons to clean up the territory, an aging lawman rides out to hunt down his former outlaw friend Billy the Kid across a dusty, elegiac West scored by Bob Dylan.","Wishlist"],
+    [412,"Uncut Gems",2019,"Benny Safdie / Josh Safdie",0,0,"1097",0,"Wishlist - Criterion 4K target",[4,13],[7.4,91,4.0],"Juggling loan sharks, a crumbling marriage, and a prized Ethiopian black opal loaned to Celtics star Kevin Garnett, a charismatic Manhattan Diamond District jeweler bets everything he has on one impossible parlay.","Wishlist"],
+    [413,"Breathless",1960,"Jean-Luc Godard",0,0,"408",0,"Wishlist - Criterion 4K target",[4,6],[7.7,96,4.0],"After stealing a car and impulsively shooting a motorcycle cop on the road to Paris, a Bogart-imitating young crook hides out with an American Herald Tribune seller while dodging the police in jump-cut French New Wave style.","Wishlist"],
+    [414,"Wings of Desire",1987,"Wim Wenders",0,0,"490",0,"Wishlist - Criterion 4K target",[6,7],[7.9,98,4.3],"Gliding unseen above divided Berlin to listen to the quiet thoughts of its lonely citizens, an immortal angel falls in love with a melancholic trapeze artist and longs to trade eternity for coffee, color, and mortal touch.","Wishlist"],
+    [415,"The Irishman",2019,"Martin Scorsese",0,0,"1058",0,"Wishlist - Criterion 4K target",[4,6],[7.8,95,3.9],"Looking back from a quiet nursing home, a former WWII truck driver recounts his decades as a loyal Mafia hitman caught between Pennsylvania crime boss Russell Bufalino and fiery Teamsters leader Jimmy Hoffa.","Wishlist"],
+    [416,"Kung Fu Hustle",2004,"Stephen Chow",0,3,"",0,"Wishlist - 4K UHD target",[0,3],[7.7,91,4.0],"In 1940s Shanghai, a wannabe gangster tries to extort a rundown tenement called Pig Sty Alley to impress the feared Axe Gang, unknowingly awakening a hidden neighborhood of retired kung-fu grandmasters.","Wishlist"],
+    [417,"Parasite",2019,"Bong Joon-ho",0,0,"1054",0,"Wishlist - 4K UHD Upgrade (currently own Blu-ray)",[13,6],[8.5,99,4.6],"Scrapping by in a cramped semi-basement apartment, a clever, unemployed Seoul family infiltrates the sunlit modernist mansion of a wealthy tech executive one fake credential at a time.","Wishlist"],
+    [418,"Pulp Fiction",1994,"Quentin Tarantino",0,4,"",0,"Wishlist - 4K UHD Upgrade (currently own Blu-ray)",[4,6],[8.9,92,4.4],"Two philosophical hitmen chasing a glowing briefcase, a washed-up boxer who refuses to take a dive, a gangster's thrill-seeking wife, and a pair of jumpy diner robbers collide across a scrambled Los Angeles timeline.","Wishlist"],
+    [419,"Oldboy",2003,"Park Chan-wook",0,6,"",0,"Wishlist - 4K UHD Upgrade (currently own Blu-ray)",[0,13],[8.4,82,4.3],"Snatched off a rainy Seoul street and locked inside a private hotel room for fifteen years with no explanation, an ordinary businessman is suddenly dumped onto a rooftop with five days to uncover why he was caged.","Wishlist"],
+    [420,"Taxi Driver",1976,"Martin Scorsese",0,3,"",0,"Wishlist - Non-Criterion 4K target",[4,6],[8.2,90,4.1],"An insomniac Vietnam veteran takes the night shift driving a yellow cab through the steam and neon rot of 1970s New York, spiraling from quiet alienation into an explosive obsession with cleansing the streets.","Wishlist"],
+    [421,"Se7en",1995,"David Fincher",0,1,"",0,"Wishlist - Non-Criterion 4K target",[4,13],[8.6,84,4.3],"In a rain-drenched, unnamed metropolis, a retiring homicide detective and his hotheaded young replacement hunt a meticulous serial killer staging gruesome murders modeled on the seven deadly sins.","Wishlist"],
+    [422,"Interstellar",2014,"Christopher Nolan",0,4,"",0,"Wishlist - Non-Criterion 4K target",[12,6],[8.7,73,4.4],"With Dust Bowl blights choking Earth's last crops, a former NASA pilot leaves his children behind to steer a deep-space crew through a wormhole near Saturn in search of a habitable new home.","Wishlist"],
+    [423,"The Maltese Falcon",1941,"John Huston",0,1,"",0,"Wishlist - Non-Criterion 4K target",[4,10],[8.0,99,4.0],"When his partner is gunned down tailing a shady client in fog-shrouded San Francisco, cynical private eye Sam Spade gets tangled with a deceptive femme fatale and a trio of ruthless treasure hunters chasing a priceless jeweled statuette.","Wishlist"],
+    [424,"Decision to Leave",2022,"Park Chan-wook",0,46,"",0,"Wishlist - Non-Criterion 4K target",[10,11],[7.3,94,4.0],"Investigating a man's fatal plunge from a mountain peak, an insomniac Busan detective grows dangerously infatuated with the dead man's enigmatic Chinese widow—even as she remains his prime suspect.","Wishlist"],
+    [425,"Volver",2006,"Pedro Almodóvar",0,33,"",0,"Wishlist - Non-Criterion 4K target",[6,3],[7.6,91,4.0],"Working three jobs in Madrid to protect her teenage daughter, a fiercely resilient woman covers up a sudden domestic tragedy just as the ghost of her late mother seemingly returns to settle old family secrets.","Wishlist"],
+    [426,"Mona Lisa",1986,"Neil Jordan",0,27,"",0,"Wishlist - Non-Criterion 4K target",[4,6],[7.3,97,3.8],"Fresh out of prison after taking the fall for a ruthless London crime boss, a gruff ex-con is hired to chauffeur a poised high-end call girl across the city, falling hard as he helps her search the neon underworld for a missing friend.","Wishlist"],
+    [427,"Diva",1981,"Jean-Jacques Beineix",0,27,"",0,"Wishlist - Non-Criterion 4K target",[13,4],[7.2,98,3.8],"After a moped-riding Parisian postman secretly bootlegs a reclusive opera diva's recital, a second cassette exposing a corrupt police chief lands in his saddlebag, sending hitmen and cops tearing after him across neon-lit Paris.","Wishlist"],
+    [428,"Rolling Thunder",1977,"John Flynn",0,5,"",0,"Wishlist - Non-Criterion 4K target",[0,4],[7.0,88,3.8],"Returning to Texas after seven years in a Vietnamese POW camp, a stoic Air Force major loses his family and his right hand to brutal home invaders, strapping on a steel hook and crossing into Mexico with a fellow veteran for ice-cold payback.","Wishlist"],
+    [429,"The Train",1964,"John Frankenheimer",0,45,"",0,"Wishlist - Non-Criterion 4K target",[14,0],[7.8,100,4.0],"In August 1944, as Allied troops close in on Paris, a fanatical German colonel loads France's greatest museum paintings onto an armored locomotive, forcing a reluctant French rail inspector and the Resistance to sabotage the line using real colliding trains.","Wishlist"],
+    [430,"Carlito's Way",1993,"Brian De Palma",0,6,"",0,"Wishlist - Non-Criterion 4K target",[4,6],[7.9,84,4.0],"Freed from prison on a technicality after five years, a legendary Puerto Rican gangster swears off the streets to run a nightclub and escape to Paradise with his ex-lover, only for his cocaine-addled lawyer to drag him back into one final bloodbath.","Wishlist"],
+    [431,"The Taking of Pelham One Two Three",1974,"Joseph Sargent",0,45,"",0,"Wishlist - Non-Criterion 4K target",[4,13],[7.6,100,4.0],"Four trench-coated, color-coded gunmen hijack a Manhattan subway car and demand one million dollars in sixty minutes—promising to execute a passenger for every minute late while a sardonic transit cop races to outwit them.","Wishlist"],
+    [432,"Who Framed Roger Rabbit",1988,"Robert Zemeckis",0,24,"",0,"Wishlist - Non-Criterion 4K target",[2,3],[7.7,96,4.0],"In 1947 Hollywood, where cartoon characters live alongside humans, a hard-drinking, toon-hating private detective becomes the only hope for a frantic animated rabbit framed for murdering a studio tycoon.","Wishlist"],
+    [433,"Wild Tales",2014,"Damián Szifron",1,33,"",0,"Wishlist - Latin American Blu-ray target",[3,13],[8.1,94,4.2],"Six darkly hilarious Argentine vignettes push ordinary people past the breaking point—from a road-rage duel in the desert and a rigged airplane passenger list to a wedding reception that spirals into glorious chaos.","Wishlist"],
+    [434,"The Secret in Their Eyes",2009,"Juan José Campanella",1,33,"",0,"Wishlist - Latin American Blu-ray target",[4,10],[8.2,89,4.2],"Hoping to write a novel about an unsolved 1974 murder that still haunts him, a retired Buenos Aires legal counselor reopens the case—and the unspoken love he carried for his former department chief.","Wishlist"],
+    [435,"Nine Queens",2000,"Fabián Bielinsky",1,33,"",0,"Wishlist - Latin American Blu-ray target",[4,13],[7.9,92,4.0],"Teaming up for twenty-four hours in Buenos Aires, a veteran grifter and a sharp young hustler try to unload a forged sheet of priceless Weimar stamps on a wealthy Spanish collector before anyone realizes who is conning whom.","Wishlist"],
+    [436,"Canoa: A Shameful Memory",1976,"Felipe Cazals",1,0,"869",0,"Wishlist - Latin American Blu-ray target",[6,13],[7.7,92,4.1],"Shot in chilling docudrama style, five young university employees seeking shelter from a rainstorm in a remote Mexican village are denounced as communists by a fanatical priest, igniting a terrifying mob siege.","Wishlist"],
+    [437,"Pixote",1980,"Héctor Babenco",1,0,"1065",0,"Wishlist - Latin American Blu-ray target",[4,6],[8.0,94,4.2],"Escaping a brutal São Paulo juvenile detention center with a handful of fellow runaways, a ten-year-old street kid tries to survive in Brazil's underworld of petty robberies, drug deals, and makeshift family.","Wishlist"],
+    [438,"Memories of Underdevelopment",1968,"Tomás Gutiérrez Alea",1,0,"938",0,"Wishlist - Latin American Blu-ray target",[6],[7.8,95,4.1],"After his wealthy family flees Havana for Miami following the Cuban Revolution, a detached bourgeois intellectual stays behind, drifting through the changing city as the Missile Crisis looms.","Wishlist"],
+    [439,"La Llorona",2019,"Jayro Bustamante",1,0,"1174",0,"Wishlist - Latin American Blu-ray target",[8,6],[6.7,96,3.6],"When an aging Guatemalan general's genocide conviction is overturned, protesters besiege his gated mansion while a quiet new Indigenous housekeeper arrives—bringing weeping spirits through the hallways.","Wishlist"],
+    [440,"La Ciénaga",2001,"Lucrecia Martel",1,0,"742",0,"Wishlist - Latin American Blu-ray target",[6],[7.1,88,3.8],"During a suffocatingly humid summer in northern Argentina, two intertwined bourgeois families drink beside a mossy swimming pool while quiet tensions, class resentments, and simmering dread creep closer.","Wishlist"],
+    [441,"City of God",2002,"Fernando Meirelles / Kátia Lund",1,19,"",0,"Wishlist - Latin American Blu-ray target",[4,6],[8.6,91,4.5],"Growing up in the sun-baked Rio de Janeiro housing project known as the City of God, an aspiring photographer chronicles two decades of escalating gang warfare led by the ruthless Lil' Zé.","Wishlist"],
+    [442,"Bacurau",2019,"Kleber Mendonça Filho / Juliano Dornelles",1,45,"",0,"Wishlist - Latin American Blu-ray target",[13,15],[7.3,93,3.9],"Days after their beloved matriarch dies, residents of a remote Brazilian backlands village realize their town has vanished from satellite maps—and that armed foreign mercenaries have come to hunt them.","Wishlist"],
+    [443,"Deep Cover",1992,"Bill Duke",1,0,"1085",0,"Wishlist - Deep-Cut Blu-ray target",[4,13],[7.0,88,3.7],"Recruited by a shady DEA agent to infiltrate Los Angeles's cocaine pipeline, an idealistic patrolman climbs the cartel ladder so effectively that the line between his badge and his cover begins to vanish.","Wishlist"],
+    [444,"The Friends of Eddie Coyle",1973,"Peter Yates",1,0,"470",0,"Wishlist - Deep-Cut Blu-ray target",[4,13],[7.5,100,4.0],"Facing a fresh prison stretch in bleak 1970s Boston, a tired, small-time gunrunner tries to broker a deal with a federal agent—Quietly selling out his bank-robbing crew while hoping nobody notices.","Wishlist"],
+    [445,"Army of Shadows",1969,"Jean-Pierre Melville",1,0,"336",0,"Wishlist - Deep-Cut Blu-ray target",[14,13],[8.1,97,4.3],"Operating in the gray, rain-swept shadows of Nazi-occupied France, a tight-knit cell of Resistance fighters endures Gestapo interrogations, impossible moral choices, and the certainty that almost none of them will survive.","Wishlist"],
+    [446,"Mikey and Nicky",1976,"Elaine May",1,0,"957",0,"Wishlist - Deep-Cut Blu-ray target",[4,6],[7.5,89,4.1],"Convinced his mob boss has put a hit out on him, a paranoid small-time bookie calls his lifelong best friend to a Philly hotel room—kicking off one long, volatile night of bars, grudges, and raw betrayal.","Wishlist"],
+    [447,"Medium Cool",1969,"Haskell Wexler",1,0,"659",0,"Wishlist - Deep-Cut Blu-ray target",[6],[7.4,91,3.9],"A detached Chicago TV news cameraman who prides himself on never getting involved finds his cynicism crumbling as he films real protests outside the 1968 Democratic National Convention.","Wishlist"],
+    [448,"Tampopo",1985,"Juzo Itami",1,0,"868",0,"Wishlist - Deep-Cut Blu-ray target",[3],[7.9,100,4.2],"A cowboy-hatted Japanese truck driver rides into a struggling widow's roadside noodle shop and recruits an eccentric crew of culinary mentors to help her craft the ultimate bowl of ramen.","Wishlist"],
+    [449,"Fitzcarraldo",1982,"Werner Herzog",1,5,"",0,"Wishlist - Deep-Cut Blu-ray target",[1,6],[8.0,80,4.1],"Determined to build an opera house deep in the Peruvian Amazon, an eccentric rubber baron hires local tribes to haul a 320-ton steamship straight up and over a muddy jungle mountain.","Wishlist"],
+    [450,"Election",1999,"Alexander Payne",1,0,"901",0,"Wishlist - Deep-Cut Blu-ray target",[3],[7.3,92,3.8],"When an aggressively overachieving Omaha high school junior runs unopposed for student council president, a frustrated civics teacher recruits a dim-witted jock to beat her—sparking an all-out political war.","Wishlist"],
+    [451,"The Bullet Train",1975,"Junya Satō",1,47,"",0,"Wishlist - Deep-Cut Blu-ray target",[0,13],[7.2,80,3.7],"A trio of desperate radicals plants a pressure-triggered bomb aboard a Tokyo-to-Hakata Shinkansen bullet train that will detonate if its speed ever drops below 80 km/h—the original inspiration for Speed.","Wishlist"],
+    [452,"Runaway Train",1985,"Andrei Konchalovsky",1,45,"",0,"Wishlist - Deep-Cut Blu-ray target",[0,13],[7.2,87,3.8],"Breaking out of a brutal maximum-security Alaskan prison in dead winter, two hardened convicts hop aboard a freight locomotive whose engineer suffers a fatal heart attack—hurtling them into the frozen void with no brakes.","Wishlist"]
   ];
 
   function unpackEmbedded() {
@@ -1417,6 +1749,7 @@ img.poster-bg-blur {
         notes: r[8] || '', genres: (r[9] || []).map(i => _G[i]),
         synopsis: r[11] || ''
       };
+      if (r[12]) obj.status = r[12];
       if (r[10]) {
         obj.ratings = {};
         if (r[10][0] != null) obj.ratings.imdb = r[10][0];
@@ -1450,7 +1783,9 @@ img.poster-bg-blur {
     'Nintendo':{bg:'#c62828',fg:'#ffdfe0'}, 'Square Enix':{bg:'#283593',fg:'#d8defa'},
     'Bandai Namco':{bg:'#d44d00',fg:'#ffe2cc'}, 'Ubisoft':{bg:'#1a2b7c',fg:'#d8e0ff'},
     'Sega':{bg:'#0055a5',fg:'#d6ecff'}, 'Rockstar Games':{bg:'#d48c0e',fg:'#1a1408'},
-    'Kepler Interactive':{bg:'#3b2654',fg:'#e8dcf7'}
+    'Kepler Interactive':{bg:'#3b2654',fg:'#e8dcf7'},
+    'Kino Lorber':{bg:'#243b53',fg:'#d9e2ec'}, 'MUBI':{bg:'#102a43',fg:'#e0fcff'},
+    'Discotek Media':{bg:'#5a189a',fg:'#f3e8ff'}
   };
   const FORMAT_COLORS = {
     '4K UHD':{bg:'#181818',fg:'#f0be67'}, '4K UHD + Blu-ray':{bg:'#181818',fg:'#f0be67'},
@@ -1479,13 +1814,16 @@ img.poster-bg-blur {
   let favOnly = false;
   let unwatchedOnly = false;
   let missingOnly = false;
-  let statusFilter = 'all';
+  let statusFilter = 'shelf';
+  let prevShelfViewState = null;
   let isolatedGroup = null;
   let editingItemId = null;
 
   let watchedMap = loadJson(WATCHED_KEY, {});
   let favMap = loadJson(FAV_KEY, {});
   let myRatingMap = loadJson(MY_RATING_KEY, {});
+  let myReviewMap = loadJson(MY_REVIEW_KEY, {});
+  let myLbUrlMap = loadJson(MY_LB_URL_KEY, {});
   let statusMap = loadJson(STATUS_KEY, {});
   let editsMap = loadJson(EDITS_KEY, {});
   let deletedMap = loadJson(DELETED_KEY, {});
@@ -1533,6 +1871,231 @@ img.poster-bg-blur {
   function imdbCl(v) { return v >= 8 ? 'sc-g' : v >= 7 ? 'sc-y' : v >= 6 ? 'sc-a' : v >= 5 ? 'sc-o' : 'sc-r'; }
   function rtCl(v) { return v >= 90 ? 'sc-g' : v >= 75 ? 'sc-y' : v >= 60 ? 'sc-a' : v >= 40 ? 'sc-o' : 'sc-r'; }
   function lbCl(v) { return v >= 4 ? 'sc-g' : v >= 3.5 ? 'sc-y' : v >= 3 ? 'sc-a' : v >= 2.5 ? 'sc-o' : 'sc-r'; }
+  function warCl(v) { return v >= 6.5 ? 'sc-g' : v >= 4.8 ? 'sc-y' : v >= 2.5 ? 'sc-a' : v >= 0.0 ? 'sc-o' : 'sc-r'; }
+
+  // Sabermetrics Engine: Watch Above Replacement (WAR v2)
+  function computeCompositeScore(lb, imdb, rt) {
+    let sum = 0, w = 0;
+    if (lb != null && !isNaN(lb)) { sum += (lb * 20) * 0.45; w += 0.45; }
+    if (imdb != null && !isNaN(imdb)) { sum += (imdb * 10) * 0.35; w += 0.35; }
+    if (rt != null && !isNaN(rt)) { sum += rt * 0.20; w += 0.20; }
+    return w > 0 ? sum / w : null;
+  }
+
+  function getDirectorStatsOnShelf(dirName, excludeId) {
+    if (!dirName) return { count: 0, avgLb: null, qualified: false };
+    const norm = dirName.toLowerCase().trim();
+    if (!norm || norm === 'various') return { count: 0, avgLb: null, qualified: false };
+    const parts = norm.split(/[/,&]/).map(s => s.trim()).filter(s => s.length > 3);
+    if (!parts.length) return { count: 0, avgLb: null, qualified: false };
+    const matches = DATA.filter(x => {
+      if (excludeId && x.id === excludeId) return false;
+      if (!x.director || x.type === 'Box Set' || x.status === 'Wishlist') return false;
+      const xd = x.director.toLowerCase();
+      return parts.some(p => xd.includes(p));
+    });
+    if (!matches.length) return { count: 0, avgLb: null, qualified: false };
+    const lbs = matches.map(x => x.ratings && x.ratings.lb).filter(v => v != null && !isNaN(v));
+    const avgLb = lbs.length ? lbs.reduce((a, b) => a + b, 0) / lbs.length : null;
+    const hasPersonalLove = matches.some(x => favMap[x.id] || (myRatingMap[x.id] || 0) >= 4);
+    const qualified = (avgLb != null && avgLb >= 3.8) || hasPersonalLove;
+    return { count: matches.length, avgLb, qualified };
+  }
+
+  function isNicheShelfItem(d) {
+    if (!d) return false;
+    const blob = `${d.title || ''} ${d.director || ''} ${d.spine || ''} ${d.notes || ''} ${(d.genres || []).join(' ')}`.toLowerCase();
+    // Collecting niches: Hong Kong, Kaiju, Noir, Samurai, Spy
+    return /\b(hkcc|hong kong|john woo|ringo lam|tsui hark|johnnie to|stephen chow|jackie chan|jet li|lau kar-leung|infernal affairs|godzilla|kaiju|mothra|ghidorah|mechagodzilla|biollante|pacific rim|samurai|ronin|yojimbo|sanjuro|harakiri|lady snowblood|ghost dog|bond 50|007|james bond|bourne|double indemnity|thief|le samoura|blood simple|nightmare alley|charade)\b/.test(blob);
+  }
+
+  function computeShelfWar(d) {
+    if (!d || !d.ratings) return null;
+    const comp = computeCompositeScore(d.ratings.lb, d.ratings.imdb, d.ratings.rt);
+    if (comp == null) return null;
+    const myStars = myRatingMap[d.id] || 0;
+    const isFav = Boolean(favMap[d.id]);
+    const cFinal = myStars > 0 ? (0.60 * (20 * myStars) + 0.40 * comp) : comp;
+    const oWarRaw = (cFinal - 68) / 5;
+    const oWar = (isFav && oWarRaw < 0) ? 0 : oWarRaw;
+    let dWar = 0;
+    const is4k = d.format === '4K UHD' || d.format === '4K UHD + Blu-ray';
+    const isBoutique = BOUTIQUE_LABELS.has(d.label);
+    if (is4k) dWar = isBoutique ? 2.0 : 1.2;
+    else if (d.format === 'Blu-ray') dWar = isBoutique ? 1.2 : 0.4;
+    else if (d.format === 'DVD') dWar = -0.8;
+
+    const dirStats = getDirectorStatsOnShelf(d.director, d.id);
+    let fit = 0;
+    if (dirStats.count >= 1 && dirStats.qualified && oWarRaw > 0) fit += 0.5;
+    else if (dirStats.count === 0 && oWarRaw >= 2.0) fit += 0.3;
+    if (isNicheShelfItem(d)) fit += 0.3;
+    fit = Math.min(fit, 1.0);
+    const favBonus = isFav ? 2.0 : 0;
+
+    return Math.round((oWar + dWar + fit + favBonus) * 10) / 10;
+  }
+
+  function warTierLabel(war) {
+    if (war >= 6.5) return 'MVP / HOF';
+    if (war >= 4.8) return 'All-Star';
+    if (war >= 2.5) return 'Solid Starter';
+    if (war >= 0.0) return 'Replacement';
+    return 'DFA';
+  }
+  // Scout a Buy (WAR v2) Calculator
+  let scTier = 2.0, scTransfer = 0.0, scFourKExists = false, scNiche = false, scFav = false;
+  let scPark = 0.5, scRewatch = 1.0, scBlind = 1.0, scMyStars = 0;
+  let scFmtPreset = '4K UHD', scLblPreset = 'Criterion', scLookupMeta = {};
+
+  function updateScoutCalc() {
+    const title = (document.getElementById('scTitle').value || '').trim();
+    const dir = (document.getElementById('scDirector').value || '').trim();
+    const price = parseFloat(document.getElementById('scPrice').value);
+    const films = Math.max(1, parseInt(document.getElementById('scFilms').value, 10) || 1);
+    const lbVal = parseFloat(document.getElementById('scLb').value);
+    const imdbVal = parseFloat(document.getElementById('scImdb').value);
+    const rtVal = parseFloat(document.getElementById('scRt').value);
+
+    // Instant shelf duplicate / upgrade check
+    const dupEl = document.getElementById('scDupAlert');
+    let upgradeBonus = 0;
+    if (title.length >= 2) {
+      const norm = title.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const matches = DATA.filter(x => {
+        const xn = (x.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        return xn === norm || (norm.length >= 4 && (xn.includes(norm) || norm.includes(xn)));
+      }).slice(0, 4);
+      if (matches.length) {
+        const hasDvdOnly = matches.every(m => m.format === 'DVD');
+        if (hasDvdOnly && scFmtPreset !== 'DVD') upgradeBonus = 0.4;
+        dupEl.className = 'war-dup-alert show';
+        dupEl.innerHTML = `<strong>Shelf Match:</strong> You already have ${matches.map(m => `<em>${esc(m.title)}</em> (${esc(m.format || '?')}${m.status !== 'Owned' ? ', ' + esc(m.status) : ''})`).join(', ')}.${upgradeBonus ? ' <strong>DVD Upgrade (+0.4 Fit)</strong>' : ''}`;
+      } else {
+        dupEl.className = 'war-dup-alert show clean';
+        dupEl.innerHTML = `<strong>Shelf Check:</strong> Clean &mdash; not currently on your ${DATA.length}-title shelf.`;
+      }
+    } else {
+      dupEl.className = 'war-dup-alert';
+    }
+
+    const comp = computeCompositeScore(isNaN(lbVal) ? null : lbVal, isNaN(imdbVal) ? null : imdbVal, isNaN(rtVal) ? null : rtVal);
+    const warEl = document.getElementById('scWarVal');
+    const tierEl = document.getElementById('scWarTier');
+    const verdEl = document.getElementById('scVerdict');
+    const bkEl = document.getElementById('scBreakdown');
+    const fitNoteEl = document.getElementById('scFitNote');
+
+    // Hard Overrides (checked first — skip WAR calculation)
+    const doubleDipOverride = scFourKExists && scFmtPreset !== '4K UHD';
+    if (scTransfer <= -2.5 || doubleDipOverride) {
+      const isBotched = scTransfer <= -2.5;
+      warEl.textContent = 'SKIP';
+      warEl.className = 'war-big sc-r';
+      tierEl.textContent = 'Hard Override';
+      verdEl.textContent = isBotched ? 'PASS / BOTCHED TRANSFER' : 'PASS / WAIT FOR 4K';
+      verdEl.className = 'war-verdict v-pass';
+      bkEl.innerHTML = '';
+      fitNoteEl.textContent = isBotched
+        ? 'Sub-3.0 video score — WAR calculation skipped.'
+        : 'Superior 4K UHD exists — Spinal Tap Rule override (WAR calculation skipped).';
+      return;
+    }
+
+    if (comp == null) {
+      warEl.textContent = '--';
+      warEl.className = 'war-big';
+      tierEl.textContent = 'Enter Ratings';
+      verdEl.textContent = 'ENTER LB, IMDB, OR RT';
+      verdEl.className = 'war-verdict';
+      bkEl.innerHTML = '';
+      fitNoteEl.textContent = '';
+      return;
+    }
+
+    // 1. oWAR (with optional 60/40 personal stars when Seen It, Fav floor at 0.0, and rewatch scaling positive oWAR only)
+    const activeStars = scBlind < 1.0 ? 0 : scMyStars;
+    const activeFav = scFav && scBlind >= 1.0;
+    const cFinal = activeStars > 0 ? (0.60 * (20 * activeStars) + 0.40 * comp) : comp;
+    const oWarRaw = (cFinal - 68) / 5;
+    const oWarFloored = (activeFav && oWarRaw < 0) ? 0 : oWarRaw;
+    const oWarAdj = oWarFloored > 0 ? oWarFloored * scRewatch : oWarFloored;
+
+    // 2. dWAR (Base + Transfer Modifier)
+    const dWar = scTier + scTransfer;
+
+    // 4. Front Office Fit (capped at +1.0 max)
+    const dirStats = getDirectorStatsOnShelf(dir, null);
+    let dirFit = 0;
+    let dirNote = 'Enter director to check auteur fit';
+    if (dir) {
+      if (dirStats.count >= 1 && dirStats.qualified && oWarRaw > 0) {
+        dirFit = 0.5;
+        const avgStr = dirStats.avgLb != null ? ` (${dirStats.avgLb.toFixed(1)} avg LB)` : '';
+        dirNote = `Qualified Auteur: ${dirStats.count} ${dir} owned${avgStr} (+0.5 Fit)`;
+      } else if (dirStats.count >= 1 && dirStats.qualified && oWarRaw <= 0) {
+        dirFit = 0;
+        dirNote = `Auteur Quality Gate: oWAR ≤ 0 blocks +0.5 Fit`;
+      } else if (dirStats.count >= 1) {
+        dirFit = 0;
+        const avgStr = dirStats.avgLb != null ? ` (${dirStats.avgLb.toFixed(1)} avg LB < 3.8)` : '';
+        dirNote = `Anti-Bloat Gate: ${dirStats.count} ${dir} owned${avgStr} (+0.0 Fit)`;
+      } else if (oWarRaw >= 2.0) {
+        dirFit = 0.3;
+        dirNote = `New Auteur / Roster Hole: 0 ${dir} owned & oWAR ≥ 2.0 (+0.3 Fit)`;
+      } else {
+        dirNote = `0 ${dir} on shelf (+0.0 Fit)`;
+      }
+    }
+    const nicheFit = scNiche ? 0.3 : 0;
+    const rawFit = dirFit + nicheFit + upgradeBonus;
+    const fit = Math.min(rawFit, 1.0);
+    const favBonus = activeFav ? 2.0 : 0;
+
+    // Master Equation: M_blind only applied when parenthetical sum is positive
+    const rawSum = oWarAdj + dWar + scPark + fit + favBonus;
+    const finalWar = Math.round((rawSum > 0 ? rawSum * scBlind : rawSum) * 10) / 10;
+    const validPrice = !isNaN(price) && price > 0;
+    const effectivePrice = validPrice ? (price / films) : null;
+    const dollarPerWar = (effectivePrice != null && finalWar > 0) ? (effectivePrice / finalWar) : null;
+
+    warEl.textContent = `${finalWar >= 0 ? '+' : ''}${finalWar.toFixed(1)} WAR`;
+    warEl.className = `war-big ${warCl(finalWar)}`;
+    tierEl.textContent = warTierLabel(finalWar);
+
+    // Standard Verdicts
+    let verdict = 'PASS / STREAM IT', vCls = 'war-verdict v-pass';
+    if (finalWar >= 6.5 && (!dollarPerWar || dollarPerWar <= 5.5)) {
+      verdict = 'INSTANT SIGN (MVP)'; vCls = 'war-verdict';
+    } else if (finalWar >= 4.8 && (!dollarPerWar || dollarPerWar <= 5.5)) {
+      verdict = 'SIGN IT (ALL-STAR)'; vCls = 'war-verdict';
+    } else if (finalWar >= 4.8 && dollarPerWar && dollarPerWar > 5.5) {
+      verdict = 'WAIT FOR 50% SALE'; vCls = 'war-verdict v-warn';
+    } else if (finalWar >= 2.5 && (!dollarPerWar || dollarPerWar <= 4.5)) {
+      verdict = 'VALUE PICKUP'; vCls = 'war-verdict v-warn';
+    } else if (finalWar >= 2.5 && dollarPerWar && dollarPerWar > 4.5) {
+      verdict = 'BENCH — WATCH FOR SALE'; vCls = 'war-verdict v-warn';
+    }
+    verdEl.textContent = verdict;
+    verdEl.className = vCls;
+
+    bkEl.innerHTML = `
+      <div class="war-stat"><div class="wv">${oWarAdj >= 0 ? '+' : ''}${oWarAdj.toFixed(1)}</div><div class="wl">oWAR adj</div></div>
+      <div class="war-stat"><div class="wv">${dWar >= 0 ? '+' : ''}${dWar.toFixed(1)}</div><div class="wl">dWAR</div></div>
+      <div class="war-stat"><div class="wv">${scPark >= 0 ? '+' : ''}${scPark.toFixed(1)}</div><div class="wl">Park</div></div>
+      <div class="war-stat"><div class="wv">${fit >= 0 ? '+' : ''}${fit.toFixed(1)}</div><div class="wl">Fit</div></div>
+      ${favBonus > 0 ? `<div class="war-stat"><div class="wv">+${favBonus.toFixed(1)}</div><div class="wl">Fav</div></div>` : ''}
+      <div class="war-stat"><div class="wv">${scBlind.toFixed(2)}x</div><div class="wl">Blind</div></div>
+      <div class="war-stat"><div class="wv">${dollarPerWar != null ? '$' + dollarPerWar.toFixed(2) : (validPrice ? 'N/A' : '--')}</div><div class="wl">$/WAR</div></div>
+    `;
+    const extras = [];
+    if (films > 1 && effectivePrice != null) extras.push(`${films}-film set ($${effectivePrice.toFixed(2)}/film)`);
+    if (nicheFit > 0) extras.push('Niche +0.3');
+    if (upgradeBonus > 0) extras.push('DVD Upgrade +0.4');
+    if (rawFit > 1.0) extras.push('Fit capped +1.0');
+    if (favBonus > 0) extras.push(oWarRaw < 0 ? 'Fan Favorite +2.0 (oWAR floored at 0.0)' : 'Fan Favorite +2.0');
+    fitNoteEl.textContent = extras.length ? `${dirNote} · ${extras.join(' · ')}` : dirNote;
+  }
 
   function genreGrad(d) {
     const gs = d.genres || [];
@@ -1666,6 +2229,12 @@ img.poster-bg-blur {
         saveJson(POSTER_KEY, posterCache);
         saveJson(MISSES_KEY, posterMisses);
       }
+      if (d.id === 136 && posterCache[136] && /1968/i.test(posterCache[136])) {
+        delete posterCache[136];
+        delete posterMisses[136];
+        saveJson(POSTER_KEY, posterCache);
+        saveJson(MISSES_KEY, posterMisses);
+      }
       if (posterCache[d.id]) {
         d.poster = posterCache[d.id];
       } else if (d.poster) {
@@ -1676,6 +2245,8 @@ img.poster-bg-blur {
       if (d.watched && !watchedMap[d.id]) watchedMap[d.id] = 1;
       if (d.favorite && !favMap[d.id]) favMap[d.id] = 1;
       if (d.myRating && !myRatingMap[d.id]) myRatingMap[d.id] = d.myRating;
+      if (d.myReview && !myReviewMap[d.id]) myReviewMap[d.id] = d.myReview;
+      if (d.myLbUrl && !myLbUrlMap[d.id]) myLbUrlMap[d.id] = d.myLbUrl;
 
       if (statusMap[d.id]) {
         d.status = statusMap[d.id];
@@ -1706,14 +2277,34 @@ img.poster-bg-blur {
       }
     });
 
+    items.forEach(d => {
+      if (d.children && d.children.length) {
+        d.children.sort((a, b) => (a.year || 0) - (b.year || 0) || (a.id - b.id));
+      }
+    });
+
     return items;
+  }
+
+  function updateHeaderCounts() {
+    const shelfCt = DATA.filter(d => (d.status || 'Owned') !== 'Wishlist').length;
+    const wishCt = DATA.filter(d => d.status === 'Wishlist').length;
+    document.getElementById('subtitle').textContent = wishCt
+      ? `${shelfCt} titles on the shelf · ${wishCt} on wishlist`
+      : `${shelfCt} titles on the shelf`;
+    const wb = document.getElementById('wishCountBadge');
+    if (wb) wb.textContent = `(${wishCt})`;
+    const wp = document.getElementById('pillStatusWishlist');
+    if (wp) wp.textContent = wishCt ? `Wishlist (${wishCt})` : 'Wishlist';
+    const wBtn = document.getElementById('btnWishlistToggle');
+    if (wBtn) wBtn.classList.toggle('btn-fav', statusFilter === 'Wishlist');
   }
 
   function loadCatalogIntoApp(raw) {
     const existingIds = new Set(raw.map(x => x.id));
     const merged = raw.concat(customAdded.filter(x => !existingIds.has(x.id)));
     DATA = normalizeCatalog(merged);
-    document.getElementById('subtitle').textContent = `${DATA.length} titles on the shelf`;
+    updateHeaderCounts();
     updatePosterCounts();
     render();
     kickoffBackgroundPosters();
@@ -2107,13 +2698,18 @@ img.poster-bg-blur {
         if (mediaFilter === 'TV Series' && d.type !== 'TV Series') return false;
         if (mediaFilter === 'Video Game' && d.type !== 'Video Game') return false;
       }
-      if (statusFilter !== 'all' && (d.status || 'Owned') !== statusFilter) return false;
+      const st = d.status || 'Owned';
+      if (statusFilter === 'shelf') {
+        if (st === 'Wishlist') return false;
+      } else if (statusFilter !== 'all' && st !== statusFilter) {
+        return false;
+      }
       if (favOnly && !favMap[d.id]) return false;
       if (unwatchedOnly && watchedMap[d.id]) return false;
       if (missingOnly && d.poster) return false;
       if (isolatedGroup && itemGroupKey(d, isolatedGroup.by) !== isolatedGroup.label) return false;
       if (searchTerm) {
-        const hay = `${d.title} ${d.director} ${d.label} ${d.format} ${d.status || ''} ${d.year || ''} ${d.spine || ''} ${(d.genres || []).join(' ')}`.toLowerCase();
+        const hay = `${d.title} ${d.director} ${d.label} ${d.format} ${d.status || ''} ${d.year || ''} ${d.spine || ''} ${(d.genres || []).join(' ')} ${myReviewMap[d.id] || ''}`.toLowerCase();
         if (!hay.includes(searchTerm)) return false;
       }
       return true;
@@ -2219,6 +2815,10 @@ img.poster-bg-blur {
       else if (sortBy === 'lb') cmp = ((a.ratings && a.ratings.lb) || -1) - ((b.ratings && b.ratings.lb) || -1);
       else if (sortBy === 'rt') cmp = ((a.ratings && a.ratings.rt) || -1) - ((b.ratings && b.ratings.rt) || -1);
       else if (sortBy === 'myRating') cmp = (myRatingMap[a.id] || 0) - (myRatingMap[b.id] || 0);
+      else if (sortBy === 'war') {
+        const wa = computeShelfWar(a), wb = computeShelfWar(b);
+        cmp = (wa == null ? -99 : wa) - (wb == null ? -99 : wb);
+      }
       else if (sortBy === 'spine') {
         const sa = parseSpineNum(a.spine), sb = parseSpineNum(b.spine);
         if (sa === Infinity && sb !== Infinity) return 1;
@@ -2269,7 +2869,7 @@ img.poster-bg-blur {
   function getActiveFilterCount() {
     let ct = 0;
     if (mediaFilter !== 'all') ct++;
-    if (statusFilter !== 'all') ct++;
+    if (statusFilter !== 'shelf') ct++;
     if (collapseSets) ct++;
     if (favOnly) ct++;
     if (unwatchedOnly) ct++;
@@ -2281,7 +2881,7 @@ img.poster-bg-blur {
 
   function resetAllFilters() {
     mediaFilter = 'all';
-    statusFilter = 'all';
+    statusFilter = 'shelf';
     collapseSets = false;
     favOnly = false;
     unwatchedOnly = false;
@@ -2293,11 +2893,12 @@ img.poster-bg-blur {
     if (si) si.value = '';
     if (sc) sc.classList.remove('show');
     document.querySelectorAll('[data-media]').forEach(b => b.classList.toggle('active', b.dataset.media === 'all'));
-    document.querySelectorAll('[data-status]').forEach(b => b.classList.toggle('active', b.dataset.status === 'all'));
+    document.querySelectorAll('[data-status]').forEach(b => b.classList.toggle('active', b.dataset.status === 'shelf'));
     ['btnCollapseSets', 'btnFavOnly', 'btnUnwatchedOnly', 'btnMissingOnly'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.classList.remove('active');
     });
+    updateHeaderCounts();
     render();
     toast('Filters reset');
   }
@@ -2347,13 +2948,20 @@ img.poster-bg-blur {
     const groups = groupItems(filtered);
     FILTERED_FLAT = groups.flatMap(g => g.items);
 
+    const shelfTotal = DATA.filter(d => (d.status || 'Owned') !== 'Wishlist').length;
+    const wishTotal = DATA.filter(d => d.status === 'Wishlist').length;
     const shown = FILTERED_FLAT.length;
-    document.getElementById('resultsCt').textContent =
-      shown === DATA.length ? `${shown} titles` : `Showing ${shown} of ${DATA.length} titles`;
+    if (statusFilter === 'Wishlist') {
+      document.getElementById('resultsCt').textContent = `Wishlist: ${shown} of ${wishTotal} targets`;
+    } else {
+      document.getElementById('resultsCt').textContent =
+        shown === shelfTotal ? `${shown} titles on shelf` : `Showing ${shown} of ${shelfTotal} shelf titles`;
+    }
+    updateHeaderCounts();
 
     const chipSlot = document.getElementById('activeGroupSlot');
     if (isolatedGroup) {
-      chipSlot.innerHTML = `<button type="button" class="filter-chip" id="clearIsoGroup" title="Click to show all shelves">Shelf: ${esc(isolatedGroup.label)} &times;</button>`;
+      chipSlot.innerHTML = `<button type="button" class="filter-chip" id="clearIsoGroup">Shelf: ${esc(isolatedGroup.label)} &times;</button>`;
       document.getElementById('clearIsoGroup').addEventListener('click', () => {
         isolatedGroup = null;
         render();
@@ -2377,8 +2985,32 @@ img.poster-bg-blur {
     mobBtn.classList.toggle('active', isMobOpen || activeCt > 0);
 
     stage.innerHTML = '';
+    if (statusFilter === 'Wishlist') {
+      const banner = document.createElement('div');
+      banner.className = 'wishlist-banner';
+      banner.innerHTML = `
+        <div>
+          <div class="wishlist-banner-title">Wishlist Big Board (${wishTotal} Target${wishTotal === 1 ? '' : 's'})</div>
+          <div class="wishlist-banner-sub">Kept separate from your main shelves &mdash; ranked with ratings &amp; WAR v2. Flip any title's status to Owned when you buy it.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <button type="button" class="btn btn-sm" id="wlSortWarBtn">Sort by WAR</button>
+          <button type="button" class="btn btn-sm btn-accent" id="wlBackShelfBtn">&larr; Back to Main Shelf</button>
+        </div>
+      `;
+      stage.appendChild(banner);
+      document.getElementById('wlSortWarBtn').addEventListener('click', () => {
+        sortBy = 'war'; sortDir = 'desc';
+        updateSortPills();
+        render();
+      });
+      document.getElementById('wlBackShelfBtn').addEventListener('click', exitWishlistView);
+    }
     if (!shown) {
-      stage.innerHTML = '<div class="empty-lib">No titles match your current filters.</div>';
+      const emp = document.createElement('div');
+      emp.className = 'empty-lib';
+      emp.textContent = statusFilter === 'Wishlist' ? 'Your wishlist is empty. Use Scout WAR or + Add to track targets.' : 'No titles match your current filters.';
+      stage.appendChild(emp);
       return;
     }
     if (viewMode === 'shelf') renderShelfView(stage, groups);
@@ -2564,10 +3196,12 @@ img.poster-bg-blur {
         body.className = 'p-body';
         const myR = myRatingMap[d.id];
         const myRHtml = myR ? `<span class="score-chip" style="color:var(--accent)">${myR}&#9733;<span class="sl">Me</span></span>` : '';
+        const cardWar = (statusFilter === 'Wishlist' || sortBy === 'war') ? computeShelfWar(d) : null;
+        const warHtml = cardWar != null ? `<span class="score-chip ${warCl(cardWar)}" title="${warTierLabel(cardWar)}">${cardWar.toFixed(1)}<span class="sl">WAR</span></span>` : '';
         body.innerHTML = `
           <div class="p-title">${esc(d.title)}</div>
           <div class="p-meta">${d.year || d.type}${d.director ? ' · ' + esc(d.director) : ''}</div>
-          ${(d.ratings || myR) ? `<div class="p-scores">${myRHtml}${scoresHtml(d.ratings)}</div>` : ''}
+          ${(d.ratings || myR || cardWar != null) ? `<div class="p-scores">${warHtml}${myRHtml}${scoresHtml(d.ratings)}</div>` : ''}
         `;
 
         card.appendChild(art);
@@ -2634,12 +3268,14 @@ img.poster-bg-blur {
     hero.style.background = genreGrad(d);
 
     let scoresMarkup = '';
-    if (d.ratings) {
-      const r = d.ratings;
+    const shelfWar = computeShelfWar(d);
+    if (d.ratings || shelfWar != null) {
+      const r = d.ratings || {};
       scoresMarkup = '<div class="dp-scores">';
       if (r.imdb != null) scoresMarkup += `<div class="dp-score-box"><div class="sv ${imdbCl(r.imdb)}">${Number(r.imdb).toFixed(1)}</div><div class="sl">IMDb</div></div>`;
       if (r.rt != null) scoresMarkup += `<div class="dp-score-box"><div class="sv ${rtCl(r.rt)}">${r.rt}%</div><div class="sl">RT</div></div>`;
       if (r.lb != null) scoresMarkup += `<div class="dp-score-box"><div class="sv ${lbCl(r.lb)}">${Number(r.lb).toFixed(1)}</div><div class="sl">LB</div></div>`;
+      if (shelfWar != null) scoresMarkup += `<div class="dp-score-box" title="Watch Above Replacement (${warTierLabel(shelfWar)})"><div class="sv ${warCl(shelfWar)}">${shelfWar.toFixed(1)}</div><div class="sl">WAR</div></div>`;
       scoresMarkup += '</div>';
     }
 
@@ -2719,6 +3355,30 @@ img.poster-bg-blur {
     if (d.synopsis) {
       b += `<div class="dp-syn"><div class="k" style="font-size:0.58rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-muted);font-weight:600">Synopsis</div><p>${esc(d.synopsis)}</p></div>`;
     }
+    const curReview = myReviewMap[d.id] || '';
+    const curLbUrl = myLbUrlMap[d.id] || '';
+    b += `
+      <div class="dp-review">
+        <div class="dp-review-head">
+          <div class="k" style="font-size:0.58rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-muted);font-weight:600">My Review</div>
+          <button type="button" class="btn btn-sm" id="dpEditReviewBtn">${curReview || curLbUrl ? 'Edit Review' : '+ Add Letterboxd Review'}</button>
+        </div>
+        ${(curReview || curLbUrl) ? `
+          <div class="dp-review-box">
+            ${curReview ? `<div class="dp-review-text">${esc(curReview)}</div>` : ''}
+            ${curLbUrl ? `<a class="dp-review-link" href="${esc(curLbUrl)}" target="_blank" rel="noopener">Read my review on Letterboxd &nearr;</a>` : ''}
+          </div>
+        ` : ''}
+        <div class="dp-review-editor" id="dpReviewEditor">
+          <textarea id="dpReviewInput" rows="4" placeholder="Paste your Letterboxd review or write your thoughts...">${esc(curReview)}</textarea>
+          <input type="url" class="txt-input" id="dpLbUrlInput" value="${esc(curLbUrl)}" placeholder="Optional: https://letterboxd.com/yourname/film/...">
+          <div style="display:flex;gap:0.45rem;justify-content:flex-end">
+            <button type="button" class="btn btn-sm" id="dpReviewCancelBtn">Cancel</button>
+            <button type="button" class="btn btn-sm btn-accent" id="dpReviewSaveBtn">Save Review</button>
+          </div>
+        </div>
+      </div>
+    `;
     if (d.children && d.children.length) {
       b += `<div class="dp-children"><div class="k" style="font-size:0.58rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-muted);font-weight:600">Included in this Set (${d.children.length})</div><div class="child-list">`;
       d.children.forEach(c => {
@@ -2797,6 +3457,26 @@ img.poster-bg-blur {
     document.getElementById('dpEditPosterBtn').addEventListener('click', () => {
       document.getElementById('dpPosterEditRow').classList.toggle('open');
     });
+    document.getElementById('dpEditReviewBtn').addEventListener('click', () => {
+      const ed = document.getElementById('dpReviewEditor');
+      const opened = ed.classList.toggle('open');
+      if (opened) document.getElementById('dpReviewInput').focus();
+    });
+    document.getElementById('dpReviewCancelBtn').addEventListener('click', () => {
+      document.getElementById('dpReviewEditor').classList.remove('open');
+    });
+    document.getElementById('dpReviewSaveBtn').addEventListener('click', () => {
+      const rev = document.getElementById('dpReviewInput').value.trim();
+      const lbUrl = document.getElementById('dpLbUrlInput').value.trim();
+      if (rev) myReviewMap[d.id] = rev;
+      else delete myReviewMap[d.id];
+      if (lbUrl) myLbUrlMap[d.id] = lbUrl;
+      else delete myLbUrlMap[d.id];
+      saveJson(MY_REVIEW_KEY, myReviewMap);
+      saveJson(MY_LB_URL_KEY, myLbUrlMap);
+      openDetail(d, parentHistoryItem);
+      toast(rev || lbUrl ? 'Saved your review' : 'Cleared review');
+    });
     document.getElementById('dpEditTitleBtn').addEventListener('click', () => openAddOrEditModal(d));
     document.getElementById('dpDeleteBtn').addEventListener('click', () => {
       const wrap = document.getElementById('dpDeleteWrap');
@@ -2811,7 +3491,7 @@ img.poster-bg-blur {
         DATA.forEach(x => { if (x.children) x.children = x.children.filter(c => c.id !== d.id); });
         customAdded = customAdded.filter(x => x.id !== d.id);
         saveJson(CUSTOM_ADDED_KEY, customAdded);
-        document.getElementById('subtitle').textContent = `${DATA.length} titles on the shelf`;
+        updateHeaderCounts();
         closeDetail();
         updatePosterCounts();
         render();
@@ -2862,18 +3542,20 @@ img.poster-bg-blur {
   // Stats Modal
   function openStats() {
     const body = document.getElementById('statsBody');
-    const total = DATA.length;
-    const uhd = DATA.filter(d => d.format === '4K UHD' || d.format === '4K UHD + Blu-ray').length;
-    const crit = DATA.filter(d => d.label === 'Criterion').length;
-    const games = DATA.filter(d => d.type === 'Video Game').length;
-    const sets = DATA.filter(d => d.type === 'Box Set').length;
-    const watchedCt = DATA.filter(d => watchedMap[d.id]).length;
-    const favCt = DATA.filter(d => favMap[d.id]).length;
-    const orderCt = DATA.filter(d => d.status === 'On Order').length;
+    const SHELF_DATA = DATA.filter(d => (d.status || 'Owned') !== 'Wishlist');
+    const total = SHELF_DATA.length;
+    const wishCt = DATA.length - total;
+    const uhd = SHELF_DATA.filter(d => d.format === '4K UHD' || d.format === '4K UHD + Blu-ray').length;
+    const crit = SHELF_DATA.filter(d => d.label === 'Criterion').length;
+    const games = SHELF_DATA.filter(d => d.type === 'Video Game').length;
+    const sets = SHELF_DATA.filter(d => d.type === 'Box Set').length;
+    const watchedCt = SHELF_DATA.filter(d => watchedMap[d.id]).length;
+    const favCt = SHELF_DATA.filter(d => favMap[d.id]).length;
+    const orderCt = SHELF_DATA.filter(d => d.status === 'On Order').length;
 
     const countBy = fn => {
       const m = {};
-      DATA.forEach(d => { const k = fn(d); if (k) m[k] = (m[k] || 0) + 1; });
+      SHELF_DATA.forEach(d => { const k = fn(d); if (k) m[k] = (m[k] || 0) + 1; });
       return Object.entries(m).sort((a, b) => b[1] - a[1]);
     };
 
@@ -2882,13 +3564,17 @@ img.poster-bg-blur {
     const labels = countBy(d => d.label || 'Other').slice(0, 7);
     const decades = countBy(d => d.year ? Math.floor(d.year / 10) * 10 + 's' : null).sort((a, b) => a[0].localeCompare(b[0]));
     const maxDec = Math.max(1, ...decades.map(x => x[1]));
-    const topRated = DATA.filter(d => d.ratings && d.ratings.lb != null)
+    const topRated = SHELF_DATA.filter(d => d.ratings && d.ratings.lb != null)
       .sort((a, b) => (b.ratings.lb - a.ratings.lb) || ((b.ratings.imdb || 0) - (a.ratings.imdb || 0)))
       .slice(0, 6);
+    const topWar = SHELF_DATA.map(d => ({ d, w: computeShelfWar(d) }))
+      .filter(x => x.w != null)
+      .sort((a, b) => b.w - a.w)
+      .slice(0, 6);
 
-    const dvdCount = DATA.filter(d => d.format === 'DVD').length;
+    const dvdCount = SHELF_DATA.filter(d => d.format === 'DVD').length;
     const titleGroups = {};
-    DATA.forEach(d => {
+    SHELF_DATA.forEach(d => {
       const norm = (d.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
       if (!norm) return;
       if (!titleGroups[norm]) titleGroups[norm] = [];
@@ -2918,6 +3604,7 @@ img.poster-bg-blur {
         <div class="kpi"><div class="kv">${watchedCt}</div><div class="kl">Watched</div></div>
         <div class="kpi"><div class="kv">${favCt}</div><div class="kl">Favorites</div></div>
         <div class="kpi"><div class="kv">${orderCt}</div><div class="kl">On Order</div></div>
+        <div class="kpi" id="statJumpWish" style="cursor:pointer" title="Open Wishlist Big Board"><div class="kv" style="color:var(--accent)">${wishCt}</div><div class="kl">Wishlist &rarr;</div></div>
       </div>
       <div>
         <div class="lbl" style="margin-bottom:0.45rem">By Decade</div>
@@ -2955,42 +3642,42 @@ img.poster-bg-blur {
           </div>
         </div>
       </div>
+      <div>
+        <div class="lbl" style="margin-bottom:0.45rem">Shelf MVP Leaderboard (WAR)</div>
+        <div class="child-list">
+          ${topWar.map(({ d, w }) => `
+            <button type="button" class="child-btn" data-stat-id="${d.id}">
+              <span>${esc(d.title)} <span style="color:var(--fg-dim);font-size:0.7rem">(${esc(d.format)})</span></span>
+              <span class="cy ${warCl(w)}" style="font-weight:700">${w.toFixed(1)} WAR</span>
+            </button>`).join('')}
+        </div>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;border-top:1px solid var(--border);padding-top:1rem">
         <div>
-          <div class="lbl" style="margin-bottom:0.45rem">Duplicate Copies (${duplicates.length})</div>
-          <div class="child-list">
-            ${duplicates.length ? duplicates.map(arr => `
-              <button type="button" class="child-btn" data-dup-q="${esc(arr[0].title)}">
-                <span>${esc(arr[0].title)}</span>
-                <span class="cy">${arr.length}x (${arr.map(x => x.format || '?').join(' / ')})</span>
-              </button>`).join('') : '<div style="font-size:0.78rem;color:var(--fg-muted)">No duplicate titles detected.</div>'}
-          </div>
+          <div class="lbl" style="margin-bottom:0.45rem">DVD Upgrade Radar (${dvdCount})</div>
+          <p style="font-size:0.76rem;color:var(--fg-dim);margin-bottom:0.55rem">You still have ${dvdCount} title${dvdCount === 1 ? '' : 's'} on DVD ready for a 4K or Blu-ray upgrade.</p>
+          <button type="button" class="btn btn-sm" id="statJumpDvd">Filter to DVDs &rarr;</button>
         </div>
         <div>
-          <div class="lbl" style="margin-bottom:0.45rem">DVD Upgrade Radar</div>
-          <div class="kpi" style="display:flex;flex-direction:column;gap:0.55rem;align-items:flex-start">
-            <div>
-              <div class="kv">${dvdCount}</div>
-              <div class="kl">Remaining DVDs on Shelf</div>
-            </div>
-            ${dvdCount ? `<button type="button" class="btn btn-sm btn-accent" id="statsJumpDvds">View ${dvdCount} DVDs &rarr;</button>` : ''}
-          </div>
+          <div class="lbl" style="margin-bottom:0.45rem">Duplicate Check (${duplicates.length})</div>
+          ${duplicates.length ? `<div class="child-list">${duplicates.slice(0, 5).map(arr => `
+            <button type="button" class="child-btn" data-dup-title="${esc(arr[0].title)}">
+              <span>${esc(arr[0].title)}</span>
+              <span class="cy">${arr.length}x (${arr.map(x => x.format || '?').join(', ')})</span>
+            </button>`).join('')}</div>` : '<p style="font-size:0.76rem;color:var(--fg-dim)">No duplicate titles detected.</p>'}
         </div>
       </div>
     `;
 
     body.querySelectorAll('.dec-col').forEach(col => {
       col.addEventListener('click', () => {
-        const dec = col.dataset.dec;
         document.getElementById('statsOverlay').classList.remove('open');
         groupBy = 'decade';
-        isolatedGroup = { by: 'decade', label: dec };
+        isolatedGroup = { by: 'decade', label: col.dataset.dec };
         document.querySelectorAll('[data-group]').forEach(b => b.classList.toggle('active', b.dataset.group === 'decade'));
         render();
-        toast(`Showing ${dec}`);
       });
     });
-
     body.querySelectorAll('[data-stat-id]').forEach(btn => {
       btn.addEventListener('click', () => {
         const item = DATA.find(x => x.id === parseInt(btn.dataset.statId, 10));
@@ -3000,57 +3687,276 @@ img.poster-bg-blur {
         }
       });
     });
-
-    body.querySelectorAll('[data-dup-q]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const q = btn.dataset.dupQ;
-        document.getElementById('statsOverlay').classList.remove('open');
-        searchInput.value = q;
-        searchTerm = q.toLowerCase().trim();
-        searchClear.classList.toggle('show', Boolean(searchTerm));
-        render();
-        toast(`Showing duplicates for "${q}"`);
-      });
-    });
-
-    const jumpDvds = document.getElementById('statsJumpDvds');
-    if (jumpDvds) {
-      jumpDvds.addEventListener('click', () => {
+    const dvdBtn = document.getElementById('statJumpDvd');
+    if (dvdBtn) {
+      dvdBtn.addEventListener('click', () => {
         document.getElementById('statsOverlay').classList.remove('open');
         groupBy = 'format';
         isolatedGroup = { by: 'format', label: 'DVD' };
         document.querySelectorAll('[data-group]').forEach(b => b.classList.toggle('active', b.dataset.group === 'format'));
         render();
-        toast(`Showing ${dvdCount} DVDs for upgrade radar`);
       });
     }
+    const wishKpi = document.getElementById('statJumpWish');
+    if (wishKpi) {
+      wishKpi.addEventListener('click', () => {
+        document.getElementById('statsOverlay').classList.remove('open');
+        enterWishlistView();
+      });
+    }
+    body.querySelectorAll('[data-dup-title]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.dupTitle;
+        document.getElementById('statsOverlay').classList.remove('open');
+        searchInput.value = q;
+        searchTerm = q.toLowerCase().trim();
+        searchClear.classList.toggle('show', Boolean(searchTerm));
+        render();
+      });
+    });
 
     document.getElementById('statsOverlay').classList.add('open');
   }
 
-  // Export data.json with posters, patches, watched, favorites, ratings & status
-  function exportDataJson() {
-    const clean = DATA.map(d => {
-      const copy = { ...d };
-      delete copy.children;
-      delete copy.parentId;
-      copy.watched = Boolean(watchedMap[d.id]);
-      copy.favorite = Boolean(favMap[d.id]);
-      if (myRatingMap[d.id]) copy.myRating = myRatingMap[d.id];
-      else delete copy.myRating;
-      copy.status = d.status || 'Owned';
-      return copy;
+  // Export & GitHub 1-Tap Sync
+  function buildExportData() {
+    return DATA.map(d => {
+      const out = {
+        id: d.id,
+        title: d.title,
+        year: d.year,
+        director: d.director,
+        format: d.format,
+        label: d.label,
+        spine: d.spine,
+        type: d.type,
+        status: d.status || 'Owned',
+        notes: d.notes,
+        genres: d.genres || [],
+        synopsis: d.synopsis || ''
+      };
+      if (d.ratings) out.ratings = d.ratings;
+      if (d.poster) out.poster = d.poster;
+      if (watchedMap[d.id]) out.watched = true;
+      if (favMap[d.id]) out.favorite = true;
+      if (myRatingMap[d.id]) out.myRating = myRatingMap[d.id];
+      if (myReviewMap[d.id]) out.myReview = myReviewMap[d.id];
+      if (myLbUrlMap[d.id]) out.myLbUrl = myLbUrlMap[d.id];
+      return out;
     });
-    const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
+  }
+
+  function exportDataJson() {
+    const payload = buildExportData();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'data.json';
     a.click();
     URL.revokeObjectURL(a.href);
-    toast(`Exported data.json (${clean.length} titles)`);
+    toast(`Exported data.json (${payload.length} titles)`);
+  }
+
+  function getGhConfig() {
+    return Object.assign(
+      { repo: 'ajacomem/physical-media-library', branch: 'main', token: '', lastSync: '' },
+      loadJson(GH_SYNC_KEY, {})
+    );
+  }
+
+  function saveGhConfigFromUi() {
+    const prev = getGhConfig();
+    const cfg = {
+      repo: (document.getElementById('ghRepoInput').value || '').trim() || 'ajacomem/physical-media-library',
+      branch: (document.getElementById('ghBranchInput').value || '').trim() || 'main',
+      token: (document.getElementById('ghTokenInput').value || '').trim(),
+      lastSync: prev.lastSync || ''
+    };
+    saveJson(GH_SYNC_KEY, cfg);
+    return cfg;
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  async function pushToGitHub() {
+    const cfg = saveGhConfigFromUi();
+    const statusEl = document.getElementById('ghSyncStatus');
+    if (!cfg.token) {
+      statusEl.textContent = 'Paste your GitHub Personal Access Token first.';
+      toast('Add your GitHub token first');
+      return;
+    }
+    const pushBtn = document.getElementById('ghPushBtn');
+    pushBtn.disabled = true;
+    statusEl.textContent = 'Connecting to GitHub...';
+    const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/data.json`;
+    const headers = {
+      'Authorization': `Bearer ${cfg.token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+    try {
+      let sha = null;
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      } else if (getRes.status !== 404) {
+        const err = await getRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub returned ${getRes.status}`);
+      }
+
+      statusEl.textContent = `Pushing ${DATA.length} titles to ${cfg.repo}...`;
+      const payload = {
+        message: `Sync library (${DATA.length} titles)`,
+        content: utf8ToBase64(JSON.stringify(buildExportData(), null, 2)),
+        branch: cfg.branch
+      };
+      if (sha) payload.sha = sha;
+
+      const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(payload) });
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `Push failed (${putRes.status})`);
+      }
+      const nowStr = new Date().toLocaleString();
+      cfg.lastSync = nowStr;
+      saveJson(GH_SYNC_KEY, cfg);
+      statusEl.textContent = `Synced to GitHub at ${nowStr} (${DATA.length} titles). Live site updates in ~60s.`;
+      toast('Pushed data.json to GitHub!');
+    } catch (err) {
+      statusEl.textContent = 'Sync error: ' + err.message;
+      toast('GitHub push failed');
+    } finally {
+      pushBtn.disabled = false;
+    }
+  }
+
+  async function pullFromGitHub() {
+    const cfg = saveGhConfigFromUi();
+    const statusEl = document.getElementById('ghSyncStatus');
+    const pullBtn = document.getElementById('ghPullBtn');
+    pullBtn.disabled = true;
+    statusEl.textContent = 'Pulling latest data.json from GitHub...';
+    try {
+      const rawUrl = `https://raw.githubusercontent.com/${cfg.repo}/${encodeURIComponent(cfg.branch)}/data.json?t=${Date.now()}`;
+      const r = await fetch(rawUrl);
+      if (!r.ok) throw new Error(`Could not fetch data.json (${r.status})`);
+      const parsed = await r.json();
+      if (!Array.isArray(parsed) || !parsed.length) throw new Error('Remote data.json is empty');
+      saveJson(DATA_KEY, parsed);
+      loadCatalogIntoApp(parsed);
+      const nowStr = new Date().toLocaleString();
+      statusEl.textContent = `Pulled ${parsed.length} titles at ${nowStr}.`;
+      toast(`Pulled ${parsed.length} titles from GitHub!`);
+    } catch (err) {
+      statusEl.textContent = 'Pull error: ' + err.message;
+      toast('GitHub pull failed');
+    } finally {
+      pullBtn.disabled = false;
+    }
+  }
+
+  async function lookupScoutTitle() {
+    const title = (document.getElementById('scTitle').value || '').trim();
+    if (!title) { toast('Type a title first'); return; }
+    const omdbKey = (localStorage.getItem(OMDB_KEY) || '').trim();
+    if (!omdbKey) {
+      toast('Add a free OMDb key in Sync/Posters for 1-tap lookup');
+      return;
+    }
+    const btn = document.getElementById('scLookupBtn');
+    btn.disabled = true;
+    btn.textContent = '...';
+    try {
+      const r = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&t=${encodeURIComponent(title)}`);
+      const j = await r.json();
+      if (j.Response === 'False') {
+        toast('OMDb: ' + (j.Error || 'Title not found'));
+        return;
+      }
+      if (j.Title) document.getElementById('scTitle').value = j.Title;
+      if (j.Director && j.Director !== 'N/A') document.getElementById('scDirector').value = j.Director;
+      if (j.imdbRating && j.imdbRating !== 'N/A') document.getElementById('scImdb').value = j.imdbRating;
+      const rtObj = (j.Ratings || []).find(x => x.Source === 'Rotten Tomatoes');
+      if (rtObj && rtObj.Value) document.getElementById('scRt').value = parseInt(rtObj.Value, 10) || '';
+      scLookupMeta = {
+        year: parseInt(j.Year, 10) || null,
+        genres: (j.Genre && j.Genre !== 'N/A') ? j.Genre : '',
+        synopsis: (j.Plot && j.Plot !== 'N/A') ? j.Plot : ''
+      };
+      updateScoutCalc();
+      toast(`Loaded ratings for "${j.Title}"`);
+    } catch {
+      toast('Lookup failed — enter scores manually');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Lookup';
+    }
+  }
+
+  function transferScoutToAddModal(targetStatus) {
+    const title = (document.getElementById('scTitle').value || '').trim();
+    if (!title) { toast('Enter a title first'); return; }
+    document.getElementById('scoutOverlay').classList.remove('open');
+    openAddOrEditModal(null);
+    document.getElementById('addTitle').value = title;
+    document.getElementById('addDirector').value = (document.getElementById('scDirector').value || '').trim();
+    document.getElementById('addFormat').value = scFmtPreset || '4K UHD';
+    document.getElementById('addLabel').value = scLblPreset || '';
+    document.getElementById('addStatus').value = targetStatus;
+    document.getElementById('addLb').value = document.getElementById('scLb').value || '';
+    document.getElementById('addImdb').value = document.getElementById('scImdb').value || '';
+    document.getElementById('addRt').value = document.getElementById('scRt').value || '';
+    if (scLookupMeta.year) document.getElementById('addYear').value = scLookupMeta.year;
+    if (scLookupMeta.genres) document.getElementById('addGenres').value = scLookupMeta.genres;
+    if (scLookupMeta.synopsis) document.getElementById('addSynopsis').value = scLookupMeta.synopsis;
+  }
+
+  function enterWishlistView() {
+    if (statusFilter !== 'Wishlist') {
+      prevShelfViewState = { viewMode, groupBy, sortBy, sortDir };
+    }
+    statusFilter = 'Wishlist';
+    viewMode = 'grid';
+    groupBy = 'none';
+    sortBy = 'war';
+    sortDir = 'desc';
+    isolatedGroup = null;
+    document.querySelectorAll('[data-status]').forEach(b => b.classList.toggle('active', b.dataset.status === 'Wishlist'));
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === 'grid'));
+    document.querySelectorAll('[data-group]').forEach(b => b.classList.toggle('active', b.dataset.group === 'none'));
+    updateSortPills();
+    render();
+  }
+
+  function exitWishlistView() {
+    statusFilter = 'shelf';
+    if (prevShelfViewState) {
+      viewMode = prevShelfViewState.viewMode;
+      groupBy = prevShelfViewState.groupBy;
+      sortBy = prevShelfViewState.sortBy;
+      sortDir = prevShelfViewState.sortDir;
+      prevShelfViewState = null;
+    }
+    isolatedGroup = null;
+    document.querySelectorAll('[data-status]').forEach(b => b.classList.toggle('active', b.dataset.status === 'shelf'));
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === viewMode));
+    document.querySelectorAll('[data-group]').forEach(b => b.classList.toggle('active', b.dataset.group === groupBy));
+    updateSortPills();
+    render();
   }
 
   // Event Wiring
+  document.getElementById('btnWishlistToggle').addEventListener('click', () => {
+    if (statusFilter === 'Wishlist') exitWishlistView();
+    else enterWishlistView();
+  });
   document.getElementById('btnPick').addEventListener('click', () => {
     const pool = FILTERED_FLAT.length ? FILTERED_FLAT : DATA;
     if (!pool.length) return;
@@ -3076,9 +3982,14 @@ img.poster-bg-blur {
       document.getElementById('addStatus').value = item.status || 'Owned';
       document.getElementById('addSpine').value = item.spine || '';
       document.getElementById('addMyRating').value = myRatingMap[item.id] ? String(myRatingMap[item.id]) : '';
+      document.getElementById('addLb').value = (item.ratings && item.ratings.lb != null) ? item.ratings.lb : '';
+      document.getElementById('addImdb').value = (item.ratings && item.ratings.imdb != null) ? item.ratings.imdb : '';
+      document.getElementById('addRt').value = (item.ratings && item.ratings.rt != null) ? item.ratings.rt : '';
       document.getElementById('addGenres').value = (item.genres || []).join(', ');
       document.getElementById('addNotes').value = item.notes || '';
       document.getElementById('addSynopsis').value = item.synopsis || '';
+      document.getElementById('addMyReview').value = myReviewMap[item.id] || '';
+      document.getElementById('addMyLbUrl').value = myLbUrlMap[item.id] || '';
     } else {
       editingItemId = null;
       document.getElementById('addModalTitle').textContent = 'Add to Library';
@@ -3099,6 +4010,17 @@ img.poster-bg-blur {
     if (!title) return;
     const yrVal = parseInt(document.getElementById('addYear').value, 10);
     const ratingVal = parseInt(document.getElementById('addMyRating').value, 10);
+    const lbVal = parseFloat(document.getElementById('addLb').value);
+    const imdbVal = parseFloat(document.getElementById('addImdb').value);
+    const rtVal = parseInt(document.getElementById('addRt').value, 10);
+    const ratingsObj = (!isNaN(lbVal) || !isNaN(imdbVal) || !isNaN(rtVal)) ? {} : undefined;
+    if (ratingsObj) {
+      if (!isNaN(imdbVal)) ratingsObj.imdb = imdbVal;
+      if (!isNaN(rtVal)) ratingsObj.rt = rtVal;
+      if (!isNaN(lbVal)) ratingsObj.lb = lbVal;
+    }
+    const reviewVal = document.getElementById('addMyReview').value.trim();
+    const lbUrlVal = document.getElementById('addMyLbUrl').value.trim();
     const fields = {
       title,
       year: isNaN(yrVal) ? null : yrVal,
@@ -3112,18 +4034,26 @@ img.poster-bg-blur {
       genres: document.getElementById('addGenres').value.split(',').map(s => s.trim()).filter(Boolean),
       synopsis: document.getElementById('addSynopsis').value.trim()
     };
+    if (ratingsObj) fields.ratings = ratingsObj;
 
     if (editingItemId != null) {
       const target = DATA.find(x => x.id === editingItemId);
       if (target) {
         Object.assign(target, fields);
-        editsMap[target.id] = { ...fields };
+        if (!ratingsObj) delete target.ratings;
+        editsMap[target.id] = { ...(editsMap[target.id] || {}), ...fields };
         saveJson(EDITS_KEY, editsMap);
         statusMap[target.id] = fields.status;
         saveJson(STATUS_KEY, statusMap);
         if (!isNaN(ratingVal)) myRatingMap[target.id] = ratingVal;
         else delete myRatingMap[target.id];
         saveJson(MY_RATING_KEY, myRatingMap);
+        if (reviewVal) myReviewMap[target.id] = reviewVal;
+        else delete myReviewMap[target.id];
+        saveJson(MY_REVIEW_KEY, myReviewMap);
+        if (lbUrlVal) myLbUrlMap[target.id] = lbUrlVal;
+        else delete myLbUrlMap[target.id];
+        saveJson(MY_LB_URL_KEY, myLbUrlMap);
         const caIdx = customAdded.findIndex(x => x.id === target.id);
         if (caIdx >= 0) {
           customAdded[caIdx] = { ...customAdded[caIdx], ...fields };
@@ -3138,7 +4068,7 @@ img.poster-bg-blur {
       return;
     }
 
-    const maxId = DATA.reduce((m, x) => Math.max(m, x.id || 0), 388);
+    const maxId = DATA.reduce((m, x) => Math.max(m, x.id || 0), 452);
     const newItem = { id: maxId + 1, ...fields };
     customAdded.push(newItem);
     saveJson(CUSTOM_ADDED_KEY, customAdded);
@@ -3148,14 +4078,22 @@ img.poster-bg-blur {
       myRatingMap[newItem.id] = ratingVal;
       saveJson(MY_RATING_KEY, myRatingMap);
     }
+    if (reviewVal) {
+      myReviewMap[newItem.id] = reviewVal;
+      saveJson(MY_REVIEW_KEY, myReviewMap);
+    }
+    if (lbUrlVal) {
+      myLbUrlMap[newItem.id] = lbUrlVal;
+      saveJson(MY_LB_URL_KEY, myLbUrlMap);
+    }
     const liveItem = { ...newItem, children: [], parentId: null };
     DATA.push(liveItem);
-    document.getElementById('subtitle').textContent = `${DATA.length} titles on the shelf`;
+    updateHeaderCounts();
     addOverlay.classList.remove('open');
     updatePosterCounts();
     render();
     resolvePosterForItem(liveItem, false);
-    toast(`Added "${title}" to your library!`);
+    toast(fields.status === 'Wishlist' ? `Added "${title}" to Wishlist!` : `Added "${title}" to your library!`);
   });
 
   document.getElementById('btnStats').addEventListener('click', openStats);
@@ -3165,6 +4103,11 @@ img.poster-bg-blur {
   document.getElementById('btnPosters').addEventListener('click', () => {
     document.getElementById('tmdbKeyInput').value = localStorage.getItem(TMDB_KEY) || '';
     document.getElementById('omdbKeyInput').value = localStorage.getItem(OMDB_KEY) || '';
+    const gh = getGhConfig();
+    document.getElementById('ghRepoInput').value = gh.repo;
+    document.getElementById('ghBranchInput').value = gh.branch;
+    document.getElementById('ghTokenInput').value = gh.token;
+    document.getElementById('ghSyncStatus').textContent = gh.lastSync ? `Last synced: ${gh.lastSync}` : 'Not synced yet on this device.';
     updatePosterCounts();
     document.getElementById('posterOverlay').classList.add('open');
   });
@@ -3175,6 +4118,12 @@ img.poster-bg-blur {
   document.getElementById('pmStop').addEventListener('click', () => { batchAbort = true; });
   document.getElementById('pmExport').addEventListener('click', exportDataJson);
   document.getElementById('pmLoadJson').addEventListener('click', () => document.getElementById('jsonFileInput').click());
+  document.getElementById('ghPushBtn').addEventListener('click', pushToGitHub);
+  document.getElementById('ghPullBtn').addEventListener('click', pullFromGitHub);
+  document.getElementById('ghSaveBtn').addEventListener('click', () => {
+    saveGhConfigFromUi();
+    toast('GitHub sync settings saved locally');
+  });
   document.getElementById('pmSaveKeys').addEventListener('click', () => {
     try {
       localStorage.setItem(TMDB_KEY, document.getElementById('tmdbKeyInput').value.trim());
@@ -3182,6 +4131,116 @@ img.poster-bg-blur {
     } catch {}
     toast('API keys saved locally');
   });
+
+  // Scout WAR Modal Wiring
+  const scoutOverlay = document.getElementById('scoutOverlay');
+  document.getElementById('btnScout').addEventListener('click', () => {
+    scoutOverlay.classList.add('open');
+    updateScoutCalc();
+    document.getElementById('scTitle').focus();
+  });
+  document.getElementById('scoutClose').addEventListener('click', () => scoutOverlay.classList.remove('open'));
+  ['scTitle', 'scPrice', 'scFilms', 'scLb', 'scImdb', 'scRt', 'scDirector'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateScoutCalc);
+  });
+  document.getElementById('scLookupBtn').addEventListener('click', lookupScoutTitle);
+  document.getElementById('scResetBtn').addEventListener('click', () => {
+    ['scTitle', 'scLb', 'scImdb', 'scRt', 'scDirector'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('scPrice').value = '24.98';
+    document.getElementById('scFilms').value = '1';
+    scLookupMeta = {};
+    scTransfer = 0.0; scFourKExists = false; scNiche = false; scFav = false; scRewatch = 1.0; scMyStars = 0;
+    document.querySelectorAll('#scTransferGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.scTransfer === '0.0'));
+    document.querySelectorAll('#scRewatchGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.scRewatch === '1.0'));
+    document.getElementById('scStarsSelect').value = '0';
+    document.getElementById('scFourKExistsBtn').classList.remove('active');
+    document.getElementById('scNicheBtn').classList.remove('active');
+    document.getElementById('scFavBtn').classList.remove('active');
+    updateScoutCalc();
+    document.getElementById('scTitle').focus();
+  });
+  document.getElementById('scTierGroup').addEventListener('click', e => {
+    const p = e.target.closest('.pill'); if (!p) return;
+    document.querySelectorAll('#scTierGroup .pill').forEach(b => b.classList.remove('active'));
+    p.classList.add('active');
+    scTier = parseFloat(p.dataset.scTier);
+    scFmtPreset = p.dataset.fmt || '4K UHD';
+    scLblPreset = p.dataset.lbl || '';
+    if (scFmtPreset === '4K UHD' && scFourKExists) {
+      scFourKExists = false;
+      document.getElementById('scFourKExistsBtn').classList.remove('active');
+    }
+    updateScoutCalc();
+  });
+  document.getElementById('scTransferGroup').addEventListener('click', e => {
+    const p = e.target.closest('.pill'); if (!p) return;
+    document.querySelectorAll('#scTransferGroup .pill').forEach(b => b.classList.remove('active'));
+    p.classList.add('active');
+    scTransfer = parseFloat(p.dataset.scTransfer);
+    updateScoutCalc();
+  });
+  document.getElementById('scFourKExistsBtn').addEventListener('click', e => {
+    if (scFmtPreset === '4K UHD') {
+      toast('Only applies when scouting Blu-ray or DVD');
+      return;
+    }
+    scFourKExists = !scFourKExists;
+    e.currentTarget.classList.toggle('active', scFourKExists);
+    updateScoutCalc();
+  });
+  document.getElementById('scNicheBtn').addEventListener('click', e => {
+    scNiche = !scNiche;
+    e.currentTarget.classList.toggle('active', scNiche);
+    updateScoutCalc();
+  });
+  document.getElementById('scFavBtn').addEventListener('click', e => {
+    scFav = !scFav;
+    e.currentTarget.classList.toggle('active', scFav);
+    if (scFav && scBlind < 1.0) {
+      scBlind = 1.0;
+      document.querySelectorAll('#scBlindGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.scBlind === '1.0'));
+    }
+    updateScoutCalc();
+  });
+  document.getElementById('scParkGroup').addEventListener('click', e => {
+    const p = e.target.closest('.pill'); if (!p) return;
+    document.querySelectorAll('#scParkGroup .pill').forEach(b => b.classList.remove('active'));
+    p.classList.add('active');
+    scPark = parseFloat(p.dataset.scPark);
+    updateScoutCalc();
+  });
+  document.getElementById('scRewatchGroup').addEventListener('click', e => {
+    const p = e.target.closest('.pill'); if (!p) return;
+    document.querySelectorAll('#scRewatchGroup .pill').forEach(b => b.classList.remove('active'));
+    p.classList.add('active');
+    scRewatch = parseFloat(p.dataset.scRewatch);
+    updateScoutCalc();
+  });
+  document.getElementById('scBlindGroup').addEventListener('click', e => {
+    const p = e.target.closest('.pill'); if (!p) return;
+    document.querySelectorAll('#scBlindGroup .pill').forEach(b => b.classList.remove('active'));
+    p.classList.add('active');
+    scBlind = parseFloat(p.dataset.scBlind);
+    if (scBlind < 1.0 && scMyStars > 0) {
+      scMyStars = 0;
+      document.getElementById('scStarsSelect').value = '0';
+    }
+    if (scBlind < 1.0 && scFav) {
+      scFav = false;
+      document.getElementById('scFavBtn').classList.remove('active');
+    }
+    updateScoutCalc();
+  });
+  document.getElementById('scStarsSelect').addEventListener('change', e => {
+    scMyStars = parseFloat(e.target.value) || 0;
+    if (scMyStars > 0 && scBlind < 1.0) {
+      scBlind = 1.0;
+      document.querySelectorAll('#scBlindGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.scBlind === '1.0'));
+    }
+    updateScoutCalc();
+  });
+  document.getElementById('scAddWishBtn').addEventListener('click', () => transferScoutToAddModal('Wishlist'));
+  document.getElementById('scAddOwnedBtn').addEventListener('click', () => transferScoutToAddModal('Owned'));
 
   document.getElementById('jsonFileInput').addEventListener('change', e => {
     handleJsonFile(e.target.files[0]);
@@ -3193,17 +4252,12 @@ img.poster-bg-blur {
   document.getElementById('dpPrev').addEventListener('click', () => stepDetail(-1));
   document.getElementById('dpNext').addEventListener('click', () => stepDetail(1));
 
-  // Mobile More Menu
   const btnMobileMore = document.getElementById('btnMobileMore');
   const hdrSecondary = document.getElementById('hdrSecondary');
   btnMobileMore.addEventListener('click', e => {
     e.stopPropagation();
     const open = hdrSecondary.classList.toggle('open');
-    btnMobileMore.setAttribute('aria-expanded', String(open));
-  });
-  hdrSecondary.addEventListener('click', () => {
-    hdrSecondary.classList.remove('open');
-    btnMobileMore.setAttribute('aria-expanded', 'false');
+    btnMobileMore.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   document.addEventListener('click', e => {
     if (!hdrSecondary.contains(e.target) && e.target !== btnMobileMore) {
@@ -3212,31 +4266,11 @@ img.poster-bg-blur {
     }
   });
 
-  // Swipe left/right inside Detail Modal on touchscreens
-  let touchStartX = 0, touchStartY = 0;
-  const detailModal = document.getElementById('detailModal');
-  detailModal.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) return;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-  detailModal.addEventListener('touchend', e => {
-    if (!currentDetailItem || !e.changedTouches.length) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      stepDetail(dx < 0 ? 1 : -1);
-    }
-  }, { passive: true });
-
-  // Floating Back-to-Top button
   const btnScrollTop = document.getElementById('btnScrollTop');
   window.addEventListener('scroll', () => {
-    btnScrollTop.classList.toggle('show', window.scrollY > 420);
+    btnScrollTop.classList.toggle('show', window.scrollY > 380);
   }, { passive: true });
-  btnScrollTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  btnScrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   document.getElementById('ctrls').addEventListener('click', e => {
     const p = e.target.closest('.pill');
@@ -3258,10 +4292,14 @@ img.poster-bg-blur {
       isolatedGroup = null;
       render();
     } else if (p.dataset.status) {
-      document.querySelectorAll('[data-status]').forEach(b => b.classList.remove('active'));
-      p.classList.add('active');
-      statusFilter = p.dataset.status;
-      render();
+      if (p.dataset.status === 'Wishlist') {
+        enterWishlistView();
+      } else {
+        document.querySelectorAll('[data-status]').forEach(b => b.classList.remove('active'));
+        p.classList.add('active');
+        statusFilter = p.dataset.status;
+        render();
+      }
     } else if (p.dataset.sort) {
       if (sortBy === p.dataset.sort) {
         sortDir = sortDir === 'asc' ? 'desc' : 'asc';
@@ -3314,10 +4352,12 @@ img.poster-bg-blur {
       document.getElementById('statsOverlay').classList.remove('open');
       document.getElementById('posterOverlay').classList.remove('open');
       document.getElementById('addOverlay').classList.remove('open');
+      document.getElementById('scoutOverlay').classList.remove('open');
       return;
     }
     if (currentDetailItem && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
       stepDetail(e.key === 'ArrowRight' ? 1 : -1);
       return;
     }
