@@ -645,6 +645,25 @@ img.poster-bg-blur {
 .war-dup-alert.show { display: block; }
 .war-dup-alert.clean { border-left-color: var(--primary); background: var(--primary-tint); }
 .war-seg-group { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.war-quick-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+.war-quick-bar a.btn { text-decoration: none; }
+.war-quick-bar a.btn.is-disabled { opacity: 0.45; pointer-events: none; }
+.war-stream-badge {
+  font-family: var(--mono); font-size: 0.66rem; padding: 0.24rem 0.5rem;
+  border: 1px solid var(--border); background: var(--bg-recessed); color: var(--fg-dim);
+  display: none; align-items: center; gap: 0.3rem;
+}
+.war-stream-badge.show { display: inline-flex; }
+.war-stream-badge.sb-major { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+.war-stream-badge.sb-rent { border-color: var(--primary); color: var(--primary); background: var(--primary-tint); }
+.war-stream-badge.sb-oop { border-color: var(--border-strong); color: var(--fg); background: var(--primary-tint); font-weight: 600; }
+.tmdb-attrib {
+  font-family: var(--mono); font-size: 0.6rem; color: var(--fg-muted);
+  text-align: right; margin-top: -0.35rem;
+}
 .sync-box {
   border-top: 1px solid var(--border); padding-top: 0.95rem;
   display: flex; flex-direction: column; gap: 0.6rem;
@@ -952,7 +971,7 @@ img.poster-bg-blur {
       <div style="border-top:1px solid var(--border);padding-top:0.9rem;display:flex;flex-direction:column;gap:0.55rem">
         <div class="lbl" style="margin:0">Optional API Keys (saved locally)</div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
-          <input type="text" class="txt-input" id="tmdbKeyInput" placeholder="TMDB API Key (optional)">
+          <input type="text" class="txt-input" id="tmdbKeyInput" placeholder="TMDB API Key v3 (streaming + posters)">
           <input type="text" class="txt-input" id="omdbKeyInput" placeholder="OMDb API Key (optional)">
           <button type="button" class="btn btn-sm" id="pmSaveKeys">Save Keys</button>
         </div>
@@ -975,8 +994,13 @@ img.poster-bg-blur {
           <label for="scTitle">Title (auto-checks your shelf)</label>
           <div style="display:flex;gap:0.4rem">
             <input type="text" class="txt-input" id="scTitle" placeholder="e.g. Paris, Texas">
-            <button type="button" class="btn btn-sm" id="scLookupBtn" title="Auto-fill ratings via OMDb key if saved">Lookup</button>
+            <button type="button" class="btn btn-sm" id="scLookupBtn" title="Auto-fill IMDb/RT (OMDb) + US streaming Park Factor (TMDB)">Lookup</button>
             <button type="button" class="btn btn-sm" id="scResetBtn">Clear</button>
+          </div>
+          <div class="war-quick-bar" id="scQuickBar">
+            <a class="btn btn-sm is-disabled" id="scLbJump" href="#" target="_blank" rel="noopener" title="Jump straight to Letterboxd (direct via IMDb ID after Lookup)">Letterboxd &#8599;</a>
+            <a class="btn btn-sm is-disabled" id="scBlurayJump" href="#" target="_blank" rel="noopener" title="Check 4K availability and Blu-ray.com Pro Video score">Blu-ray.com &#8599;</a>
+            <span class="war-stream-badge" id="scStreamBadge"></span>
           </div>
         </div>
       </div>
@@ -993,8 +1017,8 @@ img.poster-bg-blur {
           <input type="number" step="1" min="1" class="txt-input" id="scFilms" value="1" title="Number of films (for box sets, uses price per film)">
         </div>
         <div class="form-field">
-          <label for="scLb">Letterboxd (0-5)</label>
-          <input type="number" step="0.1" min="0" max="5" class="txt-input" id="scLb" placeholder="4.0">
+          <label for="scLb">Letterboxd (opt.)</label>
+          <input type="number" step="0.1" min="0" max="5" class="txt-input" id="scLb" placeholder="optional" title="Optional — leave blank on movies you've seen to auto-reweight IMDb + RT">
         </div>
         <div class="form-field">
           <label for="scImdb">IMDb (0-10)</label>
@@ -1100,6 +1124,7 @@ img.poster-bg-blur {
           </div>
         </div>
       </div>
+      <div class="tmdb-attrib">Streaming data via TMDB / JustWatch. Uses the TMDB API but is not endorsed or certified by TMDB.</div>
     </div>
   </div>
 </div>
@@ -1276,7 +1301,7 @@ img.poster-bg-blur {
     "GKIDS / Shout Factory","Magnolia Pictures","Disney / Lucasfilm","Fox / Lucasfilm",
     "WTTW Network Chicago","Sony Pictures Classics","The Weinstein Company","Disney",
     "MGM / UA","Warner Bros. / DC","Toho","Kepler Interactive","Sega","Bandai Namco",
-    "PBS","Rockstar Games","Universal/DreamWorks","Kino Lorber","MUBI","Discotek Media"
+    "PBS","Rockstar Games","Universal/DreamWorks","Kino Lorber","MUBI","Discotek Media","NEON","Crunchyroll"
   ];
   const _T = ["Film","Box Set","TV Series","Video Game","Documentary"];
   const _G = [
@@ -1717,7 +1742,7 @@ img.poster-bg-blur {
     [429,"The Train",1964,"John Frankenheimer",0,45,"",0,"Wishlist - Non-Criterion 4K target",[14,0],[7.8,100,4.0],"In August 1944, as Allied troops close in on Paris, a fanatical German colonel loads France's greatest museum paintings onto an armored locomotive, forcing a reluctant French rail inspector and the Resistance to sabotage the line using real colliding trains.","Wishlist"],
     [430,"Carlito's Way",1993,"Brian De Palma",0,6,"",0,"Wishlist - Non-Criterion 4K target",[4,6],[7.9,84,4.0],"Freed from prison on a technicality after five years, a legendary Puerto Rican gangster swears off the streets to run a nightclub and escape to Paradise with his ex-lover, only for his cocaine-addled lawyer to drag him back into one final bloodbath.","Wishlist"],
     [431,"The Taking of Pelham One Two Three",1974,"Joseph Sargent",0,45,"",0,"Wishlist - Non-Criterion 4K target",[4,13],[7.6,100,4.0],"Four trench-coated, color-coded gunmen hijack a Manhattan subway car and demand one million dollars in sixty minutes—promising to execute a passenger for every minute late while a sardonic transit cop races to outwit them.","Wishlist"],
-    [432,"Who Framed Roger Rabbit",1988,"Robert Zemeckis",0,24,"",0,"Wishlist - Non-Criterion 4K target",[2,3],[7.7,96,4.0],"In 1947 Hollywood, where cartoon characters live alongside humans, a hard-drinking, toon-hating private detective becomes the only hope for a frantic animated rabbit framed for murdering a studio tycoon.","Wishlist"],
+    [432,"Who Framed Roger Rabbit",1988,"Robert Zemeckis",0,24,"",0,"Best Buy Dec 2026",[2,3],[7.7,96,4.0],"In 1947 Hollywood, where cartoon characters live alongside humans, a hard-drinking, toon-hating private detective becomes the only hope for a frantic animated rabbit framed for murdering a studio tycoon."],
     [433,"Wild Tales",2014,"Damián Szifron",1,33,"",0,"Wishlist - Latin American Blu-ray target",[3,13],[8.1,94,4.2],"Six darkly hilarious Argentine vignettes push ordinary people past the breaking point—from a road-rage duel in the desert and a rigged airplane passenger list to a wedding reception that spirals into glorious chaos.","Wishlist"],
     [434,"The Secret in Their Eyes",2009,"Juan José Campanella",1,33,"",0,"Wishlist - Latin American Blu-ray target",[4,10],[8.2,89,4.2],"Hoping to write a novel about an unsolved 1974 murder that still haunts him, a retired Buenos Aires legal counselor reopens the case—and the unspoken love he carried for his former department chief.","Wishlist"],
     [435,"Nine Queens",2000,"Fabián Bielinsky",1,33,"",0,"Wishlist - Latin American Blu-ray target",[4,13],[7.9,92,4.0],"Teaming up for twenty-four hours in Buenos Aires, a veteran grifter and a sharp young hustler try to unload a forged sheet of priceless Weimar stamps on a wealthy Spanish collector before anyone realizes who is conning whom.","Wishlist"],
@@ -1737,7 +1762,47 @@ img.poster-bg-blur {
     [449,"Fitzcarraldo",1982,"Werner Herzog",1,5,"",0,"Wishlist - Deep-Cut Blu-ray target",[1,6],[8.0,80,4.1],"Determined to build an opera house deep in the Peruvian Amazon, an eccentric rubber baron hires local tribes to haul a 320-ton steamship straight up and over a muddy jungle mountain.","Wishlist"],
     [450,"Election",1999,"Alexander Payne",1,0,"901",0,"Wishlist - Deep-Cut Blu-ray target",[3],[7.3,92,3.8],"When an aggressively overachieving Omaha high school junior runs unopposed for student council president, a frustrated civics teacher recruits a dim-witted jock to beat her—sparking an all-out political war.","Wishlist"],
     [451,"The Bullet Train",1975,"Junya Satō",1,47,"",0,"Wishlist - Deep-Cut Blu-ray target",[0,13],[7.2,80,3.7],"A trio of desperate radicals plants a pressure-triggered bomb aboard a Tokyo-to-Hakata Shinkansen bullet train that will detonate if its speed ever drops below 80 km/h—the original inspiration for Speed.","Wishlist"],
-    [452,"Runaway Train",1985,"Andrei Konchalovsky",1,45,"",0,"Wishlist - Deep-Cut Blu-ray target",[0,13],[7.2,87,3.8],"Breaking out of a brutal maximum-security Alaskan prison in dead winter, two hardened convicts hop aboard a freight locomotive whose engineer suffers a fatal heart attack—hurtling them into the frozen void with no brakes.","Wishlist"]
+    [452,"Runaway Train",1985,"Andrei Konchalovsky",1,45,"",0,"Wishlist - Deep-Cut Blu-ray target",[0,13],[7.2,87,3.8],"Breaking out of a brutal maximum-security Alaskan prison in dead winter, two hardened convicts hop aboard a freight locomotive whose engineer suffers a fatal heart attack—hurtling them into the frozen void with no brakes.","Wishlist"],
+    [453,"Soul",2020,"Pete Docter",0,21,"",0,"Best Buy Dec 2026",[2,9],[8.0,95,4.0],"Just after landing the jazz gig of his dreams, a middle-school band teacher tumbles down a Manhattan manhole into the Great Before, where he mentors a stubborn unborn soul to discover what makes life worth living."],
+    [454,"A Shaun the Sheep Movie: Farmageddon",2019,"Richard Phelan / Will Becher",0,27,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,12],[6.9,96,3.5],"When a mischievous alien with strange powers crash-lands near Mossy Bottom Farm, Shaun leads the flock on a wordless sci-fi rescue mission to get her home before a shadowy government agency captures her.","Wishlist"],
+    [455,"Shaun the Sheep Movie",2015,"Mark Burton / Richard Starzak",1,7,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,3],[7.3,99,3.8],"After Shaun's plan to take a day off accidentally sends the Farmer rolling into the Big City with amnesia, the entire flock disguises itself as humans to bring him home without a single spoken word.","Wishlist"],
+    [456,"Robot Dreams",2023,"Pablo Berger",1,48,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,6],[7.6,98,4.1],"Tired of being alone in 1980s Manhattan, Dog builds himself a mail-order robot companion, and the two become inseparable until a rusted battery strands Robot on a closed Coney Island beach until next summer.","Wishlist"],
+    [457,"The Red Turtle",2016,"Michaël Dudok de Wit",1,33,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,7],[7.5,93,3.9],"Shipwrecked on a lush, uninhabited tropical island, a castaway repeatedly builds bamboo rafts only to have them smashed by a mysterious giant red turtle—leading to a wordless fable about nature, love, and letting go.","Wishlist"],
+    [458,"Ernest & Celestine: A Trip to Gibberitia",2022,"Julien Chheng / Jean-Christophe Roger",1,28,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,1],[7.2,97,3.7],"When Celestine accidentally breaks Ernest's prized violin, the bear and mouse travel to his snowy homeland of Gibberitia—only to discover music has been outlawed across the entire country.","Wishlist"],
+    [459,"The Iron Giant: Signature Edition",1999,"Brad Bird",1,1,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,12],[8.1,96,4.2],"In 1957 Maine, a curious nine-year-old befriends a fifty-foot, metal-eating robot from outer space and teaches him about comic books and heroism while a paranoid government agent hunts them down.","Wishlist"],
+    [460,"The Mitchells vs. the Machines",2021,"Michael Rianda",1,3,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,3],[7.6,97,3.9],"A dysfunctional family's cross-country college drop-off road trip turns into humanity's last hope when a jilted AI turns every smartphone and household robot on Earth against its owners.","Wishlist"],
+    [461,"Moana",2016,"Ron Clements / John Musker",0,35,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,1],[7.6,95,3.8],"When a blight threatens her Polynesian island, a fearless navigator's daughter sails beyond the reef to find the boastful demigod Maui and restore the stolen heart of Te Fiti.","Wishlist"],
+    [462,"Encanto",2021,"Jared Bush / Byron Howard",0,35,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,9],[7.2,92,3.6],"Inside a magical Colombian mountain casita where every member of the Madrigal family is blessed with a unique gift, the one ordinary daughter must uncover why the family's miracle is cracking.","Wishlist"],
+    [463,"The Super Mario Bros. Movie",2023,"Aaron Horvath / Michael Jelenic",0,2,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,1],[7.0,59,3.2],"Sucked down a mysterious green pipe beneath Brooklyn, struggling plumbers Mario and Luigi are split across the Mushroom Kingdom and Bowser's Dark Lands, sparking a bright, power-up-packed rescue quest.","Wishlist"],
+    [464,"Aladdin",1992,"Ron Clements / John Musker",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,9],[8.0,95,3.9],"A clever Agrabah street urchin stumbles upon a magic lamp housing a rapid-fire, shape-shifting Genie and uses his wishes to win over Princess Jasmine while foiling the royal vizier Jafar.","Wishlist"],
+    [465,"Beauty and the Beast",1991,"Gary Trousdale / Kirk Wise",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,9],[8.0,93,4.0],"To free her eccentric inventor father from an enchanted castle, a bookish French villager trades her own freedom and discovers the haunted prince trapped beneath a cursed Beast's fur.","Wishlist"],
+    [466,"The Lion King",1994,"Roger Allers / Rob Minkoff",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,9],[8.5,93,4.2],"Tricked into blaming himself for his father's death by his scheming uncle Scar, young lion cub Simba flees the Pride Lands until his past calls him home to reclaim his place in the Circle of Life.","Wishlist"],
+    [467,"Snow White and the Seven Dwarfs",1937,"David Hand",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,7],[7.6,97,3.6],"Fleeing her jealous stepmother's huntsman into a shadowy forest, a young princess finds shelter in a woodland cottage with seven quirky diamond-mining dwarfs—until a poisoned apple arrives at the door.","Wishlist"],
+    [468,"Cinderella",1950,"Clyde Geronimi / Wilfred Jackson / Hamilton Luske",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,7],[7.3,95,3.6],"Kept as a servant by her cruel stepmother and stepsisters, a resilient young woman gets one enchanted night at the royal ball thanks to her mice friends and a Fairy Godmother—leaving behind a single glass slipper.","Wishlist"],
+    [469,"The Little Mermaid",1989,"Ron Clements / John Musker",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,9],[7.6,92,3.7],"Dreaming of life on land, rebellious mermaid princess Ariel trades her voice to the scheming sea witch Ursula for three days as a human to win Prince Eric's kiss.","Wishlist"],
+    [470,"Mulan",1998,"Tony Bancroft / Barry Cook",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,0],[7.7,86,4.0],"To spare her injured father from imperial conscription, a spirited young woman cuts her hair, dons his armor, and marches into the Chinese army alongside a tiny, fast-talking guardian dragon.","Wishlist"],
+    [471,"The Prince of Egypt",1998,"Brenda Chapman / Steve Hickner / Simon Wells",0,44,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,6],[7.2,80,4.1],"Raised as brothers inside Pharaoh's glittering palace, Moses and Rameses are torn apart when Moses discovers his Hebrew heritage and returns to demand his people's freedom.","Wishlist"],
+    [472,"Coraline",2009,"Henry Selick",0,22,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,7],[7.8,91,4.2],"Bored in her family's creaky new Oregon apartment, a curious girl crawls through a tiny bricked-up doorway into a brighter, button-eyed mirror version of her life that refuses to let her leave.","Wishlist"],
+    [473,"Kubo and the Two Strings",2016,"Travis Knight",0,22,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,1],[7.7,97,3.9],"Armed with a magical origami-folding shamisen, a one-eyed boy in ancient Japan embarks on a perilous quest with a stern monkey and a forgetful samurai beetle to recover his late father's mystical armor.","Wishlist"],
+    [474,"ParaNorman",2012,"Sam Fell / Chris Butler",0,22,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,8],[7.0,89,3.7],"Mocked by his New England town for talking to ghosts, an eleven-year-old horror fan becomes the only person who can lift a centuries-old witch's curse when the dead start rising from the graveyard.","Wishlist"],
+    [475,"The Boxtrolls",2014,"Graham Annable / Anthony Stacchi",0,22,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,1],[6.8,78,3.3],"Raised beneath the cobblestone streets of Cheesebridge by shy, cardboard-wearing cavern trolls, a human orphan surfaces to save his makeshift family from a status-obsessed exterminator.","Wishlist"],
+    [476,"The Nightmare Before Christmas",1993,"Henry Selick",0,35,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,9],[7.9,95,4.0],"Weary of orchestrating the same annual scares, Halloween Town's Pumpkin King Jack Skellington stumbles into snow-covered Christmas Town and enthusiastically hijacks Santa's holiday with disastrous results.","Wishlist"],
+    [477,"Spider-Man: Into the Spider-Verse",2018,"Bob Persichetti / Peter Ramsey / Rodney Rothman",0,3,"",0,"Wishlist - Animation 4K Upgrade (currently own Blu-ray)",[2,0],[8.4,97,4.3],"Bitten by a radioactive spider in Brooklyn, graffiti-loving teen Miles Morales discovers a collider beneath the city has ripped open the multiverse, stranding five alternate Spider-people in his world.","Wishlist"],
+    [478,"Coco",2017,"Lee Unkrich / Adrian Molina",0,21,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,9],[8.4,97,4.2],"Defying his family's generations-old ban on music on Día de los Muertos, twelve-year-old Miguel crosses into the dazzling Land of the Dead to uncover his great-great-grandfather's true legacy before sunrise.","Wishlist"],
+    [479,"Ratatouille",2007,"Brad Bird",0,21,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,3],[8.1,96,4.2],"Blessed with a refined palate and culinary ambition, a Parisian rat forms an unlikely partnership with a clumsy kitchen garbage boy to cook beneath his chef's toque at a fading five-star restaurant.","Wishlist"],
+    [480,"Inside Out",2015,"Pete Docter",0,21,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,6],[8.1,98,4.0],"When eleven-year-old Riley is uprooted from Minnesota to San Francisco, Joy and Sadness get swept out of Headquarters inside her mind, leaving Anger, Fear, and Disgust to steer her through growing up.","Wishlist"],
+    [481,"Toy Story",1995,"John Lasseter",0,21,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,3],[8.3,100,4.1],"When a flashy new space-ranger action figure named Buzz Lightyear arrives for Andy's birthday, jealous pull-string cowboy Woody sparks a bedroom rivalry that lands both toys lost outside the house.","Wishlist"],
+    [482,"The Incredibles",2004,"Brad Bird",0,21,"",0,"Wishlist - Animation 4K Upgrade (currently own DVD)",[2,0],[8.0,97,4.0],"Forced into suburban witness protection after lawsuits ban superheroes, a nostalgic strongman secretly sneaks out for crime-fighting thrills until a mysterious island invitation turns into a deadly trap.","Wishlist"],
+    [483,"How to Train Your Dragon",2010,"Dean DeBlois / Chris Sanders",0,44,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,1],[8.1,99,4.1],"Determined to prove himself to his dragon-slaying Viking village, a scrawny inventor shoots down a rare Night Fury—only to befriend the wounded creature and upend centuries of war.","Wishlist"],
+    [484,"Shrek (25th Anniversary)",2001,"Andrew Adamson / Vicky Jenson",0,44,"",0,"Wishlist - Animation (Pixar / Modern 4K - 2026 25th Anniversary Edition)",[2,3],[7.9,88,3.9],"When a petty lord dumps every fairy-tale creature in the kingdom into his quiet swamp, a grumpy ogre and a relentless talking donkey strike a deal to rescue Princess Fiona from a dragon-guarded tower.","Wishlist"],
+    [485,"Ghost in the Shell",1995,"Mamoru Oshii",0,7,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,12],[7.9,95,4.1],"In a rain-slicked 2029 cybernetic metropolis, cyborg public-security operative Major Motoko Kusanagi hunts a mysterious hacker known as the Puppet Master while questioning what makes a consciousness truly human.","Wishlist"],
+    [486,"Paprika",2006,"Satoshi Kon",0,33,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,12],[7.7,87,4.1],"When a prototype device that lets therapists step inside patients' dreams is stolen, a brilliant researcher and her impish dream-world alter ego race to stop a surreal nightmare parade from swallowing reality.","Wishlist"],
+    [487,"Perfect Blue",1997,"Satoshi Kon",0,28,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,13],[8.0,83,4.4],"Leaving her pop-idol trio to pursue serious acting, Mima is stalked by an obsessed fan and an eerily intimate blog while brutal murders around her set blur the line between stage, screen, and sanity.","Wishlist"],
+    [488,"Your Name",2016,"Makoto Shinkai",0,49,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,11],[8.4,98,4.2],"A Tokyo high school boy and a restless country girl mysteriously begin swapping bodies in their sleep, leaving notes across each other's lives until a looming comet reveals the impossible distance between them.","Wishlist"],
+    [489,"Weathering With You",2019,"Makoto Shinkai",0,28,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,11],[7.5,92,3.8],"Running away to a rain-drenched Tokyo, a teenager meets an orphaned girl who can part the storm clouds with a prayer—a miraculous gift that carries a steep, hidden price.","Wishlist"],
+    [490,"The Transformers: The Movie",1986,"Nelson Shin",0,22,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,12],[7.2,63,3.6],"Set to a blistering '80s synth-rock soundtrack, the Autobots' battle against the Decepticons escalates across the galaxy when a planet-devouring mechanical titan named Unicron sets its sights on Cybertron.","Wishlist"],
+    [491,"Heavy Metal",1981,"Gerald Potterton",0,3,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,12],[6.6,64,3.4],"A glowing green orb of pure evil weaves through seven pulpy, rock-and-roll-fueled sci-fi and fantasy anthology tales of space cabbies, sword-wielding warriors, and B-17 zombie bombers.","Wishlist"],
+    [492,"Belladonna of Sadness",1973,"Eiichi Yamamoto",0,47,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,6],[7.4,90,4.0],"Rendered in lush, psychedelic watercolor washes, a medieval peasant woman wronged by a cruel feudal baron strikes a pact with a dark spirit to claim fierce, surreal vengeance.","Wishlist"]
   ];
 
   function unpackEmbedded() {
@@ -1785,7 +1850,7 @@ img.poster-bg-blur {
     'Sega':{bg:'#0055a5',fg:'#d6ecff'}, 'Rockstar Games':{bg:'#d48c0e',fg:'#1a1408'},
     'Kepler Interactive':{bg:'#3b2654',fg:'#e8dcf7'},
     'Kino Lorber':{bg:'#243b53',fg:'#d9e2ec'}, 'MUBI':{bg:'#102a43',fg:'#e0fcff'},
-    'Discotek Media':{bg:'#5a189a',fg:'#f3e8ff'}
+    'Discotek Media':{bg:'#5a189a',fg:'#f3e8ff'}, 'NEON':{bg:'#111827',fg:'#facc15'}, 'Crunchyroll':{bg:'#c2410c',fg:'#fff7ed'}
   };
   const FORMAT_COLORS = {
     '4K UHD':{bg:'#181818',fg:'#f0be67'}, '4K UHD + Blu-ray':{bg:'#181818',fg:'#f0be67'},
@@ -1948,8 +2013,41 @@ img.poster-bg-blur {
   let scPark = 0.5, scRewatch = 1.0, scBlind = 1.0, scMyStars = 0;
   let scFmtPreset = '4K UHD', scLblPreset = 'Criterion', scLookupMeta = {};
 
+  function updateScoutJumpLinks() {
+    const title = (document.getElementById('scTitle').value || '').trim();
+    const lbLink = document.getElementById('scLbJump');
+    const brLink = document.getElementById('scBlurayJump');
+    if (!lbLink || !brLink) return;
+    if (!title) {
+      lbLink.classList.add('is-disabled');
+      brLink.classList.add('is-disabled');
+      lbLink.href = '#';
+      brLink.href = '#';
+      return;
+    }
+    lbLink.classList.remove('is-disabled');
+    brLink.classList.remove('is-disabled');
+    const sameTitle = scLookupMeta.title && scLookupMeta.title.toLowerCase() === title.toLowerCase();
+    if (sameTitle && scLookupMeta.imdbID) {
+      lbLink.href = `https://letterboxd.com/imdb/${encodeURIComponent(scLookupMeta.imdbID)}/`;
+    } else {
+      lbLink.href = `https://letterboxd.com/search/${encodeURIComponent(title)}/`;
+    }
+    const yr = (sameTitle && scLookupMeta.year) ? ` "${scLookupMeta.year}"` : '';
+    const brQuery = `site:blu-ray.com/movies "${title}"${yr} 4K review`;
+    brLink.href = `https://www.google.com/search?q=${encodeURIComponent(brQuery)}`;
+  }
+
+  function setScoutPark(val) {
+    scPark = val;
+    document.querySelectorAll('#scParkGroup .pill').forEach(b => {
+      b.classList.toggle('active', parseFloat(b.dataset.scPark) === val);
+    });
+  }
+
   function updateScoutCalc() {
     const title = (document.getElementById('scTitle').value || '').trim();
+    updateScoutJumpLinks();
     const dir = (document.getElementById('scDirector').value || '').trim();
     const price = parseFloat(document.getElementById('scPrice').value);
     const films = Math.max(1, parseInt(document.getElementById('scFilms').value, 10) || 1);
@@ -2089,6 +2187,7 @@ img.poster-bg-blur {
       <div class="war-stat"><div class="wv">${dollarPerWar != null ? '$' + dollarPerWar.toFixed(2) : (validPrice ? 'N/A' : '--')}</div><div class="wl">$/WAR</div></div>
     `;
     const extras = [];
+    if (isNaN(lbVal) && (!isNaN(imdbVal) || !isNaN(rtVal))) extras.push('No LB (re-weighted IMDb/RT)');
     if (films > 1 && effectivePrice != null) extras.push(`${films}-film set ($${effectivePrice.toFixed(2)}/film)`);
     if (nicheFit > 0) extras.push('Niche +0.3');
     if (upgradeBonus > 0) extras.push('DVD Upgrade +0.4');
@@ -3862,36 +3961,131 @@ img.poster-bg-blur {
     }
   }
 
+  function isMajorUsStreamer(name) {
+    const n = String(name || '').toLowerCase().trim();
+    if (!n || /channel/.test(n)) return false;
+    return /^(netflix|max|hbo max|disney(\+| plus)|amazon prime video|prime video|hulu|peacock|paramount(\+| plus)|apple tv(\+| plus))/.test(n);
+  }
+
+  async function fetchTmdbWatchProviders(imdbID, title, year) {
+    const tmdbKey = (localStorage.getItem(TMDB_KEY) || '').trim();
+    if (!tmdbKey) return null;
+    try {
+      let tmdbId = null;
+      if (imdbID) {
+        const fr = await fetch(`https://api.themoviedb.org/3/find/${encodeURIComponent(imdbID)}?api_key=${encodeURIComponent(tmdbKey)}&external_source=imdb_id`);
+        if (fr.ok) {
+          const fj = await fr.json();
+          if (fj.movie_results && fj.movie_results.length) tmdbId = fj.movie_results[0].id;
+        }
+      }
+      if (!tmdbId && title) {
+        const yrParam = year ? `&year=${encodeURIComponent(year)}` : '';
+        const sr = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(tmdbKey)}&query=${encodeURIComponent(title)}${yrParam}`);
+        if (sr.ok) {
+          const sj = await sr.json();
+          if (sj.results && sj.results.length) tmdbId = sj.results[0].id;
+        }
+      }
+      if (!tmdbId) return null;
+      const pr = await fetch(`https://api.themoviedb.org/3/movie/${tmdbId}/watch/providers?api_key=${encodeURIComponent(tmdbKey)}`);
+      if (!pr.ok) return null;
+      const pj = await pr.json();
+      const us = (pj.results && pj.results.US) || null;
+      const flatrate = (us && us.flatrate) || [];
+      const majorHits = flatrate.filter(p => isMajorUsStreamer(p.provider_name));
+      const otherStream = flatrate.filter(p => !isMajorUsStreamer(p.provider_name));
+      const freeAds = ((us && us.free) || []).concat((us && us.ads) || []);
+      const rentBuy = ((us && us.rent) || []).concat((us && us.buy) || []);
+
+      if (majorHits.length) {
+        const names = [...new Set(majorHits.map(p => p.provider_name))].slice(0, 3).join(', ');
+        return { park: -0.3, cls: 'sb-major', label: `Streaming: ${names} → Park -0.3` };
+      }
+      if (otherStream.length) {
+        const names = [...new Set(otherStream.map(p => p.provider_name))].slice(0, 2).join(', ');
+        return { park: 0.5, cls: 'sb-rent', label: `Niche Stream (${names}) → Park +0.5` };
+      }
+      if (rentBuy.length) {
+        return { park: 0.5, cls: 'sb-rent', label: 'Rent / Buy Only → Park +0.5' };
+      }
+      if (freeAds.length) {
+        return { park: 0.5, cls: 'sb-rent', label: 'Ad-Supported Stream Only → Park +0.5' };
+      }
+      return { park: 1.0, cls: 'sb-oop', label: 'Not Streaming in US → Park +1.0' };
+    } catch {
+      return null;
+    }
+  }
+
   async function lookupScoutTitle() {
     const title = (document.getElementById('scTitle').value || '').trim();
     if (!title) { toast('Type a title first'); return; }
     const omdbKey = (localStorage.getItem(OMDB_KEY) || '').trim();
-    if (!omdbKey) {
-      toast('Add a free OMDb key in Sync/Posters for 1-tap lookup');
+    const tmdbKey = (localStorage.getItem(TMDB_KEY) || '').trim();
+    if (!omdbKey && !tmdbKey) {
+      toast('Add a free OMDb or TMDB key in Sync/Posters for 1-tap lookup');
       return;
     }
     const btn = document.getElementById('scLookupBtn');
+    const streamBadge = document.getElementById('scStreamBadge');
     btn.disabled = true;
     btn.textContent = '...';
+    let loadedTitle = title;
+    let imdbID = null;
+    let yr = null;
+    let omdbOk = false;
     try {
-      const r = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&t=${encodeURIComponent(title)}`);
-      const j = await r.json();
-      if (j.Response === 'False') {
-        toast('OMDb: ' + (j.Error || 'Title not found'));
-        return;
+      if (omdbKey) {
+        const r = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&t=${encodeURIComponent(title)}`);
+        const j = await r.json();
+        if (j.Response !== 'False') {
+          omdbOk = true;
+          loadedTitle = j.Title || title;
+          imdbID = j.imdbID || null;
+          yr = parseInt(j.Year, 10) || null;
+          if (j.Title) document.getElementById('scTitle').value = j.Title;
+          if (j.Director && j.Director !== 'N/A') document.getElementById('scDirector').value = j.Director;
+          if (j.imdbRating && j.imdbRating !== 'N/A') document.getElementById('scImdb').value = j.imdbRating;
+          const rtObj = (j.Ratings || []).find(x => x.Source === 'Rotten Tomatoes');
+          if (rtObj && rtObj.Value) document.getElementById('scRt').value = parseInt(rtObj.Value, 10) || '';
+          scLookupMeta = {
+            title: loadedTitle,
+            imdbID,
+            year: yr,
+            genres: (j.Genre && j.Genre !== 'N/A') ? j.Genre : '',
+            synopsis: (j.Plot && j.Plot !== 'N/A') ? j.Plot : ''
+          };
+        } else if (!tmdbKey) {
+          toast('OMDb: ' + (j.Error || 'Title not found'));
+          return;
+        }
       }
-      if (j.Title) document.getElementById('scTitle').value = j.Title;
-      if (j.Director && j.Director !== 'N/A') document.getElementById('scDirector').value = j.Director;
-      if (j.imdbRating && j.imdbRating !== 'N/A') document.getElementById('scImdb').value = j.imdbRating;
-      const rtObj = (j.Ratings || []).find(x => x.Source === 'Rotten Tomatoes');
-      if (rtObj && rtObj.Value) document.getElementById('scRt').value = parseInt(rtObj.Value, 10) || '';
-      scLookupMeta = {
-        year: parseInt(j.Year, 10) || null,
-        genres: (j.Genre && j.Genre !== 'N/A') ? j.Genre : '',
-        synopsis: (j.Plot && j.Plot !== 'N/A') ? j.Plot : ''
-      };
+
+      let tmdbOk = false;
+      if (tmdbKey) {
+        const wp = await fetchTmdbWatchProviders(imdbID, loadedTitle, yr);
+        if (wp) {
+          tmdbOk = true;
+          setScoutPark(wp.park);
+          if (streamBadge) {
+            streamBadge.textContent = wp.label;
+            streamBadge.className = `war-stream-badge show ${wp.cls}`;
+          }
+        } else if (streamBadge) {
+          streamBadge.textContent = 'TMDB: no US streaming data found';
+          streamBadge.className = 'war-stream-badge show';
+        }
+      } else if (streamBadge) {
+        streamBadge.textContent = 'Add TMDB key in Sync/Posters for auto-Park';
+        streamBadge.className = 'war-stream-badge show';
+      }
+
       updateScoutCalc();
-      toast(`Loaded ratings for "${j.Title}"`);
+      if (omdbOk && tmdbOk) toast(`Loaded ratings + streaming for "${loadedTitle}"`);
+      else if (omdbOk) toast(`Loaded ratings for "${loadedTitle}"`);
+      else if (tmdbOk) toast(`Loaded streaming Park Factor for "${loadedTitle}"`);
+      else toast('Title not found — enter scores manually');
     } catch {
       toast('Lookup failed — enter scores manually');
     } finally {
@@ -4068,7 +4262,7 @@ img.poster-bg-blur {
       return;
     }
 
-    const maxId = DATA.reduce((m, x) => Math.max(m, x.id || 0), 452);
+    const maxId = DATA.reduce((m, x) => Math.max(m, x.id || 0), 492);
     const newItem = { id: maxId + 1, ...fields };
     customAdded.push(newItem);
     saveJson(CUSTOM_ADDED_KEY, customAdded);
@@ -4144,12 +4338,18 @@ img.poster-bg-blur {
     document.getElementById(id).addEventListener('input', updateScoutCalc);
   });
   document.getElementById('scLookupBtn').addEventListener('click', lookupScoutTitle);
+  document.getElementById('scTitle').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); lookupScoutTitle(); }
+  });
   document.getElementById('scResetBtn').addEventListener('click', () => {
     ['scTitle', 'scLb', 'scImdb', 'scRt', 'scDirector'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('scPrice').value = '24.98';
     document.getElementById('scFilms').value = '1';
     scLookupMeta = {};
     scTransfer = 0.0; scFourKExists = false; scNiche = false; scFav = false; scRewatch = 1.0; scMyStars = 0;
+    setScoutPark(0.5);
+    const sb = document.getElementById('scStreamBadge');
+    if (sb) { sb.textContent = ''; sb.className = 'war-stream-badge'; }
     document.querySelectorAll('#scTransferGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.scTransfer === '0.0'));
     document.querySelectorAll('#scRewatchGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.scRewatch === '1.0'));
     document.getElementById('scStarsSelect').value = '0';
