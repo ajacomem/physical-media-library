@@ -840,6 +840,11 @@ img.poster-bg-blur {
         <button class="pill" id="btnFavOnly" type="button">&#9829; Favorites</button>
         <button class="pill" id="btnUnwatchedOnly" type="button">Unwatched</button>
         <button class="pill" id="btnMissingOnly" type="button">Missing Posters</button>
+        <div class="divider"></div>
+        <span class="lbl">Runtime</span>
+        <button class="pill" data-rtmax="100" type="button">&le; 100m</button>
+        <button class="pill" data-rtmax="120" type="button">&le; 120m</button>
+        <input type="number" min="1" max="999" class="rt-filter-input" id="rtMaxInput" placeholder="Max m" title="Custom max runtime in minutes">
       </div>
       <div class="search-wrap">
         <svg class="ico-search" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg>
@@ -865,6 +870,7 @@ img.poster-bg-blur {
       <button class="pill active" data-sort="series" data-label="Series" type="button">Series &uarr;</button>
       <button class="pill" data-sort="title" data-label="A-Z" type="button">A-Z</button>
       <button class="pill" data-sort="year" data-label="Year" type="button">Year</button>
+      <button class="pill" data-sort="runtime" data-label="Runtime" type="button">Runtime</button>
       <button class="pill" data-sort="imdb" data-label="IMDb" type="button">IMDb</button>
       <button class="pill" data-sort="lb" data-label="LB" type="button">LB</button>
       <button class="pill" data-sort="rt" data-label="RT" type="button">RT</button>
@@ -948,6 +954,8 @@ img.poster-bg-blur {
       <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
         <button type="button" class="btn btn-accent" id="pmFetchMissing">Fetch Missing</button>
         <button type="button" class="btn" id="pmRetryMissing">Retry Missing</button>
+        <button type="button" class="btn" id="pmFetchRuntimes">Fetch Runtimes</button>
+        <button type="button" class="btn" id="pmRefreshRatings">Refresh Missing Ratings</button>
         <button type="button" class="btn btn-danger" id="pmStop" style="display:none">Stop</button>
         <button type="button" class="btn" id="pmExport">Export data.json</button>
         <button type="button" class="btn" id="pmLoadJson">Load data.json</button>
@@ -1147,8 +1155,19 @@ img.poster-bg-blur {
     <form class="m-body" id="addForm">
       <div class="form-grid">
         <div class="form-field" style="grid-column:1/-1">
-          <label for="addTitle">Title *</label>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+            <label for="addTitle">Title *</label>
+            <button type="button" class="btn btn-sm" id="btnToggleBulkAdd">Bulk Paste List</button>
+          </div>
           <input type="text" class="txt-input" id="addTitle" required placeholder="e.g. Paris, Texas">
+        </div>
+        <div class="bulk-box" id="bulkAddBox" style="grid-column:1/-1;display:none">
+          <label for="bulkPasteArea" style="font-family:var(--display);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--primary);font-weight:600">Paste 1 Title Per Line (auto-fills via OMDb + TMDB)</label>
+          <textarea id="bulkPasteArea" rows="5" placeholder="Good Will Hunting (1997)&#10;Michael Clayton (2007)&#10;Heat (1995)"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
+            <span id="bulkStatus" style="font-family:var(--mono);font-size:0.68rem;color:var(--fg-dim)">Uses current Format, Label &amp; Status above.</span>
+            <button type="button" class="btn btn-sm btn-accent" id="btnRunBulkAdd">Import &amp; Lookup</button>
+          </div>
         </div>
         <div class="form-field">
           <label for="addYear">Year</label>
@@ -1220,6 +1239,14 @@ img.poster-bg-blur {
           <label for="addGenres">Genres (comma-separated)</label>
           <input type="text" class="txt-input" id="addGenres" placeholder="Drama, Crime, Thriller">
         </div>
+        <div class="form-field">
+          <label for="addRuntime">Runtime (min)</label>
+          <input type="number" min="1" max="999" class="txt-input" id="addRuntime" placeholder="e.g. 126">
+        </div>
+        <div class="form-field">
+          <label for="addTargetPrice">Target Price ($)</label>
+          <input type="number" step="0.01" min="0" class="txt-input" id="addTargetPrice" placeholder="e.g. 24.99">
+        </div>
         <div class="form-field" style="grid-column:1/-1">
           <label for="addNotes">Notes (optional)</label>
           <input type="text" class="txt-input" id="addNotes" placeholder="e.g. B&N Sale, Steelbook">
@@ -1266,6 +1293,9 @@ img.poster-bg-blur {
   const TMDB_KEY = 'angels_lib_tmdb_key';
   const OMDB_KEY = 'angels_lib_omdb_key';
   const GH_SYNC_KEY = 'angels_lib_gh_sync_v1';
+  const RUNTIME_KEY = 'angels_lib_runtimes_v1';
+  const TARGET_PRICE_KEY = 'angels_lib_target_prices_v1';
+  const PURCHASE_LOG_KEY = 'angels_lib_purchases_v1';
   const BOUTIQUE_LABELS = new Set(['Criterion', 'Arrow Video', 'Shout Factory', 'Shout! Studios', 'GKIDS / Shout Factory', 'StudioCanal', 'Kino Lorber', 'MUBI', 'Discotek Media']);
   const CRITERION_SPINES = {
     45:'1300', 46:'1286', 47:'1243', 154:'856', 155:'857', 156:'858', 157:'859',
@@ -1890,6 +1920,10 @@ img.poster-bg-blur {
   let prevShelfViewState = null;
   let isolatedGroup = null;
   let editingItemId = null;
+  let maxRuntimeFilter = null;
+  let runtimeMap = loadJson(RUNTIME_KEY, {});
+  let targetPriceMap = loadJson(TARGET_PRICE_KEY, {});
+  let purchaseLog = loadJson(PURCHASE_LOG_KEY, []);
 
   let watchedMap = loadJson(WATCHED_KEY, {});
   let favMap = loadJson(FAV_KEY, {});
@@ -2353,6 +2387,10 @@ img.poster-bg-blur {
       if (d.myRating && !myRatingMap[d.id]) myRatingMap[d.id] = d.myRating;
       if (d.myReview && !myReviewMap[d.id]) myReviewMap[d.id] = d.myReview;
       if (d.myLbUrl && !myLbUrlMap[d.id]) myLbUrlMap[d.id] = d.myLbUrl;
+      if (d.runtime && !runtimeMap[d.id]) runtimeMap[d.id] = d.runtime;
+      else if (runtimeMap[d.id]) d.runtime = runtimeMap[d.id];
+      if (d.targetPrice != null && targetPriceMap[d.id] == null) targetPriceMap[d.id] = d.targetPrice;
+      else if (targetPriceMap[d.id] != null) d.targetPrice = targetPriceMap[d.id];
 
       if (statusMap[d.id]) {
         d.status = statusMap[d.id];
@@ -2813,6 +2851,10 @@ img.poster-bg-blur {
       if (favOnly && !favMap[d.id]) return false;
       if (unwatchedOnly && watchedMap[d.id]) return false;
       if (missingOnly && d.poster) return false;
+      if (maxRuntimeFilter != null) {
+        const rt = Number(d.runtime || runtimeMap[d.id] || 0);
+        if (!rt || rt > maxRuntimeFilter) return false;
+      }
       if (isolatedGroup && itemGroupKey(d, isolatedGroup.by) !== isolatedGroup.label) return false;
       if (searchTerm) {
         const hay = `${d.title} ${d.director} ${d.label} ${d.format} ${d.status || ''} ${d.year || ''} ${d.spine || ''} ${(d.genres || []).join(' ')} ${myReviewMap[d.id] || ''}`.toLowerCase();
@@ -2917,6 +2959,7 @@ img.poster-bg-blur {
       }
       let cmp = 0;
       if (sortBy === 'year') cmp = (a.year || 0) - (b.year || 0);
+      else if (sortBy === 'runtime') cmp = (Number(a.runtime || runtimeMap[a.id]) || 999999) - (Number(b.runtime || runtimeMap[b.id]) || 999999);
       else if (sortBy === 'imdb') cmp = ((a.ratings && a.ratings.imdb) || -1) - ((b.ratings && b.ratings.imdb) || -1);
       else if (sortBy === 'lb') cmp = ((a.ratings && a.ratings.lb) || -1) - ((b.ratings && b.ratings.lb) || -1);
       else if (sortBy === 'rt') cmp = ((a.ratings && a.ratings.rt) || -1) - ((b.ratings && b.ratings.rt) || -1);
@@ -2980,6 +3023,7 @@ img.poster-bg-blur {
     if (favOnly) ct++;
     if (unwatchedOnly) ct++;
     if (missingOnly) ct++;
+    if (maxRuntimeFilter != null) ct++;
     if (isolatedGroup) ct++;
     if (searchTerm) ct++;
     return ct;
@@ -2992,6 +3036,10 @@ img.poster-bg-blur {
     favOnly = false;
     unwatchedOnly = false;
     missingOnly = false;
+    maxRuntimeFilter = null;
+    const rtIn = document.getElementById('rtMaxInput');
+    if (rtIn) rtIn.value = '';
+    document.querySelectorAll('[data-rtmax]').forEach(b => b.classList.remove('active'));
     isolatedGroup = null;
     searchTerm = '';
     const si = document.getElementById('search');
@@ -3280,7 +3328,15 @@ img.poster-bg-blur {
         let leftBadges = '';
         if (d.format) leftBadges += `<span class="p-badge${is4k ? ' gold' : ''}">${esc(is4k ? '4K UHD' : d.format)}</span>`;
         if (d.status === 'On Order') leftBadges += '<span class="p-badge order">On Order</span>';
-        else if (d.status === 'Wishlist') leftBadges += '<span class="p-badge wish">Wishlist</span>';
+        else if (d.status === 'Wishlist') {
+          const tp = d.targetPrice != null ? d.targetPrice : targetPriceMap[d.id];
+          if (tp != null && Number(tp) > 0) {
+            const isSale = Number(tp) <= 25;
+            leftBadges += `<span class="p-badge ${isSale ? 'sale' : 'wish'}">${isSale ? 'SALE ' : 'TGT '}$${Number(tp).toFixed(0)}</span>`;
+          } else {
+            leftBadges += '<span class="p-badge wish">Wishlist</span>';
+          }
+        }
         badgesHtml += `<div style="display:flex;gap:0.22rem;flex-wrap:wrap">${leftBadges}</div>`;
 
         let rightBadges = '';
@@ -3306,11 +3362,25 @@ img.poster-bg-blur {
         const warHtml = cardWar != null ? `<span class="score-chip ${warCl(cardWar)}" title="${warTierLabel(cardWar)}">${cardWar.toFixed(1)}<span class="sl">WAR</span></span>` : '';
         body.innerHTML = `
           <div class="p-title">${esc(d.title)}</div>
-          <div class="p-meta">${d.year || d.type}${d.director ? ' · ' + esc(d.director) : ''}</div>
+          <div class="p-meta">${d.year || d.type}${d.runtime ? ' · ' + d.runtime + 'm' : ''}${d.director ? ' · ' + esc(d.director) : ''}</div>
           ${(d.ratings || myR || cardWar != null) ? `<div class="p-scores">${warHtml}${myRHtml}${scoresHtml(d.ratings)}</div>` : ''}
         `;
 
         card.appendChild(art);
+        if (d.status === 'Wishlist') {
+          const bBar = document.createElement('div');
+          bBar.className = 'p-bought-bar';
+          const bBtn = document.createElement('button');
+          bBtn.type = 'button';
+          bBtn.className = 'p-bought-btn';
+          bBtn.textContent = 'Bought It!';
+          bBtn.addEventListener('click', ev => {
+            ev.stopPropagation();
+            flipWishlistToOwned(d);
+          });
+          bBar.appendChild(bBtn);
+          body.appendChild(bBar);
+        }
         card.appendChild(body);
         card.addEventListener('click', () => openDetail(d, null));
         card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(d, null); } });
@@ -3825,6 +3895,131 @@ img.poster-bg-blur {
   }
 
   // Export & GitHub 1-Tap Sync
+  function flipWishlistToOwned(d) {
+    const defPrice = d.targetPrice != null ? String(d.targetPrice) : '24.99';
+    const rawPrice = window.prompt(`Bought "${d.title}"! Enter price paid ($):`, defPrice);
+    if (rawPrice === null) return;
+    const paid = parseFloat(rawPrice);
+    const store = (window.prompt('Store (e.g. B&N, GRUV, Best Buy, Amazon):', 'B&N') || '').trim();
+    d.status = 'Owned';
+    statusMap[d.id] = 'Owned';
+    saveJson(STATUS_KEY, statusMap);
+    if (!isNaN(paid) && paid >= 0) {
+      const target = d.targetPrice != null ? Number(d.targetPrice) : null;
+      const saved = (target && target > paid) ? Math.round((target - paid) * 100) / 100 : 0;
+      purchaseLog.push({ id: d.id, title: d.title, paid, target, saved, store, date: new Date().toISOString().slice(0, 10) });
+      saveJson(PURCHASE_LOG_KEY, purchaseLog);
+      toast(`Moved "${d.title}" to Owned ($${paid.toFixed(2)}${store ? ' · ' + store : ''})`);
+    } else {
+      toast(`Moved "${d.title}" to Owned`);
+    }
+    updateHeaderCounts();
+    render();
+  }
+
+  async function fetchRuntimeForItem(d) {
+    const omdbKey = (localStorage.getItem(OMDB_KEY) || '').trim();
+    const tmdbKey = (localStorage.getItem(TMDB_KEY) || '').trim();
+    if (omdbKey) {
+      try {
+        const r = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&t=${encodeURIComponent(cleanSearchTitle(d.title))}${d.year ? '&y=' + d.year : ''}`);
+        if (r.ok) {
+          const j = await r.json();
+          if (j.Response !== 'False' && j.Runtime) {
+            const m = String(j.Runtime).match(/(\d+)/);
+            if (m) return parseInt(m[1], 10);
+          }
+        }
+      } catch {}
+    }
+    if (tmdbKey && d.type !== 'Video Game') {
+      try {
+        const ep = d.type === 'TV Series' ? 'tv' : 'movie';
+        const sr = await fetch(`https://api.themoviedb.org/3/search/${ep}?api_key=${encodeURIComponent(tmdbKey)}&query=${encodeURIComponent(cleanSearchTitle(d.title))}${d.year ? '&year=' + d.year : ''}`);
+        if (sr.ok) {
+          const sj = await sr.json();
+          const hit = (sj.results || [])[0];
+          if (hit) {
+            const dr = await fetch(`https://api.themoviedb.org/3/${ep}/${hit.id}?api_key=${encodeURIComponent(tmdbKey)}`);
+            if (dr.ok) {
+              const dj = await dr.json();
+              const rt = dj.runtime || (Array.isArray(dj.episode_run_time) && dj.episode_run_time[0]);
+              if (rt) return parseInt(rt, 10);
+            }
+          }
+        }
+      } catch {}
+    }
+    return null;
+  }
+
+  async function runBatchRuntimes() {
+    const omdbKey = (localStorage.getItem(OMDB_KEY) || '').trim();
+    const tmdbKey = (localStorage.getItem(TMDB_KEY) || '').trim();
+    if (!omdbKey && !tmdbKey) { toast('Add an OMDb or TMDB key first'); return; }
+    const targets = DATA.filter(d => !d.runtime && !runtimeMap[d.id] && d.type !== 'Video Game');
+    if (!targets.length) { toast('All eligible titles already have runtimes!'); return; }
+    const status = document.getElementById('pmStatus');
+    let found = 0;
+    for (let i = 0; i < targets.length; i++) {
+      const d = targets[i];
+      status.textContent = `Runtimes (${i + 1}/${targets.length}): ${d.title}`;
+      const rt = await fetchRuntimeForItem(d);
+      if (rt && rt > 0) {
+        d.runtime = rt;
+        runtimeMap[d.id] = rt;
+        found++;
+      }
+      if (i % 15 === 14) saveJson(RUNTIME_KEY, runtimeMap);
+      await new Promise(r => setTimeout(r, 140));
+    }
+    saveJson(RUNTIME_KEY, runtimeMap);
+    status.textContent = `Updated ${found} runtimes`;
+    render();
+    toast(`Fetched ${found} runtimes`);
+  }
+
+  async function runBatchRatingsRefresh() {
+    const omdbKey = (localStorage.getItem(OMDB_KEY) || '').trim();
+    if (!omdbKey) { toast('Add an OMDb API key in Sync / Posters first'); return; }
+    const targets = DATA.filter(d => (!d.ratings || d.ratings.imdb == null) && d.type !== 'Video Game');
+    if (!targets.length) { toast('All eligible titles already have ratings!'); return; }
+    const status = document.getElementById('pmStatus');
+    let updated = 0;
+    for (let i = 0; i < targets.length; i++) {
+      const d = targets[i];
+      status.textContent = `Ratings (${i + 1}/${targets.length}): ${d.title}`;
+      try {
+        const r = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&t=${encodeURIComponent(cleanSearchTitle(d.title))}${d.year ? '&y=' + d.year : ''}`);
+        if (r.ok) {
+          const j = await r.json();
+          if (j.Response !== 'False') {
+            const imdb = parseFloat(j.imdbRating);
+            const rtObj = (j.Ratings || []).find(x => x.Source === 'Rotten Tomatoes');
+            const rt = rtObj ? parseInt(rtObj.Value, 10) : NaN;
+            if (!isNaN(imdb) || !isNaN(rt)) {
+              d.ratings = d.ratings || {};
+              if (!isNaN(imdb)) d.ratings.imdb = imdb;
+              if (!isNaN(rt)) d.ratings.rt = rt;
+              editsMap[d.id] = { ...(editsMap[d.id] || {}), ratings: d.ratings };
+              updated++;
+            }
+            if (j.Runtime && !d.runtime) {
+              const rm = String(j.Runtime).match(/(\d+)/);
+              if (rm) { d.runtime = parseInt(rm[1], 10); runtimeMap[d.id] = d.runtime; }
+            }
+          }
+        }
+      } catch {}
+      await new Promise(r => setTimeout(r, 150));
+    }
+    saveJson(EDITS_KEY, editsMap);
+    saveJson(RUNTIME_KEY, runtimeMap);
+    status.textContent = `Refreshed ${updated} ratings`;
+    render();
+    toast(`Refreshed ratings for ${updated} titles`);
+  }
+
   function buildExportData() {
     return DATA.map(d => {
       const out = {
@@ -3848,6 +4043,8 @@ img.poster-bg-blur {
       if (myRatingMap[d.id]) out.myRating = myRatingMap[d.id];
       if (myReviewMap[d.id]) out.myReview = myReviewMap[d.id];
       if (myLbUrlMap[d.id]) out.myLbUrl = myLbUrlMap[d.id];
+      if (d.runtime || runtimeMap[d.id]) out.runtime = Number(d.runtime || runtimeMap[d.id]);
+      if (d.targetPrice != null || targetPriceMap[d.id] != null) out.targetPrice = Number(d.targetPrice != null ? d.targetPrice : targetPriceMap[d.id]);
       return out;
     });
   }
@@ -4201,6 +4398,90 @@ img.poster-bg-blur {
     document.getElementById('addTitle').focus();
   }
 
+  document.getElementById('btnToggleBulkAdd').addEventListener('click', () => {
+    const box = document.getElementById('bulkAddBox');
+    const open = box.style.display === 'none';
+    box.style.display = open ? 'flex' : 'none';
+    document.getElementById('addTitle').required = !open;
+  });
+  document.getElementById('btnRunBulkAdd').addEventListener('click', async () => {
+    const lines = (document.getElementById('bulkPasteArea').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    if (!lines.length) { toast('Paste at least one title'); return; }
+    const fmt = document.getElementById('addFormat').value;
+    const lbl = document.getElementById('addLabel').value.trim() || 'Other';
+    const st = document.getElementById('addStatus').value || 'Owned';
+    const omdbKey = (localStorage.getItem(OMDB_KEY) || '').trim();
+    const statusEl = document.getElementById('bulkStatus');
+    let maxId = DATA.reduce((m, x) => Math.max(m, x.id || 0), 492);
+    let added = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i];
+      const ym = raw.match(/\((\d{4})\)\s*$/);
+      const yr = ym ? parseInt(ym[1], 10) : null;
+      const cleanTitle = raw.replace(/\s*\(\d{4}\)\s*$/, '').trim();
+      statusEl.textContent = `Importing ${i + 1}/${lines.length}: ${cleanTitle}...`;
+      const item = { id: ++maxId, title: cleanTitle, year: yr, director: '', format: fmt, label: lbl, spine: '', type: 'Film', status: st, notes: 'Bulk import', genres: [], synopsis: '' };
+      if (omdbKey) {
+        try {
+          const r = await fetch(`https://www.omdbapi.com/?apikey=${encodeURIComponent(omdbKey)}&t=${encodeURIComponent(cleanTitle)}${yr ? '&y=' + yr : ''}`);
+          if (r.ok) {
+            const j = await r.json();
+            if (j.Response !== 'False') {
+              if (j.Director && j.Director !== 'N/A') item.director = j.Director;
+              if (j.Plot && j.Plot !== 'N/A') item.synopsis = j.Plot;
+              const imdb = parseFloat(j.imdbRating);
+              const rtObj = (j.Ratings || []).find(x => x.Source === 'Rotten Tomatoes');
+              const rt = rtObj ? parseInt(rtObj.Value, 10) : NaN;
+              if (!isNaN(imdb) || !isNaN(rt)) {
+                item.ratings = {};
+                if (!isNaN(imdb)) item.ratings.imdb = imdb;
+                if (!isNaN(rt)) item.ratings.rt = rt;
+              }
+              if (j.Runtime) { const rm = String(j.Runtime).match(/(\d+)/); if (rm) item.runtime = parseInt(rm[1], 10); }
+            }
+          }
+        } catch {}
+      }
+      customAdded.push(item);
+      statusMap[item.id] = st;
+      DATA.push({ ...item, children: [], parentId: null });
+      added++;
+      await new Promise(r => setTimeout(r, 140));
+    }
+    saveJson(CUSTOM_ADDED_KEY, customAdded);
+    saveJson(STATUS_KEY, statusMap);
+    updateHeaderCounts();
+    updatePosterCounts();
+    render();
+    document.getElementById('bulkPasteArea').value = '';
+    document.getElementById('bulkAddBox').style.display = 'none';
+    document.getElementById('addTitle').required = true;
+    addOverlay.classList.remove('open');
+    toast(`Imported ${added} titles`);
+  });
+  document.getElementById('pmFetchRuntimes').addEventListener('click', runBatchRuntimes);
+  document.getElementById('pmRefreshRatings').addEventListener('click', runBatchRatingsRefresh);
+  document.querySelectorAll('[data-rtmax]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = parseInt(btn.dataset.rtmax, 10);
+      if (maxRuntimeFilter === val) {
+        maxRuntimeFilter = null;
+        btn.classList.remove('active');
+      } else {
+        maxRuntimeFilter = val;
+        document.querySelectorAll('[data-rtmax]').forEach(b => b.classList.toggle('active', parseInt(b.dataset.rtmax, 10) === val));
+        const rtIn = document.getElementById('rtMaxInput');
+        if (rtIn) rtIn.value = String(val);
+      }
+      render();
+    });
+  });
+  document.getElementById('rtMaxInput').addEventListener('input', e => {
+    const v = parseInt(e.target.value, 10);
+    maxRuntimeFilter = (!isNaN(v) && v > 0) ? v : null;
+    document.querySelectorAll('[data-rtmax]').forEach(b => b.classList.remove('active'));
+    render();
+  });
   document.getElementById('btnAddTitle').addEventListener('click', () => openAddOrEditModal(null));
   document.getElementById('addClose').addEventListener('click', () => addOverlay.classList.remove('open'));
   document.getElementById('addCancel').addEventListener('click', () => addOverlay.classList.remove('open'));
