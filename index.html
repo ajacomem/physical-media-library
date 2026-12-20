@@ -3703,7 +3703,7 @@ img.poster-bg-blur {
         <div class="kpi"><div class="kv">${watchedCt}</div><div class="kl">Watched</div></div>
         <div class="kpi"><div class="kv">${favCt}</div><div class="kl">Favorites</div></div>
         <div class="kpi"><div class="kv">${orderCt}</div><div class="kl">On Order</div></div>
-        <div class="kpi" id="statJumpWish" style="cursor:pointer" title="Open Wishlist Big Board"><div class="kv" style="color:var(--accent)">${wishCt}</div><div class="kl">Wishlist &rarr;</div></div>
+        <div class="kpi"><div class="kv">$${purchaseLog.reduce((s,p)=>s+(p.paid||0),0).toFixed(0)}</div><div class="kl">Logged Spend</div></div><div class="kpi" id="statJumpWish" style="cursor:pointer" title="Open Wishlist Big Board"><div class="kv" style="color:var(--accent)">${wishCt}</div><div class="kl">Wishlist &rarr;</div></div>
       </div>
       <div>
         <div class="lbl" style="margin-bottom:0.45rem">By Decade</div>
@@ -4229,6 +4229,10 @@ img.poster-bg-blur {
       synopsis: document.getElementById('addSynopsis').value.trim()
     };
     if (ratingsObj) fields.ratings = ratingsObj;
+    const rtVal = parseInt(document.getElementById('addRuntime').value, 10);
+    const tpVal = parseFloat(document.getElementById('addTargetPrice').value);
+    if (!isNaN(rtVal) && rtVal > 0) fields.runtime = rtVal;
+    if (!isNaN(tpVal) && tpVal >= 0) fields.targetPrice = tpVal;
 
     if (editingItemId != null) {
       const target = DATA.find(x => x.id === editingItemId);
