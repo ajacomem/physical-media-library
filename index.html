@@ -4229,9 +4229,9 @@ img.poster-bg-blur {
       synopsis: document.getElementById('addSynopsis').value.trim()
     };
     if (ratingsObj) fields.ratings = ratingsObj;
-    const rtVal = parseInt(document.getElementById('addRuntime').value, 10);
+    const runtimeVal = parseInt(document.getElementById('addRuntime').value, 10);
     const tpVal = parseFloat(document.getElementById('addTargetPrice').value);
-    if (!isNaN(rtVal) && rtVal > 0) fields.runtime = rtVal;
+    if (!isNaN(runtimeVal) && runtimeVal > 0) fields.runtime = runtimeVal;
     if (!isNaN(tpVal) && tpVal >= 0) fields.targetPrice = tpVal;
 
     if (editingItemId != null) {
