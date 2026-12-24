@@ -11775,13 +11775,14 @@
     "poster": "https://upload.wikimedia.org/wikipedia/en/8/8d/Mary_and_max_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "runtime": 92
   },
+ [
   {
     "id": 514,
     "title": "Aftermath",
-    "year": 2012,
-    "director": "Władysław Pasikowski",
+    "year": 2017,
+    "director": "Elliott Lester",
     "format": "Blu-ray",
-    "label": "Shout! Studios",
+    "label": "Lionsgate",
     "spine": "",
     "type": "Film",
     "status": "On Order",
@@ -11790,13 +11791,552 @@
       "Drama",
       "Thriller"
     ],
-    "synopsis": "Returning from Chicago to his rural Polish hometown after twenty years, an emigrant discovers his younger brother has been gathering discarded Jewish tombstones from across the village—unearthing a dark wartime secret the neighbors will kill to keep buried.",
+    "synopsis": "After an air traffic controller's error causes a crash that kills a construction foreman's wife and daughter, the two grieving men collide in a quiet spiral of guilt and reckoning.",
+    "runtime": 92
+  },
+  {
+    "id": 510,
+    "title": "Belladonna of Sadness",
+    "year": 1973,
+    "director": "Eiichi Yamamoto",
+    "format": "4K UHD",
+    "label": "Discotek Media",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Wishlist - Animation (Anime / Adult & Cult 2D 4K)",
+    "genres": [
+      "Animation",
+      "Drama"
+    ],
+    "synopsis": "Rendered in lush, psychedelic watercolor washes, a medieval peasant woman wronged by a cruel feudal baron strikes a pact with a dark spirit to claim fierce, surreal vengeance.",
     "ratings": {
-      "imdb": 7.3,
-      "rt": 80,
-      "lb": 3.8
+      "imdb": 7.4,
+      "rt": 90,
+      "lb": 4
     },
-    "poster": "https://upload.wikimedia.org/wikipedia/en/a/ab/Aftermath_USA_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "runtime": 107
+    "poster": "https://upload.wikimedia.org/wikipedia/en/6/63/Belladonnaofsadness.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 87
+  },
+  {
+    "id": 511,
+    "title": "Memoir of a Snail / Mary & Max",
+    "year": null,
+    "director": "Adam Elliot",
+    "format": "Blu-ray",
+    "label": "Shout! Studios",
+    "spine": "",
+    "type": "Box Set",
+    "status": "On Order",
+    "notes": "Year End Cheers Sale ($9.00) - 2-film Blu-ray",
+    "genres": [
+      "Animation",
+      "Drama"
+    ],
+    "synopsis": "Adam Elliot's two deeply moving, darkly funny claymation masterpieces paired together: a lonely 1970s Melbourne twin collecting snails and an unlikely decades-long pen-pal friendship between a girl in Australia and an autistic New Yorker.",
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/06/Memoir_of_a_Snail_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 94
+  },
+  {
+    "id": 512,
+    "title": "Memoir of a Snail",
+    "year": 2024,
+    "director": "Adam Elliot",
+    "format": "Blu-ray",
+    "label": "Shout! Studios",
+    "spine": "",
+    "type": "Film",
+    "status": "On Order",
+    "notes": "Part of Memoir of a Snail / Mary & Max (#511) - Year End Cheers Sale",
+    "genres": [
+      "Animation",
+      "Drama"
+    ],
+    "synopsis": "Separated from her twin brother after a string of tragedies in 1970s Australia, a melancholic hoarder of ornamental snails recounts her life of heartbreak, eccentric mentors, and hard-won resilience to her favorite garden snail.",
+    "ratings": {
+      "imdb": 7.8,
+      "rt": 95,
+      "lb": 4.2
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/06/Memoir_of_a_Snail_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 94
+  },
+  {
+    "id": 513,
+    "title": "Mary & Max",
+    "year": 2009,
+    "director": "Adam Elliot",
+    "format": "Blu-ray",
+    "label": "Shout! Studios",
+    "spine": "",
+    "type": "Film",
+    "status": "On Order",
+    "notes": "Part of Memoir of a Snail / Mary & Max (#511) - Year End Cheers Sale",
+    "genres": [
+      "Animation",
+      "Drama"
+    ],
+    "synopsis": "Spanning twenty years and two continents, a lonely eight-year-old girl in suburban Melbourne strikes up an unexpected pen-pal friendship with a middle-aged, severely anxious New Yorker living with Asperger's syndrome.",
+    "ratings": {
+      "imdb": 8.1,
+      "rt": 95,
+      "lb": 4.3
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/8/8d/Mary_and_max_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 92
+  },
+  {
+    "id": 515,
+    "title": "High Plains Drifter",
+    "year": 1973,
+    "director": "Clint Eastwood",
+    "format": "4K UHD",
+    "label": "Kino Lorber",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Eastwood 4K Watchlist; ~$17.99 direct at Kino Lorber (Dolby Vision)",
+    "genres": [
+      "Western"
+    ]
+  },
+  {
+    "id": 516,
+    "title": "Dirty Harry",
+    "year": 1971,
+    "director": "Don Siegel",
+    "format": "4K UHD",
+    "label": "Warner Bros.",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Eastwood 4K Watchlist; ~$14.99 at Target / Gruv (HDR10)",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ]
+  },
+  {
+    "id": 517,
+    "title": "Escape from Alcatraz",
+    "year": 1979,
+    "director": "Don Siegel",
+    "format": "4K UHD",
+    "label": "Kino Lorber",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Eastwood 4K Watchlist; target ~$17.99-$18.99 sale dip (Blu-ray.com 4.0 Overall)",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ]
+  },
+  {
+    "id": 518,
+    "title": "Apocalypse Now: Final Cut",
+    "year": 1979,
+    "director": "Francis Ford Coppola",
+    "format": "4K UHD",
+    "label": "StudioCanal UK",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "2026 In Memoriam (Robert Duvall); Region-Free UK import (~$29.75-$30.00)",
+    "genres": [
+      "Drama",
+      "War"
+    ]
+  },
+  {
+    "id": 519,
+    "title": "Persepolis",
+    "year": 2007,
+    "director": "Marjane Satrapi, Vincent Paronnaud",
+    "format": "Blu-ray",
+    "label": "Sony Pictures Classics",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "2026 In Memoriam (Marjane Satrapi); ~$15.02 shipped via Chalky's UK on eBay; no 4K disc",
+    "genres": [
+      "Animation",
+      "Biography",
+      "Drama"
+    ]
+  },
+  {
+    "id": 520,
+    "title": "Finding Nemo",
+    "year": 2003,
+    "director": "Andrew Stanton",
+    "format": "4K UHD",
+    "label": "Disney / Pixar",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Best Animated Feature Oscar winner; target ~$22-$29",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ]
+  },
+  {
+    "id": 521,
+    "title": "Up",
+    "year": 2009,
+    "director": "Pete Docter",
+    "format": "4K UHD",
+    "label": "Disney / Pixar",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Best Animated Feature Oscar winner; target ~$21-$25",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ]
+  },
+  {
+    "id": 522,
+    "title": "Toy Story 3",
+    "year": 2010,
+    "director": "Lee Unkrich",
+    "format": "4K UHD",
+    "label": "Disney / Pixar",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Best Animated Feature Oscar winner; target ~$22-$27",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ]
+  },
+  {
+    "id": 523,
+    "title": "Zootopia",
+    "year": 2016,
+    "director": "Byron Howard, Rich Moore",
+    "format": "4K UHD",
+    "label": "Disney",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Best Animated Feature Oscar winner; target ~$24-$28",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ]
+  },
+  {
+    "id": 524,
+    "title": "Toy Story 4",
+    "year": 2019,
+    "director": "Josh Cooley",
+    "format": "4K UHD",
+    "label": "Disney / Pixar",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Best Animated Feature Oscar winner; target ~$18-$24",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ]
+  },
+  {
+    "id": 525,
+    "title": "Rango",
+    "year": 2011,
+    "director": "Gore Verbinski",
+    "format": "4K UHD",
+    "label": "Paramount",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Best Animated Feature Oscar winner; Dolby Vision; target ~$18-$24",
+    "genres": [
+      "Animation",
+      "Western"
+    ]
+  },
+  {
+    "id": 526,
+    "title": "Monsters, Inc.",
+    "year": 2001,
+    "director": "Pete Docter",
+    "format": "4K UHD",
+    "label": "Disney / Pixar",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Inaugural Best Animated Feature nominee; target ~$20-$26",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Family"
+    ]
+  },
+  {
+    "id": 527,
+    "title": "Kung Fu Panda",
+    "year": 2008,
+    "director": "John Stevenson, Mark Osborne",
+    "format": "4K UHD",
+    "label": "DreamWorks",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Best Animated Feature nominee; target ~$15-$20",
+    "genres": [
+      "Animation",
+      "Action",
+      "Family"
+    ]
+  },
+  {
+    "id": 528,
+    "title": "Kung Fu Panda 2",
+    "year": 2011,
+    "director": "Jennifer Yuh Nelson",
+    "format": "4K UHD",
+    "label": "DreamWorks",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Best Animated Feature nominee; target ~$15-$20",
+    "genres": [
+      "Animation",
+      "Action",
+      "Family"
+    ]
+  },
+  {
+    "id": 529,
+    "title": "How to Train Your Dragon 2",
+    "year": 2014,
+    "director": "Dean DeBlois",
+    "format": "4K UHD",
+    "label": "DreamWorks",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Best Animated Feature nominee; target ~$15-$20",
+    "genres": [
+      "Animation",
+      "Action",
+      "Family"
+    ]
+  },
+  {
+    "id": 530,
+    "title": "Corpse Bride",
+    "year": 2005,
+    "director": "Tim Burton, Mike Johnson",
+    "format": "4K UHD",
+    "label": "Warner Bros.",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "20th Anniversary 4K Dolby Vision; Oscar nominee; target ~$18-$25",
+    "genres": [
+      "Animation",
+      "Fantasy",
+      "Romance"
+    ]
+  },
+  {
+    "id": 531,
+    "title": "Isle of Dogs",
+    "year": 2018,
+    "director": "Wes Anderson",
+    "format": "4K UHD",
+    "label": "The Criterion Collection",
+    "spine": "1281",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "50% Criterion/B&N sale target (~$24.99); Oscar nominee",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ]
+  },
+  {
+    "id": 532,
+    "title": "Fantastic Mr. Fox",
+    "year": 2009,
+    "director": "Wes Anderson",
+    "format": "4K Hold",
+    "label": "The Criterion Collection",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Hold for solo Criterion 4K breakout from Wes Anderson Archive",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ]
+  },
+  {
+    "id": 533,
+    "title": "Lilo & Stitch",
+    "year": 2002,
+    "director": "Chris Sanders, Dean DeBlois",
+    "format": "Blu-ray",
+    "label": "Disney",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Hold for potential 4K upgrade; Oscar nominee",
+    "genres": [
+      "Animation",
+      "Family",
+      "Sci-Fi"
+    ]
+  },
+  {
+    "id": 534,
+    "title": "The Irish Folklore Trilogy (Wolfwalkers / Song of the Sea / The Secret of Kells)",
+    "year": null,
+    "director": "Tomm Moore, Nora Twomey",
+    "format": "Blu-ray",
+    "label": "GKIDS / Shout! Factory",
+    "spine": "",
+    "type": "Box Set",
+    "status": "Wishlist",
+    "notes": "3 Oscar-nominated Irish folklore classics; no 4K discs",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ]
+  },
+  {
+    "id": 535,
+    "title": "The Triplets of Belleville",
+    "year": 2003,
+    "director": "Sylvain Chomet",
+    "format": "Blu-ray",
+    "label": "Sony Pictures Classics",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "2024 1.66:1 reissue; 2K DI (no 4K disc); Oscar nominee",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Music"
+    ]
+  },
+  {
+    "id": 536,
+    "title": "Marcel the Shell with Shoes On",
+    "year": 2021,
+    "director": "Dean Fleischer Camp",
+    "format": "Blu-ray",
+    "label": "A24",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "No 4K disc; Oscar nominee",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Drama"
+    ]
+  },
+  {
+    "id": 537,
+    "title": "Boy & the World",
+    "year": 2015,
+    "director": "Alê Abreu",
+    "format": "Blu-ray",
+    "label": "GKIDS / Universal",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Region A; ~$17.99 at Gruv; no 4K disc; Oscar nominee",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Drama"
+    ]
+  },
+  {
+    "id": 538,
+    "title": "Anomalisa",
+    "year": 2015,
+    "director": "Charlie Kaufman, Duke Johnson",
+    "format": "Blu-ray",
+    "label": "Paramount",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Region A; 2K DI (low 4K odds); Oscar nominee",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Romance"
+    ]
+  },
+  {
+    "id": 539,
+    "title": "Flee",
+    "year": 2021,
+    "director": "Jonas Poher Rasmussen",
+    "format": "Blu-ray",
+    "label": "Decal / Neon",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Animated documentary; no 4K disc; Oscar nominee",
+    "genres": [
+      "Animation",
+      "Documentary",
+      "Drama"
+    ]
+  },
+  {
+    "id": 540,
+    "title": "Chico & Rita",
+    "year": 2011,
+    "director": "Fernando Trueba, Javier Mariscal",
+    "format": "Blu-ray",
+    "label": "GKIDS / Shout! Factory",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "Region A; ~$17.95 eBay; skip Region B UK import; Oscar nominee",
+    "genres": [
+      "Animation",
+      "Music",
+      "Romance"
+    ]
+  },
+  {
+    "id": 541,
+    "title": "Loving Vincent",
+    "year": 2017,
+    "director": "Dorota Kobiela, Hugh Welchman",
+    "format": "Blu-ray",
+    "label": "Good Deed / Universal",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "65,000 hand-painted oil frames in 1080p; no 4K disc; Oscar nominee",
+    "genres": [
+      "Animation",
+      "Biography",
+      "Mystery"
+    ]
   }
 ]
