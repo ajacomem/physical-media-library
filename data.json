@@ -11775,7 +11775,7 @@
     "poster": "https://upload.wikimedia.org/wikipedia/en/8/8d/Mary_and_max_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "runtime": 92
   },
-{
+  {
     "id": 514,
     "title": "Aftermath",
     "year": 2017,
@@ -11786,9 +11786,16 @@
     "type": "Film",
     "status": "On Order",
     "notes": "Year End Cheers Sale ($9.00)",
-    "genres": ["Drama", "Thriller"],
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
     "synopsis": "After an air traffic controller's error causes a crash that kills a construction foreman's wife and daughter, the two grieving men collide in a quiet spiral of guilt and reckoning.",
-    "runtime": 92
+    "runtime": 92,
+    "ratings": {
+      "imdb": 5.7,
+      "rt": 40
+    }
   },
   {
     "id": 515,
@@ -11801,7 +11808,13 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Eastwood 4K Watchlist; ~$17.99 direct at Kino Lorber (Dolby Vision)",
-    "genres": ["Western"]
+    "genres": [
+      "Western"
+    ],
+    "ratings": {
+      "imdb": 7.4,
+      "rt": 90
+    }
   },
   {
     "id": 516,
@@ -11814,7 +11827,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Eastwood 4K Watchlist; ~$14.99 at Target / Gruv (HDR10)",
-    "genres": ["Action", "Crime", "Thriller"]
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "ratings": {
+      "imdb": 7.7,
+      "rt": 90
+    }
   },
   {
     "id": 517,
@@ -11827,7 +11848,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Eastwood 4K Watchlist; target ~$17.99-$18.99 sale dip (Blu-ray.com 4.0 Overall)",
-    "genres": ["Crime", "Drama", "Thriller"]
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "ratings": {
+      "imdb": 7.5,
+      "rt": 97
+    }
   },
   {
     "id": 518,
@@ -11840,7 +11869,10 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "2026 In Memoriam (Robert Duvall); Region-Free UK import (~$29.75-$30.00)",
-    "genres": ["Drama", "War"]
+    "genres": [
+      "Drama",
+      "War"
+    ]
   },
   {
     "id": 519,
@@ -11853,7 +11885,11 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "2026 In Memoriam (Marjane Satrapi); ~$15.02 shipped via Chalky's UK on eBay; no 4K disc",
-    "genres": ["Animation", "Biography", "Drama"]
+    "genres": [
+      "Animation",
+      "Biography",
+      "Drama"
+    ]
   },
   {
     "id": 520,
@@ -11866,7 +11902,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Best Animated Feature Oscar winner; target ~$22-$29",
-    "genres": ["Animation", "Adventure", "Family"]
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "ratings": {
+      "imdb": 8.2,
+      "rt": 99
+    }
   },
   {
     "id": 521,
@@ -11879,7 +11923,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Best Animated Feature Oscar winner; target ~$21-$25",
-    "genres": ["Animation", "Adventure", "Family"]
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "ratings": {
+      "imdb": 8.3,
+      "rt": 98
+    }
   },
   {
     "id": 522,
@@ -11892,7 +11944,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Best Animated Feature Oscar winner; target ~$22-$27",
-    "genres": ["Animation", "Adventure", "Family"]
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "ratings": {
+      "imdb": 8.3,
+      "rt": 98
+    }
   },
   {
     "id": 523,
@@ -11905,7 +11965,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Best Animated Feature Oscar winner; target ~$24-$28",
-    "genres": ["Animation", "Adventure", "Family"]
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "ratings": {
+      "imdb": 8.0,
+      "rt": 98
+    }
   },
   {
     "id": 524,
@@ -11918,7 +11986,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Best Animated Feature Oscar winner; target ~$18-$24",
-    "genres": ["Animation", "Adventure", "Family"]
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "ratings": {
+      "imdb": 7.6,
+      "rt": 96
+    }
   },
   {
     "id": 525,
@@ -11931,7 +12007,14 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Best Animated Feature Oscar winner; Dolby Vision; target ~$18-$24",
-    "genres": ["Animation", "Western"]
+    "genres": [
+      "Animation",
+      "Western"
+    ],
+    "ratings": {
+      "imdb": 7.3,
+      "rt": 89
+    }
   },
   {
     "id": 526,
@@ -11944,7 +12027,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Inaugural Best Animated Feature nominee; target ~$20-$26",
-    "genres": ["Animation", "Comedy", "Family"]
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Family"
+    ],
+    "ratings": {
+      "imdb": 8.1,
+      "rt": 96
+    }
   },
   {
     "id": 527,
@@ -11957,7 +12048,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Best Animated Feature nominee; target ~$15-$20",
-    "genres": ["Animation", "Action", "Family"]
+    "genres": [
+      "Animation",
+      "Action",
+      "Family"
+    ],
+    "ratings": {
+      "imdb": 7.6,
+      "rt": 87
+    }
   },
   {
     "id": 528,
@@ -11970,7 +12069,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Best Animated Feature nominee; target ~$15-$20",
-    "genres": ["Animation", "Action", "Family"]
+    "genres": [
+      "Animation",
+      "Action",
+      "Family"
+    ],
+    "ratings": {
+      "imdb": 7.3,
+      "rt": 82
+    }
   },
   {
     "id": 529,
@@ -11983,7 +12090,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Best Animated Feature nominee; target ~$15-$20",
-    "genres": ["Animation", "Action", "Family"]
+    "genres": [
+      "Animation",
+      "Action",
+      "Family"
+    ],
+    "ratings": {
+      "imdb": 7.8,
+      "rt": 92
+    }
   },
   {
     "id": 530,
@@ -11996,7 +12111,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "20th Anniversary 4K Dolby Vision; Oscar nominee; target ~$18-$25",
-    "genres": ["Animation", "Fantasy", "Romance"]
+    "genres": [
+      "Animation",
+      "Fantasy",
+      "Romance"
+    ],
+    "ratings": {
+      "imdb": 7.4,
+      "rt": 84
+    }
   },
   {
     "id": 531,
@@ -12009,7 +12132,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "50% Criterion/B&N sale target (~$24.99); Oscar nominee",
-    "genres": ["Animation", "Adventure", "Comedy"]
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "ratings": {
+      "imdb": 7.8,
+      "rt": 90
+    }
   },
   {
     "id": 532,
@@ -12022,7 +12153,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Hold for solo Criterion 4K breakout from Wes Anderson Archive",
-    "genres": ["Animation", "Adventure", "Comedy"]
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "ratings": {
+      "imdb": 7.9,
+      "rt": 93
+    }
   },
   {
     "id": 533,
@@ -12035,7 +12174,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Hold for potential 4K upgrade; Oscar nominee",
-    "genres": ["Animation", "Family", "Sci-Fi"]
+    "genres": [
+      "Animation",
+      "Family",
+      "Sci-Fi"
+    ],
+    "ratings": {
+      "imdb": 7.4,
+      "rt": 85
+    }
   },
   {
     "id": 534,
@@ -12048,7 +12195,10 @@
     "type": "Box Set",
     "status": "Wishlist",
     "notes": "3 Oscar-nominated Irish folklore classics; no 4K discs",
-    "genres": ["Animation", "Fantasy"]
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ]
   },
   {
     "id": 535,
@@ -12061,7 +12211,11 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "2024 1.66:1 reissue; 2K DI (no 4K disc); Oscar nominee",
-    "genres": ["Animation", "Comedy", "Music"]
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Music"
+    ]
   },
   {
     "id": 536,
@@ -12074,7 +12228,11 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "No 4K disc; Oscar nominee",
-    "genres": ["Animation", "Comedy", "Drama"]
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Drama"
+    ]
   },
   {
     "id": 537,
@@ -12087,7 +12245,11 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Region A; ~$17.99 at Gruv; no 4K disc; Oscar nominee",
-    "genres": ["Animation", "Adventure", "Drama"]
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Drama"
+    ]
   },
   {
     "id": 538,
@@ -12100,7 +12262,11 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Region A; 2K DI (low 4K odds); Oscar nominee",
-    "genres": ["Animation", "Drama", "Romance"]
+    "genres": [
+      "Animation",
+      "Drama",
+      "Romance"
+    ]
   },
   {
     "id": 539,
@@ -12113,7 +12279,15 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Animated documentary; no 4K disc; Oscar nominee",
-    "genres": ["Animation", "Documentary", "Drama"]
+    "genres": [
+      "Animation",
+      "Documentary",
+      "Drama"
+    ],
+    "ratings": {
+      "imdb": 7.9,
+      "rt": 98
+    }
   },
   {
     "id": 540,
@@ -12126,7 +12300,11 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "Region A; ~$17.95 eBay; skip Region B UK import; Oscar nominee",
-    "genres": ["Animation", "Music", "Romance"]
+    "genres": [
+      "Animation",
+      "Music",
+      "Romance"
+    ]
   },
   {
     "id": 541,
@@ -12139,6 +12317,14 @@
     "type": "Film",
     "status": "Wishlist",
     "notes": "65,000 hand-painted oil frames in 1080p; no 4K disc; Oscar nominee",
-    "genres": ["Animation", "Biography", "Mystery"]
+    "genres": [
+      "Animation",
+      "Biography",
+      "Mystery"
+    ],
+    "ratings": {
+      "imdb": 7.8,
+      "rt": 84
+    }
   }
 ]
