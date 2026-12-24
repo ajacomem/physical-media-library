@@ -11751,31 +11751,12 @@
     "poster": "https://upload.wikimedia.org/wikipedia/en/0/06/Memoir_of_a_Snail_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "runtime": 94
   },
-  {
+{
     "id": 513,
     "title": "Mary & Max",
-    "year": 2009,
-    "director": "Adam Elliot",
-    "format": "Blu-ray",
-    "label": "Shout! Studios",
-    "spine": "",
-    "type": "Film",
-    "status": "On Order",
-    "notes": "Part of Memoir of a Snail / Mary & Max (#511) - Year End Cheers Sale",
-    "genres": [
-      "Animation",
-      "Drama"
-    ],
-    "synopsis": "Spanning twenty years and two continents, a lonely eight-year-old girl in suburban Melbourne strikes up an unexpected pen-pal friendship with a middle-aged, severely anxious New Yorker living with Asperger's syndrome.",
-    "ratings": {
-      "imdb": 8.1,
-      "rt": 95,
-      "lb": 4.3
-    },
-    "poster": "https://upload.wikimedia.org/wikipedia/en/8/8d/Mary_and_max_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    ...
     "runtime": 92
   },
- [
   {
     "id": 514,
     "title": "Aftermath",
@@ -11792,97 +11773,6 @@
       "Thriller"
     ],
     "synopsis": "After an air traffic controller's error causes a crash that kills a construction foreman's wife and daughter, the two grieving men collide in a quiet spiral of guilt and reckoning.",
-    "runtime": 92
-  },
-  {
-    "id": 510,
-    "title": "Belladonna of Sadness",
-    "year": 1973,
-    "director": "Eiichi Yamamoto",
-    "format": "4K UHD",
-    "label": "Discotek Media",
-    "spine": "",
-    "type": "Film",
-    "status": "Wishlist",
-    "notes": "Wishlist - Animation (Anime / Adult & Cult 2D 4K)",
-    "genres": [
-      "Animation",
-      "Drama"
-    ],
-    "synopsis": "Rendered in lush, psychedelic watercolor washes, a medieval peasant woman wronged by a cruel feudal baron strikes a pact with a dark spirit to claim fierce, surreal vengeance.",
-    "ratings": {
-      "imdb": 7.4,
-      "rt": 90,
-      "lb": 4
-    },
-    "poster": "https://upload.wikimedia.org/wikipedia/en/6/63/Belladonnaofsadness.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "runtime": 87
-  },
-  {
-    "id": 511,
-    "title": "Memoir of a Snail / Mary & Max",
-    "year": null,
-    "director": "Adam Elliot",
-    "format": "Blu-ray",
-    "label": "Shout! Studios",
-    "spine": "",
-    "type": "Box Set",
-    "status": "On Order",
-    "notes": "Year End Cheers Sale ($9.00) - 2-film Blu-ray",
-    "genres": [
-      "Animation",
-      "Drama"
-    ],
-    "synopsis": "Adam Elliot's two deeply moving, darkly funny claymation masterpieces paired together: a lonely 1970s Melbourne twin collecting snails and an unlikely decades-long pen-pal friendship between a girl in Australia and an autistic New Yorker.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/0/06/Memoir_of_a_Snail_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "runtime": 94
-  },
-  {
-    "id": 512,
-    "title": "Memoir of a Snail",
-    "year": 2024,
-    "director": "Adam Elliot",
-    "format": "Blu-ray",
-    "label": "Shout! Studios",
-    "spine": "",
-    "type": "Film",
-    "status": "On Order",
-    "notes": "Part of Memoir of a Snail / Mary & Max (#511) - Year End Cheers Sale",
-    "genres": [
-      "Animation",
-      "Drama"
-    ],
-    "synopsis": "Separated from her twin brother after a string of tragedies in 1970s Australia, a melancholic hoarder of ornamental snails recounts her life of heartbreak, eccentric mentors, and hard-won resilience to her favorite garden snail.",
-    "ratings": {
-      "imdb": 7.8,
-      "rt": 95,
-      "lb": 4.2
-    },
-    "poster": "https://upload.wikimedia.org/wikipedia/en/0/06/Memoir_of_a_Snail_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "runtime": 94
-  },
-  {
-    "id": 513,
-    "title": "Mary & Max",
-    "year": 2009,
-    "director": "Adam Elliot",
-    "format": "Blu-ray",
-    "label": "Shout! Studios",
-    "spine": "",
-    "type": "Film",
-    "status": "On Order",
-    "notes": "Part of Memoir of a Snail / Mary & Max (#511) - Year End Cheers Sale",
-    "genres": [
-      "Animation",
-      "Drama"
-    ],
-    "synopsis": "Spanning twenty years and two continents, a lonely eight-year-old girl in suburban Melbourne strikes up an unexpected pen-pal friendship with a middle-aged, severely anxious New Yorker living with Asperger's syndrome.",
-    "ratings": {
-      "imdb": 8.1,
-      "rt": 95,
-      "lb": 4.3
-    },
-    "poster": "https://upload.wikimedia.org/wikipedia/en/8/8d/Mary_and_max_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "runtime": 92
   },
   {
