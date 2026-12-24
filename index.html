@@ -377,6 +377,12 @@ img.poster-bg-blur {
 }
 .p-meta { font-family: var(--mono); font-size: 0.64rem; color: var(--fg-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .p-scores { display: flex; flex-wrap: wrap; gap: 0.28rem; padding-top: 0.3rem; margin-top: auto; }
+.rt-chip {
+  font-family: var(--mono); font-size: 0.62rem; font-weight: 600;
+  padding: 0.1rem 0.36rem; background: var(--bg-recessed);
+  border: 1px solid var(--border-strong); color: var(--primary);
+}
+.rt-chip.is-missing { color: var(--fg-muted); border-style: dashed; }
 .rt-filter-input { width: 68px; padding: 0.24rem 0.4rem; border-radius: 0; border: 1px solid var(--border-strong); background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 0.7rem; outline: none; }
 .rt-filter-input:focus { border-color: var(--primary); background: var(--bg-elev); }
 .score-chip {
@@ -1293,7 +1299,8 @@ img.poster-bg-blur {
     "GKIDS / Shout Factory","Magnolia Pictures","Disney / Lucasfilm","Fox / Lucasfilm",
     "WTTW Network Chicago","Sony Pictures Classics","The Weinstein Company","Disney",
     "MGM / UA","Warner Bros. / DC","Toho","Kepler Interactive","Sega","Bandai Namco",
-    "PBS","Rockstar Games","Universal/DreamWorks","Kino Lorber","MUBI","Discotek Media"
+    "PBS","Rockstar Games","Universal/DreamWorks","Kino Lorber","MUBI","Discotek Media",
+    "NEON","Crunchyroll"
   ];
   const _T = ["Film","Box Set","TV Series","Video Game","Documentary"];
   const _G = [
@@ -1773,7 +1780,50 @@ img.poster-bg-blur {
     [468,"The Human Condition II: Road to Eternity",1959,"Masaki Kobayashi",1,0,"",0,"Part of The Human Condition (#466) - Dec. 16 Order",[14,6],[8.5,null,4.5],"Stripped of his exemption and conscripted into the Imperial Japanese Army, Kaji endures sadistic basic training before being thrown into a catastrophic Soviet tank offensive.","On Order"],
     [469,"The Human Condition III: A Soldier's Prayer",1961,"Masaki Kobayashi",1,0,"",0,"Part of The Human Condition (#466) - Dec. 16 Order",[14,6],[8.6,null,4.6],"After the collapse of the front, a tattered Kaji leads a handful of survivors and refugees across frozen Manchurian wastelands toward home, facing hunger, captivity, and moral ruin.","On Order"],
     [470,"Mishima: A Life in Four Chapters",1985,"Paul Schrader",0,0,"432",0,"Dec. 16 Order ($168.72 total) - arriving Dec. 28",[6],[7.9,92,4.3],"Structured around the final day of controversial Japanese novelist Yukio Mishima's life in 1970, this dazzling biographical drama interweaves stark flashbacks and vibrant theatrical adaptations of his novels.","On Order"],
-    [471,"A Woman Under the Influence",1974,"John Cassavetes",1,0,"251",0,"Dec. 16 Order ($168.72 total) - arriving Dec. 28",[6],[8.1,92,4.3],"A fiercely loving but emotionally fragile Los Angeles housewife unravels under the pressure of her family and her devoted yet volatile blue-collar husband in John Cassavetes's raw masterpiece.","On Order"]
+    [471,"A Woman Under the Influence",1974,"John Cassavetes",1,0,"251",0,"Dec. 16 Order ($168.72 total) - arriving Dec. 28",[6],[8.1,92,4.3],"A fiercely loving but emotionally fragile Los Angeles housewife unravels under the pressure of her family and her devoted yet volatile blue-collar husband in John Cassavetes's raw masterpiece.","On Order"],
+    [472,"A Shaun the Sheep Movie: Farmageddon",2019,"Richard Phelan / Will Becher",0,27,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,12],[6.9,96,3.5],"When a mischievous alien with strange powers crash-lands near Mossy Bottom Farm, Shaun leads the flock on a wordless sci-fi rescue mission to get her home before a shadowy government agency captures her.","Wishlist"],
+    [473,"Shaun the Sheep Movie",2015,"Mark Burton / Richard Starzak",1,7,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,3],[7.3,99,3.8],"After Shaun's plan to take a day off accidentally sends the Farmer rolling into the Big City with amnesia, the entire flock disguises itself as humans to bring him home without a single spoken word.","Wishlist"],
+    [474,"Robot Dreams",2023,"Pablo Berger",1,48,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,6],[7.6,98,4.1],"Tired of being alone in 1980s Manhattan, Dog builds himself a mail-order robot companion, and the two become inseparable until a rusted battery strands Robot on a closed Coney Island beach until next summer.","Wishlist"],
+    [475,"The Red Turtle",2016,"Michaël Dudok de Wit",1,33,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,7],[7.5,93,3.9],"Shipwrecked on a lush, uninhabited tropical island, a castaway repeatedly builds bamboo rafts only to have them smashed by a mysterious giant red turtle—leading to a wordless fable about nature, love, and letting go.","Wishlist"],
+    [476,"Ernest & Celestine: A Trip to Gibberitia",2022,"Julien Chheng / Jean-Christophe Roger",1,28,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,1],[7.2,97,3.7],"When Celestine accidentally breaks Ernest's prized violin, the bear and mouse travel to his snowy homeland of Gibberitia—only to discover music has been outlawed across the entire country.","Wishlist"],
+    [477,"The Iron Giant: Signature Edition",1999,"Brad Bird",1,1,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,12],[8.1,96,4.2],"In 1957 Maine, a curious nine-year-old befriends a fifty-foot, metal-eating robot from outer space and teaches him about comic books and heroism while a paranoid government agent hunts them down.","Wishlist"],
+    [478,"The Mitchells vs. the Machines",2021,"Michael Rianda",1,3,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,3],[7.6,97,3.9],"A dysfunctional family's cross-country college drop-off road trip turns into humanity's last hope when a jilted AI turns every smartphone and household robot on Earth against its owners.","Wishlist"],
+    [479,"Moana",2016,"Ron Clements / John Musker",0,35,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,1],[7.6,95,3.8],"When a blight threatens her Polynesian island, a fearless navigator's daughter sails beyond the reef to find the boastful demigod Maui and restore the stolen heart of Te Fiti.","Wishlist"],
+    [480,"Encanto",2021,"Jared Bush / Byron Howard",0,35,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,9],[7.2,92,3.6],"Inside a magical Colombian mountain casita where every member of the Madrigal family is blessed with a unique gift, the one ordinary daughter must uncover why the family's miracle is cracking.","Wishlist"],
+    [481,"The Super Mario Bros. Movie",2023,"Aaron Horvath / Michael Jelenic",0,2,"",0,"Wishlist - Animation (Toddler / Wordless / Family)",[2,1],[7.0,59,3.2],"Sucked down a mysterious green pipe beneath Brooklyn, struggling plumbers Mario and Luigi are split across the Mushroom Kingdom and Bowser's Dark Lands, sparking a bright, power-up-packed rescue quest.","Wishlist"],
+    [482,"Aladdin",1992,"Ron Clements / John Musker",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,9],[8.0,95,3.9],"A clever Agrabah street urchin stumbles upon a magic lamp housing a rapid-fire, shape-shifting Genie and uses his wishes to win over Princess Jasmine while foiling the royal vizier Jafar.","Wishlist"],
+    [483,"Beauty and the Beast",1991,"Gary Trousdale / Kirk Wise",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,9],[8.0,93,4.0],"To free her eccentric inventor father from an enchanted castle, a bookish French villager trades her own freedom and discovers the haunted prince trapped beneath a cursed Beast's fur.","Wishlist"],
+    [484,"The Lion King",1994,"Roger Allers / Rob Minkoff",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,9],[8.5,93,4.2],"Tricked into blaming himself for his father's death by his scheming uncle Scar, young lion cub Simba flees the Pride Lands until his past calls him home to reclaim his place in the Circle of Life.","Wishlist"],
+    [485,"Snow White and the Seven Dwarfs",1937,"David Hand",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,7],[7.6,97,3.6],"Fleeing her jealous stepmother's huntsman into a shadowy forest, a young princess finds shelter in a woodland cottage with seven quirky diamond-mining dwarfs—until a poisoned apple arrives at the door.","Wishlist"],
+    [486,"Cinderella",1950,"Clyde Geronimi / Wilfred Jackson / Hamilton Luske",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,7],[7.3,95,3.6],"Kept as a servant by her cruel stepmother and stepsisters, a resilient young woman gets one enchanted night at the royal ball thanks to her mice friends and a Fairy Godmother—leaving behind a single glass slipper.","Wishlist"],
+    [487,"The Little Mermaid",1989,"Ron Clements / John Musker",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,9],[7.6,92,3.7],"Dreaming of life on land, rebellious mermaid princess Ariel trades her voice to the scheming sea witch Ursula for three days as a human to win Prince Eric's kiss.","Wishlist"],
+    [488,"Mulan",1998,"Tony Bancroft / Barry Cook",0,35,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,0],[7.7,86,4.0],"To spare her injured father from imperial conscription, a spirited young woman cuts her hair, dons his armor, and marches into the Chinese army alongside a tiny, fast-talking guardian dragon.","Wishlist"],
+    [489,"The Prince of Egypt",1998,"Brenda Chapman / Steve Hickner / Simon Wells",0,44,"",0,"Wishlist - Animation (Hand-Drawn 2D / Disney Renaissance 4K)",[2,6],[7.2,80,4.1],"Raised as brothers inside Pharaoh's glittering palace, Moses and Rameses are torn apart when Moses discovers his Hebrew heritage and returns to demand his people's freedom.","Wishlist"],
+    [490,"Coraline",2009,"Henry Selick",0,22,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,7],[7.8,91,4.2],"Bored in her family's creaky new Oregon apartment, a curious girl crawls through a tiny bricked-up doorway into a brighter, button-eyed mirror version of her life that refuses to let her leave.","Wishlist"],
+    [491,"Kubo and the Two Strings",2016,"Travis Knight",0,22,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,1],[7.7,97,3.9],"Armed with a magical origami-folding shamisen, a one-eyed boy in ancient Japan embarks on a perilous quest with a stern monkey and a forgetful samurai beetle to recover his late father's mystical armor.","Wishlist"],
+    [492,"ParaNorman",2012,"Sam Fell / Chris Butler",0,22,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,8],[7.0,89,3.7],"Mocked by his New England town for talking to ghosts, an eleven-year-old horror fan becomes the only person who can lift a centuries-old witch's curse when the dead start rising from the graveyard.","Wishlist"],
+    [493,"The Boxtrolls",2014,"Graham Annable / Anthony Stacchi",0,22,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,1],[6.8,78,3.3],"Raised beneath the cobblestone streets of Cheesebridge by shy, cardboard-wearing cavern trolls, a human orphan surfaces to save his makeshift family from a status-obsessed exterminator.","Wishlist"],
+    [494,"The Nightmare Before Christmas",1993,"Henry Selick",0,35,"",0,"Wishlist - Animation (Laika / Stop-Motion 4K)",[2,9],[7.9,95,4.0],"Weary of orchestrating the same annual scares, Halloween Town's Pumpkin King Jack Skellington stumbles into snow-covered Christmas Town and enthusiastically hijacks Santa's holiday with disastrous results.","Wishlist"],
+    [495,"Spider-Man: Into the Spider-Verse",2018,"Bob Persichetti / Peter Ramsey / Rodney Rothman",0,3,"",0,"Wishlist - Animation 4K Upgrade (currently own Blu-ray)",[2,0],[8.4,97,4.3],"Bitten by a radioactive spider in Brooklyn, graffiti-loving teen Miles Morales discovers a collider beneath the city has ripped open the multiverse, stranding five alternate Spider-people in his world.","Wishlist"],
+    [496,"Coco",2017,"Lee Unkrich / Adrian Molina",0,21,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,9],[8.4,97,4.2],"Defying his family's generations-old ban on music on Día de los Muertos, twelve-year-old Miguel crosses into the dazzling Land of the Dead to uncover his great-great-grandfather's true legacy before sunrise.","Wishlist"],
+    [497,"Ratatouille",2007,"Brad Bird",0,21,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,3],[8.1,96,4.2],"Blessed with a refined palate and culinary ambition, a Parisian rat forms an unlikely partnership with a clumsy kitchen garbage boy to cook beneath his chef's toque at a fading five-star restaurant.","Wishlist"],
+    [498,"Inside Out",2015,"Pete Docter",0,21,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,6],[8.1,98,4.0],"When eleven-year-old Riley is uprooted from Minnesota to San Francisco, Joy and Sadness get swept out of Headquarters inside her mind, leaving Anger, Fear, and Disgust to steer her through growing up.","Wishlist"],
+    [499,"Toy Story",1995,"John Lasseter",0,21,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,3],[8.3,100,4.1],"When a flashy new space-ranger action figure named Buzz Lightyear arrives for Andy's birthday, jealous pull-string cowboy Woody sparks a bedroom rivalry that lands both toys lost outside the house.","Wishlist"],
+    [500,"The Incredibles",2004,"Brad Bird",0,21,"",0,"Wishlist - Animation 4K Upgrade (currently own DVD)",[2,0],[8.0,97,4.0],"Forced into suburban witness protection after lawsuits ban superheroes, a nostalgic strongman secretly sneaks out for crime-fighting thrills until a mysterious island invitation turns into a deadly trap.","Wishlist"],
+    [501,"How to Train Your Dragon",2010,"Dean DeBlois / Chris Sanders",0,44,"",0,"Wishlist - Animation (Pixar / Modern 4K)",[2,1],[8.1,99,4.1],"Determined to prove himself to his dragon-slaying Viking village, a scrawny inventor shoots down a rare Night Fury—only to befriend the wounded creature and upend centuries of war.","Wishlist"],
+    [502,"Shrek (25th Anniversary)",2001,"Andrew Adamson / Vicky Jenson",0,44,"",0,"Wishlist - Animation (Pixar / Modern 4K - 2026 25th Anniversary Edition)",[2,3],[7.9,88,3.9],"When a petty lord dumps every fairy-tale creature in the kingdom into his quiet swamp, a grumpy ogre and a relentless talking donkey strike a deal to rescue Princess Fiona from a dragon-guarded tower.","Wishlist"],
+    [503,"Ghost in the Shell",1995,"Mamoru Oshii",0,7,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,12],[7.9,95,4.1],"In a rain-slicked 2029 cybernetic metropolis, cyborg public-security operative Major Motoko Kusanagi hunts a mysterious hacker known as the Puppet Master while questioning what makes a consciousness truly human.","Wishlist"],
+    [504,"Paprika",2006,"Satoshi Kon",0,33,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,12],[7.7,87,4.1],"When a prototype device that lets therapists step inside patients' dreams is stolen, a brilliant researcher and her impish dream-world alter ego race to stop a surreal nightmare parade from swallowing reality.","Wishlist"],
+    [505,"Perfect Blue",1997,"Satoshi Kon",0,28,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,13],[8.0,83,4.4],"Leaving her pop-idol trio to pursue serious acting, Mima is stalked by an obsessed fan and an eerily intimate blog while brutal murders around her set blur the line between stage, screen, and sanity.","Wishlist"],
+    [506,"Your Name",2016,"Makoto Shinkai",0,49,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,11],[8.4,98,4.2],"A Tokyo high school boy and a restless country girl mysteriously begin swapping bodies in their sleep, leaving notes across each other's lives until a looming comet reveals the impossible distance between them.","Wishlist"],
+    [507,"Weathering With You",2019,"Makoto Shinkai",0,28,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,11],[7.5,92,3.8],"Running away to a rain-drenched Tokyo, a teenager meets an orphaned girl who can part the storm clouds with a prayer—a miraculous gift that carries a steep, hidden price.","Wishlist"],
+    [508,"The Transformers: The Movie",1986,"Nelson Shin",0,22,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,12],[7.2,63,3.6],"Set to a blistering '80s synth-rock soundtrack, the Autobots' battle against the Decepticons escalates across the galaxy when a planet-devouring mechanical titan named Unicron sets its sights on Cybertron.","Wishlist"],
+    [509,"Heavy Metal",1981,"Gerald Potterton",0,3,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,12],[6.6,64,3.4],"A glowing green orb of pure evil weaves through seven pulpy, rock-and-roll-fueled sci-fi and fantasy anthology tales of space cabbies, sword-wielding warriors, and B-17 zombie bombers.","Wishlist"],
+    [510,"Belladonna of Sadness",1973,"Eiichi Yamamoto",0,47,"",0,"Wishlist - Animation (Anime / Adult & Cult 2D 4K)",[2,6],[7.4,90,4.0],"Rendered in lush, psychedelic watercolor washes, a medieval peasant woman wronged by a cruel feudal baron strikes a pact with a dark spirit to claim fierce, surreal vengeance.","Wishlist"],
+    [511,"Memoir of a Snail / Mary & Max",null,"Adam Elliot",1,22,"",1,"Year End Cheers Sale ($9.00) - 2-film Blu-ray",[2,6],null,"Adam Elliot's two deeply moving, darkly funny claymation masterpieces paired together: a lonely 1970s Melbourne twin collecting snails and an unlikely decades-long pen-pal friendship between a girl in Australia and an autistic New Yorker.","On Order"],
+    [512,"Memoir of a Snail",2024,"Adam Elliot",1,22,"",0,"Part of Memoir of a Snail / Mary & Max (#511) - Year End Cheers Sale",[2,6],[7.8,95,4.2],"Separated from her twin brother after a string of tragedies in 1970s Australia, a melancholic hoarder of ornamental snails recounts her life of heartbreak, eccentric mentors, and hard-won resilience to her favorite garden snail.","On Order"],
+    [513,"Mary & Max",2009,"Adam Elliot",1,22,"",0,"Part of Memoir of a Snail / Mary & Max (#511) - Year End Cheers Sale",[2,6],[8.1,95,4.3],"Spanning twenty years and two continents, a lonely eight-year-old girl in suburban Melbourne strikes up an unexpected pen-pal friendship with a middle-aged, severely anxious New Yorker living with Asperger's syndrome.","On Order"],
+    [514,"Aftermath",2012,"Władysław Pasikowski",1,22,"",0,"Year End Cheers Sale ($9.00)",[6,13],[7.3,80,3.8],"Returning from Chicago to his rural Polish hometown after twenty years, an emigrant discovers his younger brother has been gathering discarded Jewish tombstones from across the village—unearthing a dark wartime secret the neighbors will kill to keep buried.","On Order"]
   ];
 
   function unpackEmbedded() {
@@ -1821,7 +1871,7 @@ img.poster-bg-blur {
     'Sega':{bg:'#0055a5',fg:'#d6ecff'}, 'Rockstar Games':{bg:'#d48c0e',fg:'#1a1408'},
     'Kepler Interactive':{bg:'#3b2654',fg:'#e8dcf7'},
     'Kino Lorber':{bg:'#243b53',fg:'#d9e2ec'}, 'MUBI':{bg:'#102a43',fg:'#e0fcff'},
-    'Discotek Media':{bg:'#5a189a',fg:'#f3e8ff'}
+    'Discotek Media':{bg:'#5a189a',fg:'#f3e8ff'}, 'NEON':{bg:'#111827',fg:'#facc15'}, 'Crunchyroll':{bg:'#c2410c',fg:'#fff7ed'}
   };
   const FORMAT_COLORS = {
     '4K UHD':{bg:'#181818',fg:'#f0be67'}, '4K UHD + Blu-ray':{bg:'#181818',fg:'#f0be67'},
@@ -3257,12 +3307,19 @@ img.poster-bg-blur {
         const myRHtml = myR ? `<span class="score-chip" style="color:var(--accent)">${myR}&#9733;<span class="sl">Me</span></span>` : '';
         const cardWar = showWarOnCards ? computeShelfWar(d) : null;
         const warHtml = cardWar != null ? `<span class="score-chip ${warCl(cardWar)}" title="${warTierLabel(cardWar)}">${cardWar.toFixed(1)}<span class="sl">WAR</span></span>` : '';
-        const rtVal = d.runtime || runtimeMap[d.id];
-        const rtText = showRuntimeOnCards && rtVal ? ` · ${rtVal}m` : '';
+        const rtVal = Number(d.runtime || runtimeMap[d.id] || 0) || null;
+        const rtChip = showRuntimeOnCards
+          ? (rtVal
+            ? `<span class="rt-chip" title="Runtime">${rtVal}m</span>`
+            : `<span class="rt-chip is-missing" title="Runtime not fetched yet">?m</span>`)
+          : '';
+        const metaParts = [d.year || d.type];
+        if (showRuntimeOnCards) metaParts.push(rtVal ? `${rtVal}m` : '?m');
+        if (d.director) metaParts.push(esc(d.director));
         body.innerHTML = `
           <div class="p-title">${esc(d.title)}</div>
-          <div class="p-meta">${d.year || d.type}${rtText}${d.director ? ' · ' + esc(d.director) : ''}</div>
-          ${(d.ratings || myR || cardWar != null) ? `<div class="p-scores">${warHtml}${myRHtml}${scoresHtml(d.ratings)}</div>` : ''}
+          <div class="p-meta">${metaParts.join(' · ')}</div>
+          ${(rtChip || d.ratings || myR || cardWar != null) ? `<div class="p-scores">${rtChip}${warHtml}${myRHtml}${scoresHtml(d.ratings)}</div>` : ''}
         `;
 
         card.appendChild(art);
@@ -4200,7 +4257,7 @@ img.poster-bg-blur {
       return;
     }
 
-    const maxId = DATA.reduce((m, x) => Math.max(m, x.id || 0), 471);
+    const maxId = DATA.reduce((m, x) => Math.max(m, x.id || 0), 514);
     const newItem = { id: maxId + 1, ...fields };
     if (fields.runtime) {
       runtimeMap[newItem.id] = fields.runtime;
