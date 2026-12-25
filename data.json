@@ -64,7 +64,7 @@
     ],
     "synopsis": "A devastating Mexico City intersection crash binds three strangers together: a young man funding a forbidden escape through underground dogfights, a glamorous model trapped in a ruined apartment, and an aging guerrilla-turned-hitman haunted by the daughter he abandoned.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 93,
       "lb": 4.19
     },
@@ -114,10 +114,10 @@
     "ratings": {
       "imdb": 7.7,
       "rt": 88,
-      "lb": 3.89
+      "lb": 3.9
     },
     "poster": "https://upload.wikimedia.org/wikipedia/en/9/95/Thebearposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "runtime": 30
+    "runtime": 96
   },
   {
     "id": 6,
@@ -325,7 +325,7 @@
     ],
     "synopsis": "Caught in an immigration factory raid without his wallet, a third-generation Mexican-American who barely speaks Spanish is mistakenly deported to Tijuana. Stranded south of the border, he hustles odd jobs and teaches locals how to blend in while plotting a way back home.",
     "ratings": {
-      "imdb": 6.0,
+      "imdb": 6,
       "rt": 40,
       "lb": 3.13
     },
@@ -611,7 +611,7 @@
     ],
     "synopsis": "As Michael Corleone expands the family syndicate from Lake Tahoe to pre-revolution Havana while fending off Senate hearings and betrayal from within, parallel chapters trace young Vito's arrival at Ellis Island and rise in Little Italy. Two generations of the American dream mirror each other: one building a family, the other hollowing it out.",
     "ratings": {
-      "imdb": 9.0,
+      "imdb": 9,
       "rt": 96,
       "lb": 4.59
     },
@@ -946,7 +946,7 @@
     "ratings": {
       "imdb": 8.5,
       "rt": 75,
-      "lb": 4.0
+      "lb": 4
     },
     "poster": "https://upload.wikimedia.org/wikipedia/en/0/03/Leon-poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "runtime": 110
@@ -1061,7 +1061,7 @@
     ],
     "synopsis": "Fired for slipping ratings, a veteran evening news anchor announces live on air that he will kill himself on next week's broadcast. When viewers tune in by the millions, cynical executives turn his breakdown into prime-time gospel in a blistering prophecy of outrage-for-profit television.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 90,
       "lb": 4.26
     },
@@ -1085,7 +1085,7 @@
     ],
     "synopsis": "Joining a rain-soaked 1940s traveling carnival with blood already on his hands, a smooth-talking drifter masters cold-reading mentalism and rides it into Chicago's gilded ballrooms. Hubris takes over when he teams with a razor-sharp psychiatrist to bilk a grief-stricken tycoon.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 80,
       "lb": 3.46
     },
@@ -1254,7 +1254,7 @@
     "ratings": {
       "imdb": 7.6,
       "rt": 97,
-      "lb": 4.0
+      "lb": 4
     },
     "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pinocchio.jpg/500px-Pinocchio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "runtime": 105
@@ -1989,7 +1989,7 @@
     ],
     "synopsis": "Forced into an uneasy partnership with a top KGB agent whose lover he killed, Bond races from Egyptian ruins to Sardinia to stop a shipping magnate from triggering nuclear war from an underwater city. Features a submarine sports car and a steel-toothed giant.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 83,
       "lb": 3.49
     },
@@ -2253,7 +2253,7 @@
     ],
     "synopsis": "Freshly minted with his double-0 licence, a raw, bruising Bond is sent to Montenegro to bankrupt a terrorist financier in a $150 million high-stakes Texas Hold'em game. Every hand raises the body count and costs him the one woman he lets in.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 94,
       "lb": 4.04
     },
@@ -2467,7 +2467,7 @@
     ],
     "synopsis": "Rendered in stark black-and-white slashed with blood red and sulfur yellow, three hard-boiled tales collide inside a rain-slicked metropolis of corrupt cops, crooked cardinals, and bruisers with a code. A hulking ex-con, a dying detective, and a protective drifter each walk into hell for someone worth saving.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 76,
       "lb": 3.71
     },
@@ -2559,7 +2559,7 @@
     ],
     "synopsis": "One late-night burger commercial sends an overworked investment banker and his med-school-dodging roommate on an odyssey across New Jersey in search of tiny square sliders. Standing between them and dinner are extreme-sports bullies, a runaway cheetah, a racoon, and a wildly unhinged Neil Patrick Harris.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 75,
       "lb": 3.42
     },
@@ -2695,7 +2695,7 @@
     ],
     "synopsis": "Fresh out of college and paralyzed by expectations of 'plastics' and suburban success, an aimless twenty-one-year-old drifts into a secret affair with the bored wife of his father's business partner. Everything unravels when he falls genuinely in love with her daughter instead.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 88,
       "lb": 4.1
     },
@@ -2743,7 +2743,7 @@
     ],
     "synopsis": "Drawn in bold, ink-black woodcut animation, a rebellious, Iron Maiden-loving girl comes of age in Tehran during the 1979 Islamic Revolution and the Iran-Iraq War. Sent to Vienna for her own safety, she navigates exile, heartbreak, and the ache of belonging to two worlds at once.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 96,
       "lb": 4.23
     },
@@ -3101,7 +3101,7 @@
     ],
     "synopsis": "Forced into suburban witness protection after lawsuits ban superheroes, a nostalgic strongman secretly sneaks out for crime-fighting thrills until a mysterious island invitation turns into a deadly trap. Rescuing him takes the whole bickering family and a strict 'no capes' policy.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 97,
       "lb": 4.05
     },
@@ -3172,7 +3172,7 @@
     ],
     "synopsis": "In 1965 Tulsa, working-class Greasers and wealthy Socs clash across drive-ins and vacant lots until a late-night park fight turns fatal. Forced into hiding at an abandoned country church, two teenage boys hold onto Robert Frost poetry and each other while their world closes in.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 69,
       "lb": 3.72
     },
@@ -3243,7 +3243,7 @@
     ],
     "synopsis": "Crowded into a tiny South Side Chicago apartment, three generations of the Younger family collide over how to spend a $10,000 life insurance check: a house in an all-white neighborhood, medical school tuition, or a risky liquor store investment. Every dollar carries the weight of a deferred dream.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 91,
       "lb": 4.06
     },
@@ -3699,7 +3699,7 @@
     "ratings": {
       "imdb": 7.9,
       "rt": 98,
-      "lb": 4.0
+      "lb": 4
     },
     "poster": "https://upload.wikimedia.org/wikipedia/en/a/ad/Before_Midnight_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "runtime": 109
@@ -3786,7 +3786,7 @@
     ],
     "synopsis": "A police cadet spends ten exhausting years deep undercover inside a Hong Kong triad, while a triad plant rises steadily through the police ranks. When a drug bust goes sideways, both moles realize the other exists and race to unmask him first.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 94,
       "lb": 4.06
     },
@@ -3994,7 +3994,7 @@
     ],
     "synopsis": "Trading Tokyo's sword ballets for sun-bleached deserts, dusty trailers, and brutal kung-fu training under Pai Mei, the Bride crosses off the last names on her list, leading to a quiet, emotionally charged final reckoning with Bill himself.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 84,
       "lb": 4.11
     },
@@ -4018,7 +4018,7 @@
     ],
     "synopsis": "A scarred, smooth-talking stuntman uses his reinforced muscle car to stalk and murder unsuspecting women on midnight Texas highways. Fourteen months later in Tennessee, he picks the wrong target: a crew of fearless real-life stuntwomen driving a Dodge Challenger.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 67,
       "lb": 3.59
     },
@@ -4341,8 +4341,8 @@
       "Romance"
     ],
     "synopsis": "Carrie rebounds from her breakup with Mr. Big while Samantha, Charlotte, and Miranda navigate Manhattan's dating minefield across eighteen brisk, cocktail-fueled episodes.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/5/55/SATC_Title.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/5/55/SATC_Title.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 187,
@@ -4360,8 +4360,8 @@
       "Romance"
     ],
     "synopsis": "A punchy eight-episode summer run centered on Carrie's book launch, Miranda adjusting to new motherhood, and an unforgettable train trip to San Francisco.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/5/55/SATC_Title.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/5/55/SATC_Title.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 188,
@@ -4663,7 +4663,7 @@
     ],
     "synopsis": "Closing in on the origins of Operation Treadstone after a London journalist uncovers its successor, Bourne stays one step ahead of CIA satellites from Waterloo Station and Tangier rooftops all the way back to New York.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 92,
       "lb": 3.75
     },
@@ -4801,7 +4801,7 @@
     ],
     "synopsis": "As Sauron's armies descend upon the white city of Minas Tirith, Aragorn claims his reluctant birthright to buy time at the Black Gate. Crawling up the ash slopes of Mount Doom, Frodo's strength fails, leaving Sam to carry the last miles.",
     "ratings": {
-      "imdb": 9.0,
+      "imdb": 9,
       "rt": 94,
       "lb": 4.56
     },
@@ -5071,7 +5071,7 @@
     ],
     "synopsis": "Moving into neighboring Hong Kong apartments on the same day in 1962, a quiet journalist and a graceful secretary gradually realize their frequently absent spouses are having an affair. Passing on narrow staircases and sharing late-night noodles, they rehearse confrontations and fall into an ache neither will ever act on.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 92,
       "lb": 4.37
     },
@@ -5141,7 +5141,7 @@
     ],
     "synopsis": "With a colossal sci-fi set already built and producers, actors, his wife, and his mistress all clamoring for answers, a celebrated Italian director retreats to a spa suffering total creative paralysis. Childhood memories, Catholic guilt, and lush daydreams blur together into a circus of artistic crisis.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 98,
       "lb": 4.25
     },
@@ -5593,7 +5593,7 @@
     ],
     "synopsis": "On the eve of taking her final vows, a devout novice visits her widowed uncle's country estate, where his disturbing obsession triggers a scandal that shatters her cloistered faith. Determined to practice pure charity by sheltering local beggars, she watches her goodwill erupt into a profane, unforgettable feast.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 97,
       "lb": 4.05
     },
@@ -5711,7 +5711,7 @@
     ],
     "synopsis": "Determined not to graduate as virgins, four suburban Michigan seniors make a panicked pact to lose it by prom night, leading to webcam disasters, band-camp confessions, and an infamous warm apple pie.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 61,
       "lb": 3.17
     },
@@ -5777,7 +5777,7 @@
     "synopsis": "Murdered by a crooked syndicate, a cop's spirit returns to Earth with a deadline to avenge his death, and can only communicate through a cowardly, daydreaming rookie who wants nothing to do with ghosts.",
     "ratings": {
       "imdb": 5.8,
-      "lb": 3.0
+      "lb": 3
     },
     "poster": "https://upload.wikimedia.org/wikipedia/en/3/3c/LookOutOfficer.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "runtime": 92
@@ -6024,8 +6024,8 @@
       "Adventure"
     ],
     "synopsis": "After a space bully shatters the PS5 mothership and scatters 300 tiny bots across six galaxies, Astro leaps, hovers, and punches through wildly inventive tactile worlds packed with PlayStation history and DualSense surprises.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/a/a9/Astro_Bot_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/a/a9/Astro_Bot_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 261,
@@ -6043,8 +6043,8 @@
       "Fantasy"
     ],
     "synopsis": "Once a year, a towering Paintress wakes to brush a lower number onto a monolith, and everyone of that age vanishes into smoke. Setting sail on a Belle Époque fantasy continent, Expedition 33 blends strategic turn-based RPG combat with tense real-time parries to break the cycle.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/5/5a/Clair_Obscur%2C_Expedition_33_Cover_1.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/5/5a/Clair_Obscur%2C_Expedition_33_Cover_1.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 262,
@@ -6062,8 +6062,8 @@
       "Fantasy"
     ],
     "synopsis": "Leaving the steel walls of Midgar behind, Cloud and his companions cross sprawling grasslands, coastal resorts, and the neon Gold Saucer in pursuit of Sephiroth as fate itself begins to diverge from memory.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/7/75/Boxart_for_Final_Fantasy_VII_Rebirth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/7/75/Boxart_for_Final_Fantasy_VII_Rebirth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 263,
@@ -6081,8 +6081,8 @@
       "Fantasy"
     ],
     "synopsis": "In a blight-choked realm where warring nations weaponize towering elemental Eikons, a fallen prince stripped of his title embarks on a decade-spanning quest for vengeance and liberation through fast, combo-driven action combat.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/0/00/Final_Fantasy_XVI_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/00/Final_Fantasy_XVI_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 264,
@@ -6100,8 +6100,8 @@
       "Adventure"
     ],
     "synopsis": "Set three centuries after Tsushima in the untamed northern frontier of 1603 Hokkaido, a lone warrior named Atsu rides beneath the snowy peak of Mount Yotei on a ruthless path of vengeance across wild grasslands and lawless outposts.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/1/18/Ghost_of_Y%C5%8Dtei_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/1/18/Ghost_of_Y%C5%8Dtei_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 265,
@@ -6119,8 +6119,8 @@
       "Adventure"
     ],
     "synopsis": "As Fimbulwinter freezes the Nine Realms, Kratos and a restless teenage Atreus search for answers to the prophecy of Ragnarök, clashing with Thor, Odin, and their own opposing ideas of fatherhood and destiny.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/e/ee/God_of_War_Ragnar%C3%B6k_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/e/ee/God_of_War_Ragnar%C3%B6k_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 266,
@@ -6137,8 +6137,8 @@
       "Action"
     ],
     "synopsis": "A lovingly engineered love letter to car culture, pairing hundreds of meticulously modeled vehicles and dynamic-weather circuits with tuning garages, historic café menus, and razor-sharp sim physics.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/1/14/Gran_Turismo_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/1/14/Gran_Turismo_7_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 267,
@@ -6156,8 +6156,8 @@
       "Adventure"
     ],
     "synopsis": "Twenty years after a fungal pandemic collapses civilization, a hardened smuggler is hired to escort a sharp-tongued fourteen-year-old girl out of a Boston quarantine zone, turning a routine job into a harrowing cross-country fight for survival.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/8/86/The_Last_of_Us_Part_I_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/8/86/The_Last_of_Us_Part_I_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 268,
@@ -6175,8 +6175,8 @@
       "Adventure"
     ],
     "synopsis": "Upbeat ex-yakuza Ichiban Kasuga wakes up broke and stranded in Honolulu searching for his long-lost mother, teaming up with legendary Dragon of Dojima Kazuma Kiryu for a sun-soaked RPG packed with turn-based brawls and absurd side quests.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/0/0f/Like_a_Dragon_Infinite_Wealth_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/0f/Like_a_Dragon_Infinite_Wealth_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 269,
@@ -6194,8 +6194,8 @@
       "Adventure"
     ],
     "synopsis": "Left as New York's sole web-slinger over a snowy Harlem holiday season, teenage Miles Morales masters bio-electric Venom blasts and camouflage to stop a high-tech gang war tearing through his own neighborhood.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/a/a3/Spider-Man_Miles_Morales.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/a/a3/Spider-Man_Miles_Morales.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 270,
@@ -6213,8 +6213,8 @@
       "Adventure"
     ],
     "synopsis": "Peter Parker and Miles Morales glide across an expanded New York, including Queens and Brooklyn, as Kraven's big-game hunt collides with a monstrous alien symbiote testing both heroes to their breaking point.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/0/0f/SpiderMan2PS5BoxArt.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/0f/SpiderMan2PS5BoxArt.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 271,
@@ -6231,8 +6231,8 @@
       "Action"
     ],
     "synopsis": "Jin Kazama confronts his tyrannical father Kazuya in a globe-shaking tournament of fists and devil genes, powered by an aggressive new Heat system that rewards bold offense.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/b/b4/Tekken_8_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/b/b4/Tekken_8_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 272,
@@ -6250,8 +6250,8 @@
       "Fantasy"
     ],
     "synopsis": "Rebuilding Midgar's reactor-lit slums into a sprawling standalone epic, ex-SOLDIER mercenary Cloud Strife joins eco-rebels Avalanche against the Shinra corporation in a sleek hybrid of real-time action and tactical commands.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/c/ce/FFVIIRemake.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 273,
@@ -6268,8 +6268,8 @@
       "Adventure"
     ],
     "synopsis": "Visiting the neighboring Flower Kingdom, Mario and friends grab surreal Wonder Flowers that twist pipes into inchworms, flood stages with stampeding herds, and turn classic 2D platforming into a joyful box of surprises.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/a/a3/Mariowonder.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/a/a3/Mariowonder.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 274,
@@ -6286,8 +6286,8 @@
       "Adventure"
     ],
     "synopsis": "When a rogue headset drops chaotic Rabbids into the Mushroom Kingdom, Mario and Luigi team up with cosplay-wearing bunnies for snappy, cover-based tactical battles full of team-jumps and slapstick weapons.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/f/f5/Mario_%2B_Rabbids_Kingdom_Battle.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/f/f5/Mario_%2B_Rabbids_Kingdom_Battle.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 275,
@@ -6304,8 +6304,8 @@
       "Adventure"
     ],
     "synopsis": "Trading strict grids for free-roaming tactical arenas across colorful planets, Mario, Bowser, and their Rabbid allies rescue starry Luma-Rabbid Sparks from a galaxy-consuming dark force.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/6/66/Mario_%2B_Rabbids_Sparks_of_Hope_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/6/66/Mario_%2B_Rabbids_Sparks_of_Hope_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 276,
@@ -6322,8 +6322,8 @@
       "Adventure"
     ],
     "synopsis": "Over 160 side-scrolling courses packed into one Switch cartridge, combining the classic four-player Mushroom Kingdom trek with Luigi's faster, tougher remix campaign.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/0/03/New_Super_Mario_Bros._U_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/03/New_Super_Mario_Bros._U_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 277,
@@ -6340,8 +6340,8 @@
       "Adventure"
     ],
     "synopsis": "Teaming up with a sentient hat named Cappy to crash Bowser's globe-trotting wedding, Mario possesses everything from T-Rexes to New Donk City cabs across dense, sandbox-style kingdoms overflowing with hidden Power Moons.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/8/8d/Super_Mario_Odyssey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/8/8d/Super_Mario_Odyssey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 278,
@@ -6358,8 +6358,8 @@
       "Adventure"
     ],
     "synopsis": "Three eras of 3D platforming collected together: painting-hopping through Peach's Castle in Super Mario 64, spraying tropical goop in Sunshine, and leaping across gravity-bending planetoids in Galaxy.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/0/01/Super_Mario_3D_All_Stars.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/01/Super_Mario_3D_All_Stars.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 279,
@@ -6377,8 +6377,8 @@
       "Fantasy"
     ],
     "synopsis": "When a giant living sword smashes into Bowser's Keep and shatters the Star Road, Mario forms an unlikely alliance with Bowser, Peach, a cloud prince, and a possessed doll in a charming, timed-hit RPG adventure.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/8/89/SuperMarioRPGSNESCoverArtUS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/8/89/SuperMarioRPGSNESCoverArtUS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 280,
@@ -6396,8 +6396,8 @@
       "Fantasy"
     ],
     "synopsis": "Waking from a century-long slumber with no memory and a ruined Hyrule stretching to the horizon, Link is set completely free to climb every cliff, cook over campfires, solve physics shrines, and challenge Calamity Ganon whenever he dares.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 281,
@@ -6414,8 +6414,8 @@
       "Adventure"
     ],
     "synopsis": "Smashing straight through destructible terrain, rocky caverns, and subterranean worlds, Donkey Kong tears up the landscape on a high-energy quest to recover a stolen hoard of golden bananas.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/0/01/Donkey_Kong_Bananza_updated_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/01/Donkey_Kong_Bananza_updated_box_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 282,
@@ -6433,8 +6433,8 @@
       "Sci-Fi"
     ],
     "synopsis": "Fox McCloud, Falco, Peppy, and Slippy strap back into their Arwings for high-speed dogfights, barrel rolls, and planetary defense across the Lylat System.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/0/0c/Star_Fox_series_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/0c/Star_Fox_series_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 283,
@@ -6452,8 +6452,8 @@
       "Fantasy"
     ],
     "synopsis": "The foundational first six Final Fantasy adventures, from the original Warriors of Light to Terra and Kefka's operatic ruin, restored with crisp pixel art, quality-of-life boosts, and lushly orchestrated soundtracks.",
-    "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Final_Fantasy_Pixel_Remaster.png/500px-Final_Fantasy_Pixel_Remaster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Final_Fantasy_Pixel_Remaster.png/500px-Final_Fantasy_Pixel_Remaster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": 284,
@@ -6688,7 +6688,7 @@
     ],
     "synopsis": "Living alone in a stark Parisian apartment with only a caged bullfinch, a meticulous trench-coated hitman executes a nightclub murder with clockwork precision, only to be spotted by a pianist on the way out. Caught between a relentless inspector and his own employers, he walks coolly toward destiny.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 92,
       "lb": 4.21
     },
@@ -6735,7 +6735,7 @@
     ],
     "synopsis": "Locked inside a sweltering New York jury room with an open-and-shut murder case ready for a quick guilty verdict, one soft-spoken holdout asks the other eleven men to talk for an hour before sending a teenager to the electric chair. Heat, prejudice, and hidden insecurities crack open one vote at a time.",
     "ratings": {
-      "imdb": 9.0,
+      "imdb": 9,
       "rt": 100,
       "lb": 4.63
     },
@@ -6992,7 +6992,7 @@
     ],
     "synopsis": "Overhearing nine naive young samurai plotting to expose a corrupt clan chamberlain, a gruff, unshaven ronin steps in to keep them alive, using deadpan wit, camellia blossoms, and lightning-fast swordsmanship to outmaneuver their ruthless foes.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 100,
       "lb": 4.14
     },
@@ -7159,8 +7159,8 @@
       "Fantasy"
     ],
     "synopsis": "Rebuilt for modern hardware, Link's timeless quest across Hyrule Field, temples of forest and fire, and seven years of stolen time returns with a fresh coat of magic.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/5/57/The_Legend_of_Zelda_Ocarina_of_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "ratings": {}
+    "ratings": {},
+    "poster": "https://upload.wikimedia.org/wikipedia/en/5/57/The_Legend_of_Zelda_Ocarina_of_Time.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 316,
@@ -7178,10 +7178,10 @@
       "Crime"
     ],
     "synopsis": "Returning to the neon-soaked streets, swamps, and coastlines of Leonida and Vice City, an outlaw couple navigates high-stakes heists and Florida-grade chaos in an expansive open world.",
-    "poster": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "ratings": {
       "imdb": 8.2
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 317,
@@ -7520,7 +7520,7 @@
     ],
     "synopsis": "On a crisp, technicolor autumn morning in Vermont, a dead body turns up in the woods, and practically every polite eccentric in town assumes they accidentally killed him. Burying and digging up poor Harry becomes a delightfully droll matchmaking exercise.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 88,
       "lb": 3.46
     },
@@ -7947,9 +7947,9 @@
     ],
     "synopsis": "Dropping out of college to volunteer for Vietnam, an idealistic young grunt lands in a rain-drenched infantry unit near the Cambodian border, where the fiercest battle is fought over his soul between two rival sergeants: one compassionate and one consumed by cruelty.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 89,
-      "lb": 4.0
+      "lb": 4
     },
     "poster": "https://upload.wikimedia.org/wikipedia/en/a/a9/Platoon_posters_86.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "runtime": 120
@@ -8526,7 +8526,7 @@
     ],
     "synopsis": "Ready to retire after a nerve injury ruins his shooting hand, a veteran Hong Kong inspector puts his badge back on when his old partner is brutally executed. Teaming with three volatile detectives, he tears into a ruthless smuggling ring in an unrelenting, shockingly visceral crime thriller.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "lb": 3.6
     },
     "poster": "https://upload.wikimedia.org/wikipedia/en/c/c7/BigHeat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -8572,7 +8572,7 @@
     ],
     "synopsis": "When a ruthless Hong Kong crime syndicate deploys a deadly female android built in the likeness of its boss's girlfriend, a quirky police inventor salvages the damaged robot and reprograms her with a conscience. Together with a bumbling reporter and an ex-gangster, she turns her firepower back on her creators.",
     "ratings": {
-      "imdb": 6.0,
+      "imdb": 6,
       "lb": 3.33
     },
     "poster": "https://upload.wikimedia.org/wikipedia/en/5/54/ILoveMaria.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -10083,7 +10083,7 @@
     ],
     "synopsis": "During a suffocatingly humid summer in northern Argentina, two intertwined bourgeois families drink beside a mossy swimming pool while quiet tensions, class resentments, and simmering dread creep closer.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 87,
       "lb": 3.85
     },
@@ -10155,7 +10155,7 @@
     ],
     "synopsis": "Recruited by a shady DEA agent to infiltrate Los Angeles's cocaine pipeline, an idealistic patrolman climbs the cartel ladder so effectively that the line between his badge and his cover begins to vanish.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 86,
       "lb": 3.91
     },
@@ -10481,7 +10481,7 @@
     ],
     "synopsis": "Misunderstood by his parents and punished by a harsh teacher, a sensitive fourteen-year-old Parisian boy skips school, drifts through the city, and dreams of seeing the sea for the first time.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 99,
       "lb": 4.29
     },
@@ -10576,7 +10576,7 @@
     ],
     "synopsis": "As his divorce from Christine becomes official, Antoine crosses paths with old flames and reflects on the loves, mistakes, and memories that shaped his twenty-year journey.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "lb": 3.63,
       "rt": 62
     },
@@ -10643,7 +10643,7 @@
     ],
     "synopsis": "During the final decade of the Cold War, a buttoned-up American salesman in Spain and his abrasive Navy-officer cousin juggle romantic misunderstandings and local anti-American tension.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 82,
       "lb": 3.71
     },
@@ -10802,7 +10802,7 @@
     ],
     "synopsis": "A fiercely loving but emotionally fragile Los Angeles housewife unravels under the pressure of her family and her devoted yet volatile blue-collar husband in John Cassavetes's raw masterpiece.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 88,
       "lb": 4.4
     },
@@ -10922,9 +10922,9 @@
     ],
     "synopsis": "When Celestine accidentally breaks Ernest's prized violin, the bear and mouse travel to his snowy homeland of Gibberitia—only to discover music has been outlawed across the entire country.",
     "ratings": {
-      "imdb": 7.2,
-      "rt": 97,
-      "lb": 3.75
+      "imdb": 7,
+      "rt": 100,
+      "lb": 3.8
     },
     "poster": "https://image.tmdb.org/t/p/w500/2E8SU5J6pk5BheYPJLjGyVPsrv7.jpg",
     "runtime": 76
@@ -11042,7 +11042,7 @@
     ],
     "synopsis": "Sucked down a mysterious green pipe beneath Brooklyn, struggling plumbers Mario and Luigi are split across the Mushroom Kingdom and Bowser's Dark Lands, sparking a bright, power-up-packed rescue quest.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 58,
       "lb": 3.21
     },
@@ -11066,7 +11066,7 @@
     ],
     "synopsis": "A clever Agrabah street urchin stumbles upon a magic lamp housing a rapid-fire, shape-shifting Genie and uses his wishes to win over Princess Jasmine while foiling the royal vizier Jafar.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 96,
       "lb": 3.91
     },
@@ -11090,7 +11090,7 @@
     ],
     "synopsis": "To free her eccentric inventor father from an enchanted castle, a bookish French villager trades her own freedom and discovers the haunted prince trapped beneath a cursed Beast's fur.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 95,
       "lb": 3.93
     },
@@ -11306,7 +11306,7 @@
     ],
     "synopsis": "Mocked by his New England town for talking to ghosts, an eleven-year-old horror fan becomes the only person who can lift a centuries-old witch's curse when the dead start rising from the graveyard.",
     "ratings": {
-      "imdb": 7.0,
+      "imdb": 7,
       "rt": 89,
       "lb": 3.77
     },
@@ -11498,7 +11498,7 @@
     ],
     "synopsis": "Forced into suburban witness protection after lawsuits ban superheroes, a nostalgic strongman secretly sneaks out for crime-fighting thrills until a mysterious island invitation turns into a deadly trap.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 97,
       "lb": 4.05
     },
@@ -11618,7 +11618,7 @@
     ],
     "synopsis": "Leaving her pop-idol trio to pursue serious acting, Mima is stalked by an obsessed fan and an eerily intimate blog while brutal murders around her set blur the line between stage, screen, and sanity.",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 88,
       "lb": 4.37
     },
@@ -11828,12 +11828,13 @@
       "Thriller"
     ],
     "synopsis": "After an air traffic controller's error causes a crash that kills a construction foreman's wife and daughter, the two grieving men collide in a quiet spiral of guilt and reckoning.",
-    "runtime": 92,
     "ratings": {
       "imdb": 5.7,
       "rt": 40,
       "lb": 2.68
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/a/ab/Aftermath_USA_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 107
   },
   {
     "id": 515,
@@ -11849,11 +11850,14 @@
     "genres": [
       "Western"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.4,
       "rt": 90,
       "lb": 3.7
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/e/e2/High_Plains_Drifter_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 105
   },
   {
     "id": 516,
@@ -11871,11 +11875,14 @@
       "Crime",
       "Thriller"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.7,
       "rt": 90,
       "lb": 3.84
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/6/65/Dirty_harry.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 102
   },
   {
     "id": 517,
@@ -11893,11 +11900,14 @@
       "Drama",
       "Thriller"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.5,
       "rt": 97,
       "lb": 3.78
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/0d/Escape_from_alcatraz.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 112
   },
   {
     "id": 518,
@@ -11914,11 +11924,14 @@
       "Drama",
       "War"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 8.4,
       "rt": 91,
       "lb": 4.43
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/c/c2/Apocalypse_Now_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 147
   },
   {
     "id": 519,
@@ -11936,11 +11949,14 @@
       "Biography",
       "Drama"
     ],
+    "synopsis": "",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 96,
       "lb": 4.23
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/0b/Persepolis_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 95
   },
   {
     "id": 520,
@@ -11958,11 +11974,14 @@
       "Adventure",
       "Family"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 8.2,
       "rt": 99,
       "lb": 4.02
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/2/29/Finding_Nemo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 100
   },
   {
     "id": 521,
@@ -11980,11 +11999,14 @@
       "Adventure",
       "Family"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 8.3,
       "rt": 98,
       "lb": 4.1
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/05/Up_%282009_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 96
   },
   {
     "id": 522,
@@ -12002,11 +12024,14 @@
       "Adventure",
       "Family"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 8.3,
       "rt": 98,
       "lb": 4.06
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/6/69/Toy_Story_3_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 103
   },
   {
     "id": 523,
@@ -12024,11 +12049,14 @@
       "Adventure",
       "Family"
     ],
+    "synopsis": "",
     "ratings": {
-      "imdb": 8.0,
+      "imdb": 8,
       "rt": 98,
       "lb": 3.78
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/9/96/Zootopia_%28movie_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 108
   },
   {
     "id": 524,
@@ -12046,11 +12074,14 @@
       "Adventure",
       "Family"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.6,
       "rt": 96,
       "lb": 3.28
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/4/4c/Toy_Story_4_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 100
   },
   {
     "id": 525,
@@ -12067,11 +12098,14 @@
       "Animation",
       "Western"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.3,
       "rt": 89,
       "lb": 3.77
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/6/6d/Rango2011Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 107
   },
   {
     "id": 526,
@@ -12089,11 +12123,14 @@
       "Comedy",
       "Family"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 8.1,
       "rt": 96,
       "lb": 4.08
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/6/63/Monsters_Inc.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 92
   },
   {
     "id": 527,
@@ -12111,11 +12148,14 @@
       "Action",
       "Family"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.6,
       "rt": 87,
       "lb": 3.94
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/7/76/Kungfupanda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 92
   },
   {
     "id": 528,
@@ -12133,11 +12173,14 @@
       "Action",
       "Family"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.3,
       "rt": 82,
       "lb": 3.8
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/b/b1/Kung_Fu_Panda_2_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 90
   },
   {
     "id": 529,
@@ -12155,11 +12198,14 @@
       "Action",
       "Family"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.8,
       "rt": 92,
       "lb": 3.9
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/a/af/How_to_Train_Your_Dragon_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 102
   },
   {
     "id": 530,
@@ -12177,11 +12223,14 @@
       "Fantasy",
       "Romance"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.4,
       "rt": 84,
       "lb": 3.93
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/a/a6/Corpse_Bride_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 77
   },
   {
     "id": 531,
@@ -12199,11 +12248,14 @@
       "Adventure",
       "Comedy"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.8,
       "rt": 90,
       "lb": 4.1
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/2/23/IsleOfDogsFirstLook.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 101
   },
   {
     "id": 532,
@@ -12221,11 +12273,14 @@
       "Adventure",
       "Comedy"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.9,
       "rt": 93,
       "lb": 4.3
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/a/af/Fantastic_mr_fox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 87
   },
   {
     "id": 533,
@@ -12243,11 +12298,14 @@
       "Family",
       "Sci-Fi"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.4,
       "rt": 85,
       "lb": 4.06
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/c/c6/LiloandStitchmovieposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 85
   },
   {
     "id": 534,
@@ -12263,7 +12321,9 @@
     "genres": [
       "Animation",
       "Fantasy"
-    ]
+    ],
+    "synopsis": "",
+    "poster": "https://upload.wikimedia.org/wikipedia/en/4/4f/Song_of_the_Sea_%282014_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": 535,
@@ -12281,10 +12341,14 @@
       "Comedy",
       "Music"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.7,
-      "lb": 4.03
-    }
+      "rt": 94,
+      "lb": 4
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/9/9e/Triplets_of_Belleville-Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 80
   },
   {
     "id": 536,
@@ -12302,11 +12366,14 @@
       "Comedy",
       "Drama"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.6,
       "rt": 98,
       "lb": 4.24
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/d/d4/Marcel_the_Shell_with_Shoes_On_%282021_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 90
   },
   {
     "id": 537,
@@ -12324,11 +12391,14 @@
       "Adventure",
       "Drama"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.5,
       "rt": 93,
       "lb": 3.99
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/7/7e/Boy_and_the_World_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 80
   },
   {
     "id": 538,
@@ -12346,11 +12416,14 @@
       "Drama",
       "Romance"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.2,
       "rt": 92,
       "lb": 3.83
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/0/0f/Anomalisa_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 91
   },
   {
     "id": 539,
@@ -12368,11 +12441,14 @@
       "Documentary",
       "Drama"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.9,
       "rt": 98,
       "lb": 4.22
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/d/de/Flee_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 89
   },
   {
     "id": 540,
@@ -12390,11 +12466,14 @@
       "Music",
       "Romance"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.2,
       "rt": 89,
       "lb": 3.67
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/d/d2/Chico_Rita.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 93
   },
   {
     "id": 541,
@@ -12412,10 +12491,13 @@
       "Biography",
       "Mystery"
     ],
+    "synopsis": "",
     "ratings": {
       "imdb": 7.8,
       "rt": 84,
       "lb": 4.04
-    }
+    },
+    "poster": "https://upload.wikimedia.org/wikipedia/en/4/4b/Loving_Vincent.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "runtime": 94
   }
 ]
