@@ -12499,5 +12499,150 @@
     },
     "poster": "https://upload.wikimedia.org/wikipedia/en/4/4b/Loving_Vincent.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "runtime": 94
+  },
+  {
+    "id": 542,
+    "title": "The Autopsy of Jane Doe",
+    "year": 2016,
+    "director": "André Øvredal",
+    "format": "4K UHD",
+    "label": "Scream Factory",
+    "spine": "",
+    "type": "Film",
+    "status": "On Order",
+    "notes": "",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "synopsis": "After a massacre, Sheriff Burke delivers an unidentified body to Tommy Tilden and Austin Tilden. As they perform an autopsy, impossible discoveries emerge. Each new finding deepens a mystery that threatens their survival.",
+    "ratings": {
+      "imdb": 6.8,
+      "rt": 86,
+      "lb": 3.2
+    },
+    "poster": "https://image.tmdb.org/t/p/w500/6K0wjP8kPCiPYy9PtXBGuypyt5I.jpg",
+    "myRating": 4
+  },
+  {
+    "id": 543,
+    "title": "Soul",
+    "year": 2020,
+    "director": "Pete Docter, Kemp Powers",
+    "format": "4K UHD + Blu-ray",
+    "label": "Disney",
+    "spine": "",
+    "type": "Film",
+    "status": "On Order",
+    "notes": "",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "synopsis": "Joe is a middle-school band teacher whose life hasn't quite gone the way he expected. His true passion is jazz. But when he travels to another realm to help someone find their passion, he soon discovers what it means to have soul.",
+    "ratings": {
+      "imdb": 8,
+      "rt": 95,
+      "lb": 4
+    },
+    "poster": "https://image.tmdb.org/t/p/w500/hm58Jw4Lw8OIeECIq5qyPYhAeRJ.jpg",
+    "watched": true,
+    "favorite": true,
+    "myRating": 4
+  },
+  {
+    "id": 544,
+    "title": "Team America: World Police",
+    "year": 2004,
+    "director": "Trey Parker",
+    "format": "4K UHD",
+    "label": "Paramount",
+    "spine": "",
+    "type": "Film",
+    "status": "On Order",
+    "notes": "",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "synopsis": "Popular Broadway actor Gary Johnston is recruited by the elite counter-terrorism organization Team America: World Police. As the world begins to crumble around him, he must battle with terrorists, celebrities and falling in love.",
+    "ratings": {
+      "imdb": 7.2,
+      "rt": 78,
+      "lb": 3.5
+    },
+    "poster": "https://image.tmdb.org/t/p/w500/m1Q2VFe1DVVbjfu1LDZe7tlp9yb.jpg"
+  },
+  {
+    "id": 545,
+    "title": "The Thing",
+    "year": 1982,
+    "director": "John Carpenter",
+    "format": "4K UHD",
+    "label": "Universal",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Sci-Fi"
+    ],
+    "synopsis": "A research team in Antarctica is hunted by a shape-shifting alien that assumes the appearance of its victims.",
+    "ratings": {
+      "imdb": 8.2,
+      "rt": 84,
+      "lb": 4.4
+    },
+    "poster": "https://image.tmdb.org/t/p/w500/tzGY49kseSE9QAKk47uuDGwnSCu.jpg"
+  },
+  {
+    "id": 546,
+    "title": "The Outlaw Josey Wales",
+    "year": 1976,
+    "director": "Clint Eastwood",
+    "format": "4K UHD",
+    "label": "Warner Bros",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "",
+    "genres": [
+      "Drama",
+      "Western"
+    ],
+    "synopsis": "Avenging his murdered family, a Missouri farmer hunts down brutal Union soldiers.",
+    "ratings": {
+      "imdb": 7.8,
+      "rt": 91,
+      "lb": 3.9
+    },
+    "poster": "https://image.tmdb.org/t/p/w500/92BZIFPbyCPNhExyFScxA3xF1dy.jpg"
+  },
+  {
+    "id": 547,
+    "title": "Performance",
+    "year": 1970,
+    "director": "Donald Cammell, Nicolas Roeg",
+    "format": "4K UHD",
+    "label": "Criterion",
+    "spine": "",
+    "type": "Film",
+    "status": "Wishlist",
+    "notes": "",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "synopsis": "A violent East London gangster undergoes a transformation of identity while hiding from his former colleagues in the home of a jaded Bohemian rock star and his two girlfriends.",
+    "ratings": {
+      "imdb": 6.7,
+      "rt": 79,
+      "lb": 3.6
+    },
+    "poster": "https://image.tmdb.org/t/p/w500/yKuqk84TtTpj0nYZS5m680JmprG.jpg"
   }
 ]
